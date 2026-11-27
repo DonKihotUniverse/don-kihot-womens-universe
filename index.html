@@ -3706,8 +3706,18 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
  });
  loadMailCount();
  $('dqRegisterBtn')?.addEventListener('click',async()=>{
-   const {data:{session}}=await client.auth.getSession();
-   if(session){await showProfile();}else{open();}
+   const button=$('dqRegisterBtn');
+   if(button)button.disabled=true;
+   try{
+     const {data:{session},error}=await client.auth.getSession();
+     if(error)throw error;
+     if(session){await showProfile();}
+     else{open();setMode('signup');}
+   }catch(err){
+     open();
+     setMode('signin');
+     status('Не удалось проверить вход: '+(err?.message||'неизвестная ошибка'));
+   }finally{if(button)button.disabled=false;}
  });
  $('dqOpenMyProfile')?.addEventListener('click',async()=>{
    const button=$('dqOpenMyProfile');
@@ -3715,10 +3725,17 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
    try{
      const {data:{session},error}=await client.auth.getSession();
      if(error)throw error;
-     if(session){await showProfile();}else{open();}
+     if(session){
+       await showProfile();
+     }else{
+       open();
+       setMode('signin');
+       status('Сначала войди в аккаунт, чтобы открыть свою анкету.');
+     }
    }catch(err){
-     status('Не удалось проверить вход: '+(err?.message||'неизвестная ошибка'));
      open();
+     setMode('signin');
+     status('Не удалось проверить вход: '+(err?.message||'неизвестная ошибка'));
    }finally{button.disabled=false;}
  });
  $('dqCloseModal')?.addEventListener('click',close);
@@ -3758,19 +3775,12 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
        if(error)throw error;
        const {data:profile}=await client.from('profiles').select('username,display_name').eq('id',data.user.id).maybeSingle();
        const name=profile?.display_name||profile?.username||data.user.email;
-       status('✓ Ты вошла в аккаунт как '+name+'.');
-       $('dqModalIntro').textContent='Ты вошла в Женскую вселенную. Аккаунт активен на этом устройстве.';
-       $('dqAuthNote').textContent='Для выхода из аккаунта закрой окно и используй кнопку «Выйти» в этом окне входа.';
-       $('dqAuthSubmit').textContent='Выйти';
-       $('dqAuthSubmit').onclick=async ev=>{
-         ev.preventDefault();
-         const {error:outError}=await client.auth.signOut();
-         if(outError){status('Не удалось выйти: '+outError.message);return;}
-         status('Ты вышла из аккаунта.');
-         submit.onclick=null;
-         setMode('signin');
-         $('dqPassword').value='';
-       };
+       status('✓ Ты вошла в аккаунт как '+name+'. Открываем личный кабинет…');
+       // После подтверждённого входа закрываем форму авторизации и открываем профиль.
+       // Выход из аккаунта выполняется только из отдельной кнопки в личном кабинете.
+       close();
+       form.reset();
+       await showProfile();
      }
    }catch(err){
      const message=err?.message||'Неизвестная ошибка';
