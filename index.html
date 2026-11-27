@@ -585,6 +585,44 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
 #dqSupabaseMapPins .dq-live-pin:focus circle{stroke:#fff;stroke-width:5}
 #dqSupabaseMapPins .dq-live-avatar-pin{cursor:pointer}
 </style>
+
+<style id="dq-live-map-avatar-visibility-fix">
+/* Фото в SVG-маркере должно быть видно: базовый стиль розового пина не должен его закрашивать */
+#dqSupabaseMapPins .dq-live-avatar-pin circle{
+  fill:transparent!important;
+  stroke:#ffd65a!important;
+  stroke-width:3!important;
+}
+/* Компактная карточка участниц после нажатия на город */
+#dqLiveMapDetail .dq-live-city{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+  padding:9px 11px;
+  margin:7px 0;
+  border:1px solid #ecd7f5;
+  border-radius:13px;
+  background:#fffaff;
+  color:#4b205f;
+}
+#dqLiveMapDetail .dq-live-city img{
+  display:block;
+  width:48px!important;
+  height:48px!important;
+  min-width:48px;
+  max-width:48px;
+  object-fit:cover;
+  border-radius:50%;
+  border:2px solid #ffd65a;
+  box-shadow:0 2px 7px #24083f22;
+  flex:0 0 48px;
+}
+#dqLiveMapDetail .dq-live-city .dq-live-meta{flex:1;min-width:0}
+#dqLiveMapDetail .dq-live-city b{display:block;color:#7413a0}
+#dqLiveMapDetail .dq-live-city small{display:block;color:#80658c;line-height:1.35}
+</style>
+
 </head>
 <body>
 
