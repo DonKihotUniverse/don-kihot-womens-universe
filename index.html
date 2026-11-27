@@ -760,23 +760,26 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
   <div class="dq-modal-card">
     <button class="dq-close" type="button" id="dqCloseModal" aria-label="Закрыть">×</button>
     <h2 id="dqModalTitle">Добро пожаловать в Женскую вселенную!</h2>
-    <p id="dqModalIntro">Создай заявку на участие. Подключение настоящих аккаунтов будет выполнено через защищённый сервер.</p>
+    <p id="dqModalIntro">Зарегистрируйся или войди в свой аккаунт Женской вселенной.</p>
     <form id="dqRegisterForm">
-      <label for="dqNick">Никнейм</label>
+      <label for="dqNick" id="dqNickLabel">Никнейм</label>
       <input id="dqNick" name="nickname" maxlength="30" autocomplete="nickname" required placeholder="Как тебя будут видеть участницы">
       <label for="dqEmail">Электронная почта</label>
       <input id="dqEmail" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
-      <label style="display:flex;gap:9px;align-items:flex-start;font-weight:400">
+      <label for="dqPassword">Пароль</label>
+      <input id="dqPassword" name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Не менее 8 символов">
+      <label style="display:flex;gap:9px;align-items:flex-start;font-weight:400" id="dqAdultLabel">
         <input id="dqAdult" type="checkbox" required style="width:auto;margin-top:3px">
         Мне исполнилось 18 лет, и я согласна с правилами сообщества.
       </label>
-      <div class="dq-note">Это предварительная демонстрационная форма v12. Она не создаёт настоящий аккаунт, не отправляет письмо и не подтверждает личность. Пароль здесь не запрашивается и не сохраняется.</div>
+      <div class="dq-note" id="dqAuthNote">Регистрация создаст аккаунт Supabase. На почту придёт письмо для подтверждения адреса.</div>
       <div class="dq-modal-actions">
-        <button class="dq-action" type="submit">Создать заявку</button>
+        <button class="dq-action" type="submit" id="dqAuthSubmit">Создать аккаунт</button>
+        <button class="dq-action" type="button" id="dqAuthSwitch">Уже есть аккаунт? Войти</button>
         <button class="dq-action" type="button" id="dqCancelModal">Закрыть</button>
       </div>
     </form>
-    <p id="dqRegisterStatus" role="status" aria-live="polite"></p>
+    <p id="dqRegisterStatus" role="status" aria-live="polite" role="status" aria-live="polite"></p>
   </div>
 </div>
 <nav id="nav">
@@ -3198,36 +3201,108 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
 })();
 </script>
 
-<script>
-/* Вход / регистрация: демонстрационное окно. Для настоящей авторизации нужен сервер. */
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script id="dqSupabaseAuth">
+/* Авторизация Дон Кихот через Supabase Auth */
 (()=> {
+ const SUPABASE_URL='https://dgvoipiswtmtpzcofeau.supabase.co';
+ const SUPABASE_ANON_KEY='sb_publishable_CCL3dzIEYT13rhn-N-dgtQ_npYoGE9q';
  const $=id=>document.getElementById(id);
- const modal=$('dqModal');
- if(!modal)return;
- const open=()=>{modal.classList.add('open');$('dqRegisterStatus').textContent='';};
+ const modal=$('dqModal'), form=$('dqRegisterForm');
+ if(!modal||!form||!window.supabase)return;
+ const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ let mode='signup';
+ const status=msg=>{const el=$('dqRegisterStatus');if(el)el.textContent=msg;};
+ const setMode=next=>{
+   mode=next;
+   const signup=mode==='signup';
+   $('dqModalTitle').textContent=signup?'Создание аккаунта':'Вход в Женскую вселенную';
+   $('dqModalIntro').textContent=signup?'Зарегистрируйся, чтобы участвовать в жизни сообщества.':'Войди в свой аккаунт по электронной почте и паролю.';
+   $('dqNick').required=signup;
+   $('dqNick').style.display=signup?'':'none';
+   $('dqNickLabel').style.display=signup?'':'none';
+   $('dqAdult').required=signup;
+   $('dqAdultLabel').style.display=signup?'':'none';
+   $('dqPassword').autocomplete=signup?'new-password':'current-password';
+   $('dqAuthSubmit').textContent=signup?'Создать аккаунт':'Войти';
+   $('dqAuthSwitch').textContent=signup?'Уже есть аккаунт? Войти':'Нет аккаунта? Зарегистрироваться';
+   $('dqAuthNote').textContent=signup
+     ?'После регистрации Supabase отправит письмо для подтверждения электронной почты. Проверь также папку «Спам».'
+     :'Используй электронную почту и пароль, указанные при регистрации.';
+   status('');
+ };
+ const open=()=>{modal.classList.add('open');setMode('signup');};
  const close=()=>modal.classList.remove('open');
  $('dqRegisterBtn')?.addEventListener('click',open);
  $('dqCloseModal')?.addEventListener('click',close);
  $('dqCancelModal')?.addEventListener('click',close);
  modal.addEventListener('click',e=>{if(e.target===modal)close();});
- $('dqRegisterForm')?.addEventListener('submit',e=>{
+ $('dqAuthSwitch')?.addEventListener('click',()=>setMode(mode==='signup'?'signin':'signup'));
+ form.addEventListener('submit',async e=>{
    e.preventDefault();
-   const nick=$('dqNick').value.trim();
-   const email=$('dqEmail').value.trim();
-   if(!nick||!email||!$('dqAdult').checked)return;
-   const draft={id:'reg_'+Date.now()+'_'+Math.random().toString(36).slice(2,8),nickname:nick,email:email,createdAt:new Date().toISOString(),status:'pending'};
+   const email=$('dqEmail').value.trim().toLowerCase();
+   const password=$('dqPassword').value;
+   const nickname=$('dqNick').value.trim();
+   if(!email||!password){status('Укажи электронную почту и пароль.');return;}
+   if(password.length<8){status('Пароль должен содержать не менее 8 символов.');return;}
+   if(mode==='signup'&&(!nickname||!$('dqAdult').checked)){status('Укажи никнейм и подтверди, что тебе исполнилось 18 лет.');return;}
+   const submit=$('dqAuthSubmit');
+   submit.disabled=true;
+   status(mode==='signup'?'Создаём аккаунт…':'Выполняем вход…');
    try{
-     const key='dq_women_registration_requests_v1';
-     const queue=JSON.parse(localStorage.getItem(key)||'[]');
-     if(!Array.isArray(queue))throw new Error('invalid queue');
-     queue.unshift(draft);
-     localStorage.setItem(key,JSON.stringify(queue));
-     localStorage.setItem('don_quixote_v12_registration_draft',JSON.stringify(draft));
-   }catch(err){$('dqRegisterStatus').textContent='Не удалось сохранить заявку в этом браузере. Данные не отправлены.';return;}
-   $('dqRegisterStatus').textContent='✓ Заявка сохранена и передана в локальную очередь модератора. После проверки модератор сможет одобрить или отклонить её. Настоящий аккаунт пока не создаётся: для этого понадобится сервер.';
-   $('dqRegisterForm').reset();
-   document.dispatchEvent(new CustomEvent('dq-registration-requests-changed'));
+     if(mode==='signup'){
+       const {data,error}=await client.auth.signUp({
+         email,password,
+         options:{data:{display_name:nickname,username:nickname},
+           emailRedirectTo:'https://donkihotuniverse.github.io/don-kihot-womens-universe/'}
+       });
+       if(error)throw error;
+       if(data.user){
+         // Trigger on auth.users inserts profiles; update the public nickname after creation.
+         const {error:profileError}=await client.from('profiles').update({
+           username:nickname,display_name:nickname
+         }).eq('id',data.user.id);
+         if(profileError)console.warn('Профиль будет дополнен позднее:',profileError.message);
+       }
+       form.reset();
+       status('✓ Аккаунт создан. Проверь почту и перейди по ссылке подтверждения. После подтверждения вернись на сайт и войди.');
+     }else{
+       const {data,error}=await client.auth.signInWithPassword({email,password});
+       if(error)throw error;
+       const {data:profile}=await client.from('profiles').select('username,display_name').eq('id',data.user.id).maybeSingle();
+       const name=profile?.display_name||profile?.username||data.user.email;
+       status('✓ Ты вошла в аккаунт как '+name+'.');
+       $('dqModalIntro').textContent='Ты вошла в Женскую вселенную. Аккаунт активен на этом устройстве.';
+       $('dqAuthNote').textContent='Для выхода из аккаунта закрой окно и используй кнопку «Выйти» в этом окне входа.';
+       $('dqAuthSubmit').textContent='Выйти';
+       $('dqAuthSubmit').onclick=async ev=>{
+         ev.preventDefault();
+         const {error:outError}=await client.auth.signOut();
+         if(outError){status('Не удалось выйти: '+outError.message);return;}
+         status('Ты вышла из аккаунта.');
+         submit.onclick=null;
+         setMode('signin');
+         $('dqPassword').value='';
+       };
+     }
+   }catch(err){
+     const message=err?.message||'Неизвестная ошибка';
+     status('Не удалось выполнить действие: '+message);
+   }finally{
+     submit.disabled=false;
+   }
  });
+ client.auth.getSession().then(({data})=>{
+   if(data.session){
+     const btn=$('dqRegisterBtn');
+     if(btn)btn.textContent='👑 Мой аккаунт';
+   }
+ });
+ client.auth.onAuthStateChange((event,session)=>{
+   const btn=$('dqRegisterBtn');
+   if(btn)btn.textContent=session?'👑 Мой аккаунт':'👑 Вход / Регистрация';
+ });
+ window.dqSupabase=client;
 })();
 </script>
 
