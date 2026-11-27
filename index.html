@@ -3477,13 +3477,26 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
    if(error){console.warn('Счётчик сообщений:',error.message);return;}
    const n=count||0;$('dqMessageCount').textContent=String(n);$('dqMailInboxCount').textContent=String(n);
  };
+ const showMailForUser=async user=>{
+   if(!user){mailStatus('Сначала войди в аккаунт, чтобы открыть сообщения.');return;}
+   openMailAfterAuth=false;
+   mailUser=user;
+   mailModal.classList.add('open');
+   mailModal.setAttribute('aria-hidden','false');
+   mailSetTab('inbox');
+   await loadMailCount();
+ };
  const openMail=async()=>{
    const {data:{session},error}=await client.auth.getSession();
-   if(error){alert('Не удалось проверить вход: '+error.message);return;}
-   if(!session){openMailAfterAuth=true;open();setMode('signin');return;}
-   openMailAfterAuth=false;
-   mailUser=session.user;mailModal.classList.add('open');mailModal.setAttribute('aria-hidden','false');
-   mailSetTab('inbox');await loadMailCount();
+   if(error){status('Не удалось проверить вход: '+error.message);return;}
+   if(!session){
+     openMailAfterAuth=true;
+     open();
+     setMode('signin');
+     status('Сначала войди в аккаунт, чтобы открыть сообщения.');
+     return;
+   }
+   await showMailForUser(session.user);
  };
  const closeMail=()=>{mailModal?.classList.remove('open');mailModal?.setAttribute('aria-hidden','true');};
  const loadMailList=async()=>{
@@ -3778,13 +3791,12 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
        const {data:profile}=await client.from('profiles').select('username,display_name').eq('id',data.user.id).maybeSingle();
        const name=profile?.display_name||profile?.username||data.user.email;
        const returnToMessages=openMailAfterAuth;
-       openMailAfterAuth=false;
        status('✓ Ты вошла в аккаунт как '+name+'. '+(returnToMessages?'Открываем сообщения…':'Открываем личный кабинет…'));
-       // После входа возвращаем участницу к разделу, ради которого она открыла авторизацию.
-       // Если вход был обычным, открываем личный кабинет. Выход — отдельной кнопкой в профиле.
+       // Сохраняем целевое действие до закрытия окна входа и открываем нужный раздел
+       // напрямую с уже подтверждённым пользователем из ответа signInWithPassword.
        close();
        form.reset();
-       if(returnToMessages){await openMail();}else{await showProfile();}
+       if(returnToMessages){await showMailForUser(data.user);}else{await showProfile();}
      }
    }catch(err){
      const message=err?.message||'Неизвестная ошибка';
