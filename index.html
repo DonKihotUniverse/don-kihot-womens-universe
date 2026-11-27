@@ -850,7 +850,24 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
     <div class="dq-profile-row"><span>Интересы</span><strong id="dqProfileInterests">—</strong></div>
     <div class="dq-profile-row"><span>Аккаунт создан</span><strong id="dqProfileCreated">—</strong></div>
     <p class="dq-note" id="dqProfileStatus" role="status" aria-live="polite">Загружаем данные аккаунта…</p>
-    <form id="dqProfileEditForm">
+    <div class="dq-profile-actions" id="dqProfileMainActions">
+      <button class="dq-action" type="button" id="dqProfileEditToggle">✏️ Редактировать анкету</button>
+      <button class="dq-action" type="button" id="dqProfilePreviewToggle">👀 Посмотреть мою анкету</button>
+      <button class="dq-action" type="button" id="dqProfileSignOut">Выйти из аккаунта</button>
+      <button class="dq-action" type="button" id="dqProfileCloseBottom">Закрыть</button>
+    </div>
+    <section id="dqProfilePublicPreview" hidden>
+      <h3 style="margin:16px 0 8px;color:#650b83">Так анкету видят другие участницы</h3>
+      <div class="dq-profile-public-card">
+        <div class="dq-profile-avatar" id="dqProfilePublicAvatar" aria-hidden="true">👑</div>
+        <h3 id="dqProfilePublicName"></h3>
+        <p id="dqProfilePublicLocation"></p>
+        <div class="dq-profile-public-field"><b>О себе</b><p id="dqProfilePublicBio"></p></div>
+        <div class="dq-profile-public-field"><b>Интересы</b><p id="dqProfilePublicInterests"></p></div>
+      </div>
+      <button class="dq-action" type="button" id="dqProfilePreviewBack">← Вернуться в кабинет</button>
+    </section>
+    <form id="dqProfileEditForm" hidden>
       <h3 style="margin:14px 0 6px;color:#650b83">Редактировать анкету</h3>
       <label for="dqProfileDisplayName">Как к тебе обращаться</label>
       <input id="dqProfileDisplayName" maxlength="40" placeholder="Имя или никнейм">
@@ -872,8 +889,7 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
       <p class="dq-note">Фото до 3 МБ. Его смогут видеть посетители публичного профиля, если мы включим общий каталог участниц.</p>
       <div class="dq-modal-actions">
         <button class="dq-action" type="submit" id="dqProfileSave">Сохранить анкету</button>
-        <button class="dq-action" type="button" id="dqProfileSignOut">Выйти из аккаунта</button>
-        <button class="dq-action" type="button" id="dqProfileCloseBottom">Закрыть</button>
+        <button class="dq-action" type="button" id="dqProfileCancelEdit">Отмена</button>
       </div>
     </form>
   </div>
@@ -887,11 +903,19 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
 #dqProfileModal .dq-profile-row strong{overflow-wrap:anywhere;text-align:right;max-width:65%}
 #dqProfileModal .dq-modal-card{color:#35104f}
 #dqProfileEditForm{margin-top:16px;padding-top:12px;border-top:2px solid #ead8f2}
+#dqProfileModal .dq-profile-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+#dqProfilePublicPreview{margin-top:14px}
+#dqProfilePublicPreview[hidden],#dqProfileEditForm[hidden]{display:none!important}
+#dqProfileModal .dq-profile-public-card{padding:14px;border:1px solid #e7c8ee;border-radius:16px;background:linear-gradient(145deg,#fffaff,#f8eaff)}
+#dqProfileModal .dq-profile-public-card h3{text-align:center;color:#650b83;margin:8px 0}
+#dqProfileModal .dq-profile-public-card>p{text-align:center;color:#765b83}
+#dqProfileModal .dq-profile-public-field{padding:10px 2px;border-top:1px solid #ead8f2;color:#4b205f}
+#dqProfileModal .dq-profile-public-field p{margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 #dqProfileEditForm label{display:block;margin:10px 0 5px;color:#5b1680;font-weight:700}
 #dqProfileEditForm input:not([type=file]),#dqProfileEditForm textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #d9b5e8;border-radius:10px;font:inherit;background:#fff}
 #dqProfileEditForm input[type=file]{width:100%;font-size:13px;color:#51206f}
 #dqProfileEditForm textarea{resize:vertical;min-height:80px}
-#dqProfileEditForm .dq-modal-actions{position:sticky;bottom:-24px;background:#fff8ef;padding:10px 0}
+#dqProfileEditForm .dq-modal-actions{display:flex;flex-wrap:wrap;gap:9px;padding:10px 0}
 </style>
 <nav id="nav">
 <button data-tab="universe">🌌 Женская вселенная</button>
@@ -3353,6 +3377,7 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
  const closeProfile=()=>{if(profileModal){profileModal.classList.remove('open');profileModal.setAttribute('aria-hidden','true');}};
  const showProfile=async()=>{
    if(!profileModal)return;
+   setProfilePanel('view');
    profileModal.classList.add('open');profileModal.setAttribute('aria-hidden','false');
    $('dqProfileName').textContent='Загрузка…';
    $('dqProfileEmail').textContent='—';
@@ -3390,6 +3415,29 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
      profileStatus('Не удалось загрузить профиль: '+(err?.message||'неизвестная ошибка'));
    }
  };
+ const editForm=$('dqProfileEditForm');
+ const publicPreview=$('dqProfilePublicPreview');
+ const setProfilePanel=panel=>{
+   if(editForm)editForm.hidden=panel!=='edit';
+   if(publicPreview)publicPreview.hidden=panel!=='preview';
+   const mainActions=$('dqProfileMainActions');
+   if(mainActions)mainActions.hidden=panel!=='view';
+ };
+ const fillPublicPreview=()=>{
+   const name=$('dqProfileName')?.textContent||'Участница';
+   const city=$('dqProfileCity')?.textContent||'—';
+   const country=$('dqProfileCountry')?.textContent||'—';
+   $('dqProfilePublicName').textContent=name;
+   $('dqProfilePublicLocation').textContent=[city,country].filter(x=>x&&x!=='—').join(', ')||'Место не указано';
+   $('dqProfilePublicBio').textContent=$('dqProfileBio')?.textContent||'—';
+   $('dqProfilePublicInterests').textContent=$('dqProfileInterests')?.textContent||'—';
+   const avatar=$('dqProfileAvatar')?.querySelector('img');
+   $('dqProfilePublicAvatar').innerHTML=avatar?'<img alt="Фотография профиля" src="'+avatar.src.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">':'👑';
+ };
+ $('dqProfileEditToggle')?.addEventListener('click',()=>setProfilePanel('edit'));
+ $('dqProfileCancelEdit')?.addEventListener('click',()=>setProfilePanel('view'));
+ $('dqProfilePreviewToggle')?.addEventListener('click',()=>{fillPublicPreview();setProfilePanel('preview');});
+ $('dqProfilePreviewBack')?.addEventListener('click',()=>setProfilePanel('view'));
  $('dqProfileClose')?.addEventListener('click',closeProfile);
  $('dqProfileCloseBottom')?.addEventListener('click',closeProfile);
  profileModal?.addEventListener('click',e=>{if(e.target===profileModal)closeProfile();});
@@ -3434,6 +3482,7 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
      if(avatarUrl)$('dqProfileAvatar').innerHTML='<img alt="Фотография профиля" src="'+avatarUrl+'">';
      $('dqProfileAvatarInput').value='';
      profileStatus('Анкета сохранена в Supabase.');
+     setProfilePanel('view');
      window.dispatchEvent(new CustomEvent('dq-profile-updated'));
    }catch(err){
      profileStatus('Не удалось сохранить анкету: '+(err?.message||'неизвестная ошибка'));
