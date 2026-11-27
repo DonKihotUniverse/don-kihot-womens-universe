@@ -1001,7 +1001,7 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
   <aside class="dq13-side">
     <h3>👑 Моё пространство</h3>
     <button type="button" id="dqOpenMyProfile">👩 Моя анкета</button>
-    <button data-go="universe">✉ Сообщения</button>
+    <button type="button" id="dqSidebarMessagesBtn" data-go="messages">✉ Сообщения</button>
     <button data-go="universe">🔔 Уведомления</button>
     <button data-go="universe">👭 Мои подруги</button>
     <button data-go="universe">💗 Избранное</button>
@@ -3580,8 +3580,11 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
    await openMailThread(b.dataset.mailOpen,b.dataset.peer,b.dataset.peerName);
  });
  $('dqMessagesBtn')?.addEventListener('click',openMail);
- document.querySelectorAll('[data-go="universe"]').forEach(b=>{
-   if(b.textContent.includes('Сообщения'))b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();openMail();},true);
+ // Левая кнопка «Сообщения»: отдельное действие, не переключение вкладки «Женская вселенная».
+ $('dqSidebarMessagesBtn')?.addEventListener('click',e=>{
+   e.preventDefault();
+   e.stopPropagation();
+   openMail();
  });
  client.auth.onAuthStateChange((_event,session)=>{
    mailUser=session?.user||null;
