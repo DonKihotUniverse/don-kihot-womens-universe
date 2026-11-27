@@ -571,6 +571,18 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
 .home-community-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.home-community-rules{background:#fff4fb;border:1px solid #e8c8f3;border-radius:14px;padding:13px;margin:14px 0;color:#542078}.home-community-rules ul{margin:7px 0 0;padding-left:22px;line-height:1.6}.home-feed-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.home-community-post{border-bottom:1px solid #ead8f1;padding:16px 0}.home-community-post:last-child{border-bottom:0}.home-community-post h3{margin:7px 0}.home-post-text{white-space:pre-wrap;line-height:1.55;margin:10px 0}.community-photo-grid{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.community-photo{width:125px;height:115px;padding:0;border:2px solid #e7c7f1;border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in}.community-photo img{width:100%;height:100%;object-fit:cover}.community-photo-modal{display:none;position:fixed;inset:0;z-index:12000;background:#16051deF;align-items:center;justify-content:center;padding:24px}.community-photo-modal.open{display:flex}.community-photo-modal img{max-width:min(94vw,1100px);max-height:88vh;object-fit:contain;border-radius:12px}.community-photo-modal button{position:absolute;right:22px;top:12px;border:0;background:#fff;color:#4b0877;border-radius:50%;width:42px;height:42px;font-size:28px;cursor:pointer}.recipe-comment .recipe-actions{margin-top:7px}.recipe-comment{border-top:1px solid #f0e5f6;padding:10px 0}.recipe-comment-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.recipe-comment-form input{flex:1;min-width:180px}.recipe-post{border-bottom:1px solid #f0e5f6;padding:14px 0}.recipe-post:last-child{border-bottom:0}
 </style>
 
+<style id="dq-live-map-style">
+#u-map .dq-map-form,#u-map > .u-card:nth-of-type(2){display:none!important}
+#dqLiveMapList .dq-live-city{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:8px 0;background:#fffaff;border:1px solid #ecd7f5;border-radius:13px;color:#4b205f}
+#dqLiveMapList .dq-live-city img{width:42px;height:42px;object-fit:cover;border-radius:50%;border:2px solid #ffd65a}
+#dqLiveMapList .dq-live-city .dq-live-meta{flex:1;min-width:0}
+#dqLiveMapList .dq-live-city b{display:block;color:#7413a0}
+#dqLiveMapList .dq-live-city small{color:#80658c}
+#dqSupabaseMapPins .dq-live-pin{cursor:pointer;outline:none}
+#dqSupabaseMapPins .dq-live-pin circle{fill:#ff5fa8;stroke:#fff3d2;stroke-width:3;filter:drop-shadow(0 2px 4px #24083f)}
+#dqSupabaseMapPins .dq-live-pin text{font-size:15px;text-anchor:middle;dominant-baseline:central;fill:white;pointer-events:none}
+#dqSupabaseMapPins .dq-live-pin:focus circle{stroke:#fff;stroke-width:5}
+</style>
 </head>
 <body>
 
@@ -793,6 +805,7 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
     <div class="dq-profile-row"><span>Никнейм</span><strong id="dqProfileName">Загрузка…</strong></div>
     <div class="dq-profile-row"><span>Электронная почта</span><strong id="dqProfileEmail">—</strong></div>
     <div class="dq-profile-row"><span>Город</span><strong id="dqProfileCity">—</strong></div>
+    <div class="dq-profile-row"><span>Страна</span><strong id="dqProfileCountry">—</strong></div>
     <div class="dq-profile-row"><span>О себе</span><strong id="dqProfileBio">—</strong></div>
     <div class="dq-profile-row"><span>Интересы</span><strong id="dqProfileInterests">—</strong></div>
     <div class="dq-profile-row"><span>Аккаунт создан</span><strong id="dqProfileCreated">—</strong></div>
@@ -803,10 +816,17 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
       <input id="dqProfileDisplayName" maxlength="40" placeholder="Имя или никнейм">
       <label for="dqProfileCityInput">Город</label>
       <input id="dqProfileCityInput" maxlength="80" placeholder="Например, Киев">
+      <label for="dqProfileCountryInput">Страна</label>
+      <input id="dqProfileCountryInput" maxlength="80" placeholder="Например, Украина">
       <label for="dqProfileBioInput">О себе</label>
       <textarea id="dqProfileBioInput" maxlength="500" rows="3" placeholder="Расскажи немного о себе"></textarea>
       <label for="dqProfileInterestsInput">Интересы</label>
       <input id="dqProfileInterestsInput" maxlength="200" placeholder="Книги, кино, путешествия…">
+      <label style="display:flex;align-items:flex-start;gap:9px;font-weight:600;margin:14px 0">
+        <input id="dqProfileShowOnMap" type="checkbox" style="width:auto;margin-top:3px">
+        <span>Показывать мой город на общей карте участниц</span>
+      </label>
+      <p class="dq-note">На карте будет виден только город и выбранное имя. Электронная почта и точный адрес не публикуются. Можно отключить показ в любой момент.</p>
       <label for="dqProfileAvatarInput">Фотография профиля</label>
       <input id="dqProfileAvatarInput" type="file" accept="image/png,image/jpeg,image/webp">
       <p class="dq-note">Фото до 3 МБ. Его смогут видеть посетители публичного профиля, если мы включим общий каталог участниц.</p>
@@ -1095,7 +1115,7 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
   <div class="u-view" id="u-map">
     <div class="u-card">
       <h3>🌍 Женская карта мира</h3>
-      <p class="u-muted">Отметь страну и город — пусть наша женская вселенная объединяет подруг по всему миру. Указывай только город, не домашний адрес. Пока записи сохраняются в этом браузере и видны только на этом устройстве.</p>
+      <p class="u-muted">Общая карта участниц. Здесь отображаются только города тех, кто самостоятельно включил показ в настройках своей анкеты. Точные адреса и электронная почта не публикуются.</p>
       <div class="dq-world-map" role="img" aria-label="Иллюстративная карта мира с отметками городов">
         <div class="dq-map-caption">♡ НАШ МИР · НАШИ ИСТОРИИ ♡</div>
         <svg viewBox="0 0 900 430" aria-hidden="true">
@@ -1118,8 +1138,12 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
           </g>
           <g fill="#fff" opacity=".9" font-size="13" font-family="Arial,sans-serif"><text x="118" y="205">АМЕРИКА</text><text x="418" y="390">АФРИКА</text><text x="625" y="220">АЗИЯ</text><text x="380" y="45">ЕВРОПА</text></g>
           <g id="dqMapPins"></g>
+          <g id="dqSupabaseMapPins"></g>
         </svg>
-        <div class="dq-map-legend"><span>💗</span> Твои сохранённые города на этом устройстве</div>
+        <div class="dq-map-legend"><span>💗</span> Города участниц, которые разрешили показ</div>
+        <div id="dqLiveMapStatus" class="u-muted" role="status" aria-live="polite" style="margin-top:12px">Подключаем общую карту…</div>
+        <div id="dqLiveMapList" class="u-list" style="margin-top:12px"></div>
+        <div id="dqLiveMapDetail" class="u-entry" style="display:none;margin-top:12px" aria-live="polite"></div>
       </div>
       <div id="dqMapMemberCard" class="u-entry" style="display:none;margin-top:12px" aria-live="polite"></div>
       <div class="dq-map-form">
@@ -3299,17 +3323,20 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
      if(userError)throw userError;
      if(!user){closeProfile();open();return;}
      const {data:profile,error:profileError}=await client.from('profiles')
-       .select('username,display_name,avatar_url,bio,city,interests,created_at').eq('id',user.id).maybeSingle();
+       .select('username,display_name,avatar_url,bio,city,country,interests,show_on_map,created_at').eq('id',user.id).maybeSingle();
      if(profileError)console.warn('Не удалось прочитать профиль:',profileError.message);
      const metadata=user.user_metadata||{};
      const displayName=profile?.display_name||profile?.username||metadata.display_name||metadata.username||'Участница';
      $('dqProfileName').textContent=displayName;
      $('dqProfileEmail').textContent=user.email||'—';
      $('dqProfileCity').textContent=profile?.city||'—';
+     $('dqProfileCountry').textContent=profile?.country||'—';
      $('dqProfileBio').textContent=profile?.bio||'—';
      $('dqProfileInterests').textContent=profile?.interests||'—';
      $('dqProfileDisplayName').value=profile?.display_name||profile?.username||metadata.display_name||metadata.username||'';
      $('dqProfileCityInput').value=profile?.city||'';
+     $('dqProfileCountryInput').value=profile?.country||'';
+     $('dqProfileShowOnMap').checked=profile?.show_on_map===true;
      $('dqProfileBioInput').value=profile?.bio||'';
      $('dqProfileInterestsInput').value=profile?.interests||'';
      const avatar=$('dqProfileAvatar');
@@ -3351,6 +3378,8 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
      const payload={
        display_name:displayName,
        city:$('dqProfileCityInput').value.trim()||null,
+       country:$('dqProfileCountryInput').value.trim()||null,
+       show_on_map:$('dqProfileShowOnMap').checked,
        bio:$('dqProfileBioInput').value.trim()||null,
        interests:$('dqProfileInterestsInput').value.trim()||null
      };
@@ -3359,11 +3388,13 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
      if(saveError)throw saveError;
      $('dqProfileName').textContent=displayName;
      $('dqProfileCity').textContent=payload.city||'—';
+     $('dqProfileCountry').textContent=payload.country||'—';
      $('dqProfileBio').textContent=payload.bio||'—';
      $('dqProfileInterests').textContent=payload.interests||'—';
      if(avatarUrl)$('dqProfileAvatar').innerHTML='<img alt="Фотография профиля" src="'+avatarUrl+'">';
      $('dqProfileAvatarInput').value='';
      profileStatus('Анкета сохранена в Supabase.');
+     window.dispatchEvent(new CustomEvent('dq-profile-updated'));
    }catch(err){
      profileStatus('Не удалось сохранить анкету: '+(err?.message||'неизвестная ошибка'));
    }finally{save.disabled=false;}
@@ -4315,4 +4346,102 @@ $('marketListings').addEventListener('click',ev=>{
 </script>
 
 
+
+<script id="dqSupabaseLiveMap">
+(()=> {
+ const URL='https://dgvoipiswtmtpzcofeau.supabase.co';
+ const KEY='sb_publishable_CCL3dzIEYT13rhn-N-dgtQ_npYoGE9q';
+ if(!window.supabase)return;
+ const db=window.supabase.createClient(URL,KEY);
+ const $=id=>document.getElementById(id);
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const status=t=>{const n=$('dqLiveMapStatus');if(n)n.textContent=t;};
+ let members=[];
+ const cityCoords={
+  'одесса':[520,151],'киев':[535,125],'харьков':[560,126],'львов':[490,127],'днепр':[545,145],
+  'запорожье':[555,157],'винница':[515,139],'чернигов':[535,112],'полтава':[550,137],'николаев':[525,163],
+  'херсон':[535,169],'сумы':[558,113],'ужгород':[480,137],'черкассы':[535,143],'житомир':[520,124],
+  'москва':[565,95],'минск':[530,105],'варшава':[485,110],'берлин':[450,105],'париж':[405,118],
+  'лондон':[390,105],'прага':[460,120],'вена':[465,133],'рим':[465,158],'мадрид':[405,155],
+  'стамбул':[535,165],'нью-йорк':[185,130],'торонто':[185,105],'лос-анджелес':[130,165],
+  'дубай':[590,205],'токио':[760,155],'пекин':[710,145],'сидней':[790,345]
+ };
+ const countryCoords=country=>{
+  const c=String(country||'').toLocaleLowerCase('ru');
+  if(/украин|молдов|польш|румын|герман|франц|итал|испан|британ|чех|словац|венгр|болгар|греци|австри|швейцар|нидерланд|бельги|литв|латв|эстон|беларус|серби|хорват|норвег|швед|финлян|дания/.test(c))return [505,130];
+  if(/сша|канада|мексик|америк|бразил|аргентин|чили|перу|колумби/.test(c))return [180,190];
+  if(/егип|марокк|алжир|тунис|нигери|кени|юар|африк/.test(c))return [440,285];
+  if(/китай|япони|коре|инд|пакистан|казахстан|узбекистан|груз|армени|азербайджан|таиланд|вьетнам|индонез|филипп|израил|сауд/.test(c))return [680,185];
+  if(/австрал|новая зеланд/.test(c))return [790,350];
+  return [520,220];
+ };
+ const coordsFor=m=>{
+  const city=String(m.city||'').trim().toLocaleLowerCase('ru');
+  if(cityCoords[city])return cityCoords[city];
+  const [x,y]=countryCoords(m.country);
+  return [x,y];
+ };
+ function render(){
+  const pins=$('dqSupabaseMapPins'),list=$('dqLiveMapList');
+  if(!pins||!list)return;
+  const detail=$('dqLiveMapDetail');if(detail){detail.style.display='none';detail.innerHTML='';}
+  const groups=new Map();
+  members.forEach(m=>{
+   const key=[m.city||'',m.country||''].join('|');
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(m);
+  });
+  const groupList=[...groups.entries()];
+  pins.innerHTML=groupList.map(([key,arr],i)=>{
+   const [x0,y0]=coordsFor(arr[0]);
+   const x=x0+((i%3)-1)*8,y=y0+(Math.floor(i/3)%3)*9;
+   return `<g class="dq-live-pin" data-live-map-index="${i}" role="button" tabindex="0" aria-label="${esc(arr[0].city)}, ${esc(arr[0].country)}: ${arr.length} участниц" transform="translate(${x} ${y})"><circle r="13"/><text y="1">♥</text></g>`;
+  }).join('');
+  list.innerHTML=members.length?groupList.map(([key,arr])=>{
+   const first=arr[0],city=esc(first.city||'Город не указан'),country=esc(first.country||'Страна не указана');
+   return `<div class="dq-live-city"><div class="dq-live-meta"><b>📍 ${city}, ${country}</b><small>${arr.length} ${arr.length===1?'участница разрешила показ':'участниц разрешили показ'}</small></div></div>`;
+  }).join(''):'<p class="u-muted">Пока никто не включил показ города. Если хочешь появиться на карте, открой «Мой аккаунт», укажи город и страну и включи соответствующую настройку.</p>';
+  status(members.length?`На общей карте: ${members.length} ${members.length===1?'участница':'участниц'} · ${groups.size} ${groups.size===1?'город':'города/городов'}.`:'Общая карта подключена. Пока нет участниц, разрешивших показывать свой город.');
+ }
+ async function load(){
+  const {data:{session},error:sessionError}=await db.auth.getSession();
+  if(sessionError){status('Не удалось проверить вход: '+sessionError.message);return;}
+  if(!session){members=[];render();status('Войди в аккаунт, чтобы просматривать общую карту участниц.');return;}
+  status('Загружаем города участниц из Supabase…');
+  const {data,error}=await db.from('profiles')
+   .select('id,display_name,avatar_url,city,country,show_on_map')
+   .eq('show_on_map',true)
+   .not('city','is',null)
+   .order('city',{ascending:true});
+  if(error){members=[];render();status('Не удалось загрузить карту: '+error.message+' Проверь SQL-настройку и права доступа.');return;}
+  members=(data||[]).filter(x=>x.city&&x.show_on_map);
+  render();
+ }
+ document.addEventListener('click',e=>{
+  const pin=e.target.closest?.('[data-live-map-index]');
+  if(pin){
+   const group=[...new Map(members.map(m=>[[m.city||'',m.country||''].join('|'),m])).values()];
+   const idx=Number(pin.getAttribute('data-live-map-index')),m=group[idx];
+   if(m){
+    const key=[m.city||'',m.country||''].join('|');
+    const people=members.filter(x=>[x.city||'',x.country||''].join('|')===key);
+    const detail=$('dqLiveMapDetail');
+    if(detail){
+     detail.style.display='block';
+     detail.innerHTML=`<h3 style="margin:0 0 10px;color:#7413a0">📍 ${esc(m.city)}${m.country?', '+esc(m.country):''}</h3>`+
+      people.map(person=>`<div class="dq-live-city">${person.avatar_url?`<img src="${esc(person.avatar_url)}" alt="">`:'<span style="font-size:28px">👩</span>'}<div class="dq-live-meta"><b>${esc(person.display_name||'Участница')}</b><small>Публичная анкета пока доступна только в пределах выбранного города</small></div></div>`).join('');
+    }
+    status(`В этом городе: ${people.length} ${people.length===1?'участница':'участниц'}.`);
+   }
+  }
+  if(e.target.closest?.('[data-u-open="map"]'))setTimeout(load,250);
+ });
+ document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('[data-live-map-index]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}
+ });
+ window.addEventListener('dq-profile-updated',load);
+ db.auth.onAuthStateChange(()=>{setTimeout(load,0);});
+ load();
+})();
+</script>
 </body></html>
