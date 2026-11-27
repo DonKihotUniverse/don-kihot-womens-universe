@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Дон Кихот — Женская вселенная v58</title>
+<title>Дон Кихот — Женская вселенная v84</title>
 <style>
 :root{--purple:#7b2cbf;--deep:#24113f;--gold:#ffd166;--cream:#fff8e8;--ink:#291b3b;--muted:#71627f;--line:#ead1ff;--pink:#ff5ca8;--blue:#35c6d8}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f6effb,#fff8ed);font-family:Arial,sans-serif;color:var(--ink)}
@@ -168,6 +168,14 @@ body{background:radial-gradient(circle at 12% 8%,#f9d8f1 0,transparent 28%),line
 nav{background:linear-gradient(90deg,#30054f,#5c087f,#30054f)!important;border:3px solid var(--dq-gold)!important;box-shadow:0 8px 25px #3b075b55!important}
 nav button,.btn{background:linear-gradient(145deg,#76209a,#420765)!important;color:#fff7e8!important;border:1px solid #ffd65a!important}
 nav button.active,nav button:hover,.btn.primary{background:linear-gradient(120deg,#f5b6e8,#d82b91)!important;color:#3b075b!important;border:2px solid #ffe68b!important}
+/* v68: акцент на Женском магазине */
+nav button[data-tab="wardrobe"]{background:linear-gradient(120deg,#ffb7e8,#e52b91)!important;color:#3b075b!important;border:2px solid #ffe68b!important;box-shadow:0 0 0 3px #ffd76a55,0 7px 18px #e52b9155!important;font-size:15px!important;font-weight:800!important;transform:scale(1.06)}
+.home-tile.market-featured{grid-column:span 2;min-height:170px;background:linear-gradient(130deg,#ffcf68 0%,#f26ab8 48%,#7620a5 100%);border:3px solid #fff0a6;box-shadow:inset 0 0 0 3px #ffffff66,0 10px 24px #48105e55;position:relative}
+.home-tile.market-featured span{font-size:58px}
+.home-tile.market-featured b{font-size:22px;color:#fff;text-shadow:0 2px 5px #3b075b99}
+.home-tile.market-featured:after{content:'НОВЫЙ РАЗДЕЛ';position:absolute;top:10px;right:12px;font:800 10px Arial,sans-serif;letter-spacing:1px;color:#4a145f;background:#ffe68b;padding:5px 9px;border-radius:20px}
+@media(max-width:650px){.home-tile.market-featured{grid-column:span 2;min-height:145px}.home-tile.market-featured span{font-size:46px}.home-tile.market-featured b{font-size:20px}}
+
 .card,.u-card,.u-entry,.home-tile{box-shadow:0 10px 28px #58107920!important}
 .card,.u-card{border-color:#e7b6f1!important}
 h2,h3,.home-tile h3{color:#68118b}
@@ -537,6 +545,32 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
 #u-secret .dq-secret-discussions .dq-secret-post-actions button,
 #u-secret .dq-secret-discussions .dq-secret-comment-form button { color:#64128a !important; }
 </style>
+
+<style id="dq-book-moderation-styles">
+.dq-recommendation-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.dq-book-moderator-note{padding:10px 12px;border:1px solid #e8c56e;border-radius:12px;background:#fff6df;color:#704b12!important;font-size:13px}.dq-recommendation-actions button{cursor:pointer}
+</style>
+
+<style>
+.wardrobe-hero{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:26px 30px;border-radius:22px;color:#fff;background:linear-gradient(120deg,#38105f,#8b36bd 55%,#df5595);box-shadow:0 12px 28px #55208022}.wardrobe-hero h2{color:#fff;font-size:30px;margin:8px 0}.wardrobe-hero p{margin:0;max-width:650px;color:#fff0fa;line-height:1.5}.wardrobe-kicker{font-size:10px;letter-spacing:3px;color:#ffe69a;font-weight:bold}.wardrobe-hero-icon{font-size:64px}.wardrobe-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0}.wardrobe-cats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.market-filter{border:1px solid #e3c7ff;border-radius:20px;padding:9px 13px;background:#fff;color:#542078;cursor:pointer}.market-filter.active{background:#7026a9;color:#fff;border-color:#7026a9}.market-tools{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:14px 0}.market-category-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 16px}.market-category-filter{border:1px solid #e3c7ff;border-radius:999px;padding:8px 12px;background:#fff;color:#542078;cursor:pointer;font:inherit;font-size:12px;font-weight:700;white-space:nowrap;transition:background .15s,border-color .15s,transform .15s}.market-category-filter:hover{border-color:#b65ad6;transform:translateY(-1px)}.market-category-filter.active{background:linear-gradient(110deg,#6c1a9b,#d82d91);border-color:#f4c95d;color:#fff;box-shadow:0 3px 10px #67208022}@media(max-width:600px){.market-category-filters{flex-wrap:nowrap;overflow-x:auto;padding:3px 1px 9px;scrollbar-width:thin}.market-category-filter{flex:0 0 auto}}.market-form{border:2px solid #d9a6ff}.market-listings{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}.market-card{background:#fff;border:1px solid #ead1ff;border-radius:17px;overflow:hidden;box-shadow:0 7px 20px #55208012}.market-photo{height:175px;background:linear-gradient(135deg,#f6effb,#fff8ed);display:flex;align-items:center;justify-content:center;font-size:54px;color:#b48acb;overflow:hidden}.market-photo img{width:100%;height:100%;object-fit:cover}.market-card-body{padding:14px}.market-card-body h3{font-size:17px;margin:8px 0;color:#542078}.market-kind{display:inline-block;border-radius:15px;padding:5px 9px;background:#f4e5ff;color:#65238f;font-size:11px;font-weight:bold}.market-price{font-size:20px;font-weight:bold;color:#8b2fc2;margin:7px 0}.market-meta{font-size:12px;color:#71627f;line-height:1.6}.market-desc{font-size:13px;line-height:1.5;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.market-card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.market-card-actions .btn{font-size:12px;padding:7px 10px}.market-empty{grid-column:1/-1;text-align:center;padding:32px;background:#fff;border:1px dashed #d9c0f0;border-radius:16px;color:#71627f}.market-contact{display:inline-block;margin-top:8px;color:#7026a9;font-weight:bold;overflow-wrap:anywhere}@media(max-width:600px){.wardrobe-hero{padding:20px}.wardrobe-hero-icon{font-size:42px}.wardrobe-hero h2{font-size:25px}.market-tools{grid-template-columns:1fr}}
+</style>
+<style id="community-recipe-styles">
+#recipes .recipe-post{background:#fff;border:1px solid #ead1f3;border-radius:15px;padding:15px;margin:12px 0;color:#542078;box-shadow:0 3px 12px #5b187010}
+#recipes .recipe-post h3{margin:5px 0;color:#6e169d}
+#recipes .recipe-tag{display:inline-block;background:#f3e4fb;border-radius:20px;padding:4px 10px;font-size:12px}
+#recipes .recipe-content{white-space:pre-wrap;line-height:1.55;margin:8px 0}
+#recipes .recipe-comments{background:#fff8fc;border:1px solid #f0def5;border-radius:12px;padding:10px;margin-top:12px}
+#recipes .recipe-comment{padding:7px 0;border-bottom:1px solid #f0e2f5}
+#recipes .recipe-comment:last-child{border-bottom:0}
+#recipes .recipe-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#recipes .recipe-actions button{margin:0}
+#recipes .recipe-comment-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#recipes .recipe-comment-form input{flex:1;min-width:180px}
+#recipes .recipe-report{border-top:1px solid #ead8f2;margin-top:10px;padding-top:10px}
+</style>
+<style id="v84-home-community-styles">
+.home-community-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.home-community-rules{background:#fff4fb;border:1px solid #e8c8f3;border-radius:14px;padding:13px;margin:14px 0;color:#542078}.home-community-rules ul{margin:7px 0 0;padding-left:22px;line-height:1.6}.home-feed-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.home-community-post{border-bottom:1px solid #ead8f1;padding:16px 0}.home-community-post:last-child{border-bottom:0}.home-community-post h3{margin:7px 0}.home-post-text{white-space:pre-wrap;line-height:1.55;margin:10px 0}.community-photo-grid{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.community-photo{width:125px;height:115px;padding:0;border:2px solid #e7c7f1;border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in}.community-photo img{width:100%;height:100%;object-fit:cover}.community-photo-modal{display:none;position:fixed;inset:0;z-index:12000;background:#16051deF;align-items:center;justify-content:center;padding:24px}.community-photo-modal.open{display:flex}.community-photo-modal img{max-width:min(94vw,1100px);max-height:88vh;object-fit:contain;border-radius:12px}.community-photo-modal button{position:absolute;right:22px;top:12px;border:0;background:#fff;color:#4b0877;border-radius:50%;width:42px;height:42px;font-size:28px;cursor:pointer}.recipe-comment .recipe-actions{margin-top:7px}.recipe-comment{border-top:1px solid #f0e5f6;padding:10px 0}.recipe-comment-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.recipe-comment-form input{flex:1;min-width:180px}.recipe-post{border-bottom:1px solid #f0e5f6;padding:14px 0}.recipe-post:last-child{border-bottom:0}
+</style>
+
 </head>
 <body>
 
@@ -747,7 +781,7 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
 </div>
 <nav id="nav">
 <button data-tab="universe">🌌 Женская вселенная</button>
-<button class="active" data-tab="home">Главная</button><button data-tab="media">Киноклуб участниц</button><button data-tab="books">Книги</button><button data-tab="contacts">Контакты</button><button data-tab="wardrobe">Гардероб</button><button data-tab="care">Уход</button><button data-tab="recipes">Рецепты</button><button data-tab="homework">Дом</button><button data-tab="cycle">Женский календарь</button>
+<button class="active" data-tab="home">Главная</button><button data-tab="media">Киноклуб участниц</button><button data-tab="books">Книжная гостиная</button><button data-tab="wardrobe">Женский магазин</button><button data-tab="recipes">Рецепты</button><button data-tab="homework">Дом</button>
 </nav>
 <main>
 <section id="home" class="panel active">
@@ -761,6 +795,8 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
     <button data-go="universe">💗 Избранное</button>
     <button data-go="universe">♛ Мои клубы</button>
     <button data-go="universe">💬 Мои обсуждения</button>
+    <button data-go="contacts">🔒 Мои контакты</button>
+    <button data-go="cycle">📅 Мой календарь</button>
     
     
     <div class="dq13-side-flourish">❧ ❦ ❧</div>
@@ -781,12 +817,12 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
       <div class="dq13-section-title"><h2>⭐ Популярные разделы Женской вселенной</h2><button data-go="universe">Все разделы →</button></div>
       <div class="dq13-cards">
         <button class="dq13-tile tile-cinema" data-go="media"><span>🍿</span><b>Кино-клуб</b><small>Что посмотреть сегодня?</small></button>
-        <button class="dq13-tile tile-books" data-go="books"><span>📚</span><b>Книжный клуб</b><small>Читаем и обсуждаем вместе</small></button>
+        <button class="dq13-tile tile-books" data-go="books"><span>📚</span><b>Книжная гостиная</b><small>Читаем и советуем друг другу</small></button>
         <button class="dq13-tile tile-love" data-go="universe"><span>💗</span><b>Отношения</b><small>Любовь, семья, страсть, доверие</small></button>
         <button class="dq13-tile tile-18" data-go="universe"><span>💋</span><b>Комната 18+</b><small>Откровенные разговоры без запретов</small><i>18+</i></button>
         <button class="dq13-tile tile-travel" data-go="universe"><span>🏝️</span><b>Путешествия</b><small>Маршруты, идеи, попутчицы</small></button>
         <button class="dq13-tile tile-food" data-go="recipes"><span>🍰</span><b>Кулинарный клуб</b><small>Рецепты, секреты, вдохновение</small></button>
-        <button class="dq13-tile tile-style" data-go="wardrobe"><span>👠</span><b>Мода и стиль</b><small>Образы, тренды, гардероб</small></button>
+        <button class="dq13-tile tile-style" data-go="wardrobe"><span>🛍️</span><b>Женский магазин</b><small>Покупаем, продаём, дарим и меняемся</small></button>
         <button class="dq13-tile tile-beauty" data-go="care"><span>🌺</span><b>Красота и здоровье</b><small>Уход, энергия, гармония</small></button>
       </div>
     </section>
@@ -857,13 +893,13 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
 
 <div class="home-tiles">
 
-<button class="home-tile" data-go="wardrobe"><span>👗</span><b>Гардероб</b></button>
+<button class="home-tile market-featured" data-go="wardrobe"><span>🛍️</span><b>Женский магазин</b></button>
 <button class="home-tile" data-go="care"><span>🌸</span><b>Уход за собой</b></button>
 <button class="home-tile" data-go="recipes"><span>🥗</span><b>Рецепты</b></button>
 <button class="home-tile" data-go="homework"><span>🏡</span><b>Дом</b></button>
 
 
-<button class="home-tile" data-go="cycle"><span>🌷</span><b>Женский календарь</b></button>
+
 <button class="home-tile" data-go="media"><span>🎬</span><b>Киноклуб участниц</b></button>
 <button class="home-tile" data-go="books"><span>📚</span><b>Книги</b></button>
 <button class="home-tile" data-go="contacts"><span>💌</span><b>Контакты</b></button>
@@ -1286,6 +1322,8 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
   </div>
 
   <div id="club-feed" class="club-view">
+    <div class="club-warning">👀 Читать темы могут все посетительницы. Чтобы создавать темы и отвечать, сохрани свою анкету участницы с никнеймом во вкладке «Моя анкета». В этой локальной версии записи пока хранятся только в этом браузере.</div>
+    <div id="clubForumNotices" aria-live="polite"></div>
     <div class="club-grid">
       <div class="club-card"><h3>❤️ Отношения и любовь</h3><div class="club-meta">Истории, вопросы и поддержка</div></div>
       <div class="club-card"><h3>💋 Интимная жизнь 18+</h3><div class="club-meta">Откровенные взрослые разговоры</div></div>
@@ -1427,6 +1465,12 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
       <div class="club-warning">Сейчас это локальный макет. Реальные права модератора, жалобы и блокировки появятся после регистрации пользователей и подключения серверной базы.</div>
       <div id="clubModSummary"></div>
       <div class="club-card" style="margin-top:16px">
+        <h3>💬 Модерация форума</h3>
+        <p class="small">Здесь находятся жалобы на темы и отдельные комментарии. Для каждой жалобы можно выбрать: оставить публикацию или удалить её. После решения участнице показывается уведомление.</p>
+        <div id="clubForumModSummary" class="club-warning" style="margin:10px 0"></div>
+        <div id="clubForumReports"><p class="empty">Пока жалоб нет.</p></div>
+      </div>
+      <div class="club-card" style="margin-top:16px">
         <h3>🌙 Секретная комната 18+</h3>
         <p class="small">Здесь собраны темы, которые участницы отправили на проверку, жалобы и уже одобренные публикации.</p>
         <div id="dqSecretModCounts" class="club-warning" style="margin:10px 0"></div>
@@ -1448,7 +1492,7 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
       <h2>✍️ Создать обсуждение</h2>
       <label>Раздел</label>
       <select id="clubCategory">
-        <option>❤️ Отношения и любовь</option><option>💋 Интимная жизнь 18+</option><option>🌹 Свидания</option><option>☕ Женские секреты</option><option>👠 Красота и тело</option><option>🎨 Хобби и увлечения</option>
+        <option>🌷 Общение обо всём</option><option>❤️ Отношения и семья</option><option>☕ Поболтаем за чашкой кофе</option><option>🤝 Нужен совет</option><option>💋 Интимная жизнь 18+</option><option>🌹 Свидания</option><option>👠 Красота и тело</option><option>🎨 Хобби и увлечения</option>
       </select>
       <label>Заголовок темы *</label><input id="clubPostTitle" maxlength="100" placeholder="О чём хотите поговорить?">
       <label>Текст обсуждения *</label><textarea id="clubPostText" maxlength="4000" placeholder="Поделитесь своей историей или задайте вопрос..."></textarea>
@@ -1503,13 +1547,183 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
     </section>
   </div>
 </section>
-<section id="books" class="panel"><div class="card"><h2>📚 Мои книги</h2><label>Название книги</label><input id="bookName" placeholder="Название"><label>Автор</label><input id="bookAuthor" placeholder="Автор"><label>Статус</label><select id="bookStatus"><option>Хочу прочитать</option><option>Читаю сейчас</option><option>Прочитано</option><option>Любимое</option></select><label>Заметки / оценка</label><input id="bookNote" placeholder="Впечатления, оценка"><p><button class="btn primary" id="addBook">Добавить книгу</button></p><div id="bookList"></div></div></section>
-<section id="contacts" class="panel"><div class="card"><h2>💌 Мои контакты</h2><label>Имя</label><input id="contactName" placeholder="Имя или как записать контакт"><label>Телефон</label><input id="contactPhone" type="tel" placeholder="+380..."><label>Электронная почта</label><input id="contactEmail" type="email" placeholder="name@example.com"><label>Telegram</label><input id="contactTelegram" placeholder="@username или ссылка"><label>TikTok</label><input id="contactTiktok" placeholder="@username или ссылка"><label>Заметка</label><input id="contactNote" placeholder="Дополнительная информация"><p><button class="btn primary" id="addContact">Сохранить контакт</button></p><div id="contactList"></div></div></section>
+<section id="books" class="panel">
+  <div class="dq-media-wrap">
+    <header class="dq-media-hero">
+      <div class="dq-media-kicker">✦ ДОН КИХОТ · ЖЕНСКАЯ ВСЕЛЕННАЯ ✦</div>
+      <h2>📚 Книжная гостиная</h2>
+      <p>Место, где участницы делятся книгами, которые тронули, вдохновили или заставили задуматься. Найди свою следующую любимую историю ♡</p>
+      <div class="dq-media-stats" id="dqBookStats" aria-live="polite"></div>
+    </header>
+    <section class="dq-media-block">
+      <div class="dq-media-heading"><div><span>💌</span><h3>Книги советуют участницы</h3></div><p>Только личные впечатления и настоящие рекомендации</p></div>
+      <p class="dq-recs-intro">Прочитала книгу, которая тебе понравилась? Расскажи о ней другим: укажи название и автора, выбери жанр, поставь оценку и поделись впечатлениями. Ссылку можно добавить по желанию.</p>
+      <div class="dq-recs-form" id="dqBookForm">
+        <label>Как тебя подписать<input id="dqBookNick" maxlength="40" placeholder="Например, ЛедиРоза (необязательно)"></label>
+        <label>Название книги *<input id="dqBookTitle" maxlength="140" placeholder="Название книги" required></label>
+        <label>Автор *<input id="dqBookAuthor" maxlength="100" placeholder="Имя автора" required></label>
+        <label>Жанр<select id="dqBookGenre"><option>Роман</option><option>Любовный роман</option><option>Детектив</option><option>Психология</option><option>Саморазвитие</option><option>Фэнтези</option><option>Фантастика</option><option>Историческая проза</option><option>Драма</option><option>Классика</option><option>Бизнес</option><option>Другое</option></select></label>
+        <label>Твоя оценка<select id="dqBookRating"><option value="10">10/10 — восторг</option><option value="9">9/10</option><option value="8">8/10</option><option value="7">7/10</option><option value="6">6/10</option><option value="5">5/10</option><option value="4">4/10</option><option value="3">3/10</option><option value="2">2/10</option><option value="1">1/10</option></select></label>
+        <label class="dq-recs-url">Ссылка на книгу или страницу автора<input id="dqBookUrl" type="url" maxlength="500" placeholder="https://... (необязательно)"></label>
+        <label class="dq-recs-review">Почему советуешь прочитать?<textarea id="dqBookReview" maxlength="1200" rows="4" placeholder="Поделись впечатлением без крупных спойлеров. Кому особенно понравится эта книга?"></textarea></label>
+        <button class="btn primary" id="dqPublishBookRecommendation" type="button">💜 Опубликовать рекомендацию</button>
+      </div>
+      <div class="dq-recs-note" id="dqBookStatus" role="status">Пожалуйста, делись впечатлениями уважительно и не публикуй незаконные копии книг.</div>
+      <div class="dq-recs-feed-head"><h3>🌷 Рекомендации участниц</h3><span id="dqBookCount">Пока нет публикаций</span></div>
+      <label class="dq-recs-search">🔎 Найти книгу<input id="dqBookSearch" type="search" placeholder="Поиск по названию, автору, жанру или впечатлениям" autocomplete="off"></label>
+      <div id="dqBookRecommendationsList" class="dq-recs-feed" aria-live="polite"></div>
+      <p class="dq-media-footnote">В этой HTML-версии рекомендации сохраняются в браузере на этом устройстве. Чтобы все участницы видели общую ленту с разных устройств, потребуется подключить сервер и общую базу данных.</p>
+    </section>
 
-<section id="wardrobe" class="panel"><div class="card"><h2>👗 Мой гардероб</h2><label>Название вещи</label><input id="wname" placeholder="Например, белая рубашка"><label>Категория</label><select id="wcat"><option>Верх</option><option>Низ</option><option>Платья</option><option>Обувь</option><option>Аксессуары</option><option>Верхняя одежда</option><option>Другое</option></select><p><button class="btn primary" id="addWardrobe">Добавить вещь</button></p><div id="wardrobeList"></div></div></section>
+    <section class="dq-reading-block" aria-labelledby="dqReadingTitle">
+      <div class="dq-reading-hero">
+        <div class="dq-reading-kicker">🌷 НАШ МАЛЕНЬКИЙ КНИЖНЫЙ КРУГ</div>
+        <h2 id="dqReadingTitle">📖 Читаем вместе</h2>
+        <p>Предлагай книгу, выбирай её вместе с другими участницами и делись мыслями по ходу чтения. Здесь каждая страница становится поводом для разговора.</p>
+      </div>
+      <div class="dq-reading-layout">
+        <div class="dq-reading-card">
+          <h3>📚 Предложить книгу для общего чтения</h3>
+          <div class="dq-reading-form">
+            <label>Как тебя подписать<input id="dqReadingNick" maxlength="40" placeholder="Например, ЛедиРоза"></label>
+            <label>Название книги *<input id="dqReadingBookTitle" maxlength="140" placeholder="Название книги" required></label>
+            <label>Автор *<input id="dqReadingBookAuthor" maxlength="100" placeholder="Имя автора" required></label>
+            <button type="button" class="btn primary" id="dqReadingSuggest">💜 Предложить книгу</button>
+          </div>
+          <div class="dq-reading-status" id="dqReadingStatus" role="status">Голосуй за понравившееся предложение. Один участник — один голос; его можно перенести на другую книгу.</div>
+        </div>
+        <div class="dq-reading-card dq-reading-vote-card">
+          <h3>🗳️ Выбираем следующую книгу</h3>
+          <p class="dq-reading-hint">Нажми «Голосовать». Если передумаешь, выбери другую книгу — твой голос автоматически перенесётся.</p>
+          <div id="dqReadingProposals" class="dq-reading-proposals" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="dq-reading-card dq-reading-discussion-card">
+        <div class="dq-reading-discussion-head">
+          <div><h3>💬 Разговоры о прочитанном</h3><p>Выбери книгу из предложенных и оставь свой отзыв или вопрос.</p></div>
+          <span id="dqReadingCommentCount" class="dq-reading-count">0 сообщений</span>
+        </div>
+        <div class="dq-reading-form dq-reading-comment-form">
+          <label>К какой книге относится сообщение?<select id="dqReadingCommentBook"><option value="">Сначала предложите книгу</option></select></label>
+          <label>Как тебя подписать<input id="dqReadingCommentNick" maxlength="40" placeholder="Имя или псевдоним"></label>
+          <label>Твоё сообщение<textarea id="dqReadingCommentText" rows="4" maxlength="1200" placeholder="Что думаешь о героях? Какой момент запомнился? Можно задать вопрос другим участницам..."></textarea></label>
+          <button type="button" class="btn primary" id="dqReadingCommentPublish">💬 Опубликовать сообщение</button>
+        </div>
+        <div id="dqReadingDiscussions" class="dq-reading-discussions" aria-live="polite"></div>
+      </div>
+      <p class="dq-media-footnote">Важно: в этой HTML-версии предложения, голоса и обсуждения сохраняются в браузере на этом устройстве. Для общей работы всех участниц с разных устройств понадобится сервер и общая база данных.</p>
+    </section>
+  </div>
+</section>
+<section id="contacts" class="panel">
+<div class="card" id="contactsPinGate" style="max-width:560px;margin:20px auto;text-align:center;border:2px solid #ffd166;border-radius:20px;padding:24px;background:#fff8e8">
+  <div style="font-size:34px">🔐</div><h2 style="margin-top:8px">Личные контакты</h2>
+  <p id="contactsPinHint">Этот раздел защищён личным PIN-кодом. При первом входе придумай код из 4–6 цифр.</p>
+  <label for="contactsPinInput">PIN-код</label><input id="contactsPinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••" style="max-width:260px;text-align:center;font-size:24px;letter-spacing:8px;margin:10px auto">
+  <div id="contactsPinConfirmWrap" style="display:none"><label for="contactsPinConfirm">Повтори PIN-код</label><input id="contactsPinConfirm" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••" style="max-width:260px;text-align:center;font-size:24px;letter-spacing:8px;margin:10px auto"></div>
+  <p><button class="btn primary" type="button" id="contactsPinSubmit">Продолжить</button></p><p id="contactsPinMessage" role="status" style="min-height:20px;color:#a12b55"></p>
+  <p class="small">PIN — это дополнительная локальная блокировка интерфейса, а не полноценная защита данных. В этой HTML-версии данные хранятся в браузере.</p>
+</div>
+<div id="contactsPrivateContent" style="display:none"><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2>💌 Мои контакты</h2><button class="btn" type="button" id="contactsLockNow">🔒 Заблокировать</button></div><label>Имя</label><input id="contactName" placeholder="Имя или как записать контакт"><label>Телефон</label><input id="contactPhone" type="tel" placeholder="+380..."><label>Электронная почта</label><input id="contactEmail" type="email" placeholder="name@example.com"><label>Telegram</label><input id="contactTelegram" placeholder="@username или ссылка"><label>TikTok</label><input id="contactTiktok" placeholder="@username или ссылка"><label>Заметка</label><input id="contactNote" placeholder="Дополнительная информация"><p><button type="button" class="btn primary" id="addContact">Сохранить контакт</button></p><p id="contactSaveStatus" role="status" aria-live="polite" style="min-height:22px;color:#4b176b;font-weight:600"></p><div id="contactList"></div></div></div></section>
+
+<section id="wardrobe" class="panel">
+<div class="wardrobe-hero"><div><div class="wardrobe-kicker">ДОН КИХОТ · ЖЕНСКАЯ ВСЕЛЕННАЯ</div><h2>🛍️ Женский магазин</h2><p>Вещи для себя и близких: дарим, продаём, меняемся и делимся выгодными находками.</p></div><div class="wardrobe-hero-icon">🛍️</div></div>
+<div class="wardrobe-actions"><button class="btn primary" type="button" id="marketOpenForm">＋ Разместить объявление</button><span class="small">Пока объявления сохраняются в этом браузере.</span></div>
+<div class="wardrobe-cats" id="marketTypeFilters"><button class="market-filter active" data-kind="all">Все объявления</button><button class="market-filter" data-kind="Даром">🎁 Отдам даром</button><button class="market-filter" data-kind="Продам б/у">♻️ Продам б/у</button><button class="market-filter" data-kind="Продам новое">✨ Новое</button><button class="market-filter" data-kind="Обменяю">🔄 Обмен</button><button class="market-filter" data-kind="Где дешевле">💜 Где дешевле</button></div>
+<div class="market-tools"><input id="marketSearch" placeholder="Поиск: платье, коляска, кофемашина…"><select id="marketCategory" aria-label="Фильтр по категории" style="display:none"><option value="all">Все категории</option><option>Одежда и обувь</option><option>Сумки и аксессуары</option><option>Детские вещи</option><option>Игрушки и товары для детей</option><option>Дом и интерьер</option><option>Техника и электроника</option><option>Книги и канцелярия</option><option>Красота и уход</option><option>Спорт и отдых</option><option>Другое</option></select></div>
+<div class="market-category-filters" id="marketCategoryFilters" aria-label="Фильтры по категориям">
+<button type="button" class="market-category-filter active" data-cat="all">Все товары</button>
+<button type="button" class="market-category-filter" data-cat="Одежда и обувь">👗 Одежда и обувь</button>
+<button type="button" class="market-category-filter" data-cat="Сумки и аксессуары">👜 Аксессуары</button>
+<button type="button" class="market-category-filter" data-cat="Детские вещи">🧸 Детские вещи</button>
+<button type="button" class="market-category-filter" data-cat="Игрушки и товары для детей">🪁 Игрушки</button>
+<button type="button" class="market-category-filter" data-cat="Дом и интерьер">🏡 Дом</button>
+<button type="button" class="market-category-filter" data-cat="Техника и электроника">📱 Техника</button>
+<button type="button" class="market-category-filter" data-cat="Книги и канцелярия">📚 Книги</button>
+<button type="button" class="market-category-filter" data-cat="Красота и уход">🌸 Красота и уход</button>
+<button type="button" class="market-category-filter" data-cat="Спорт и отдых">⚽ Спорт и отдых</button>
+<button type="button" class="market-category-filter" data-cat="Другое">✨ Другое</button>
+</div>
+<div id="marketForm" class="card market-form" style="display:none"><div class="row" style="justify-content:space-between"><h3 id="marketFormTitle">Новое объявление</h3><button class="btn" type="button" id="marketCloseForm">Закрыть</button></div><div class="grid"><div><label>Что вы хотите сделать?</label><select id="marketKind"><option>Даром</option><option>Продам б/у</option><option>Продам новое</option><option>Обменяю</option><option>Где дешевле</option></select></div><div><label>Категория</label><select id="marketCat"><option>Одежда и обувь</option><option>Сумки и аксессуары</option><option>Детские вещи</option><option>Игрушки и товары для детей</option><option>Дом и интерьер</option><option>Техника и электроника</option><option>Книги и канцелярия</option><option>Красота и уход</option><option>Спорт и отдых</option><option>Другое</option></select></div></div><label>Название</label><input id="marketName" maxlength="90" placeholder="Например, детская куртка, размер 110"><div class="grid"><div><label>Цена (грн, если есть)</label><input id="marketPrice" type="number" min="0" step="1" placeholder="Оставьте пустым, если бесплатно или цена не указана"></div><div><label>Размер / состояние / важные детали</label><input id="marketDetails" maxlength="120" placeholder="Размер M, отличное состояние"></div></div><div id="marketExchangeFields" style="display:none;padding:12px;border:1px dashed #c58add;border-radius:12px;background:#fff8ff;margin:10px 0"><label>🔄 На что хотите обменять?</label><input id="marketWanted" maxlength="180" placeholder="Например, сумка, детская куртка 110 или предложите свой вариант"><label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input id="marketFlexible" type="checkbox" style="width:auto"> Рассмотрю другие предложения</label></div><label>Описание</label><textarea id="marketDescription" maxlength="800" placeholder="Расскажите о вещи, условиях обмена или о выгодной находке"></textarea><div class="grid"><div><label>Город</label><input id="marketCity" maxlength="60" placeholder="Например, Харьков"></div><div><label>Как связаться</label><input id="marketContact" maxlength="100" placeholder="Telegram, телефон или другой способ связи"></div></div><label>Фото (необязательно, до 2 МБ)</label><input id="marketPhoto" type="file" accept="image/*"><p class="small">Не публикуйте личные документы и чужие фотографии без разрешения.</p><div class="row"><button class="btn primary" type="button" id="marketSave">Опубликовать</button><button class="btn" type="button" id="marketCancel">Отмена</button></div><p id="marketStatus" class="small" role="status"></p></div>
+<div class="market-shelf-heading"><h3>🛍️ Наши товары</h3><span id="marketListingCount" class="small">0 объявлений</span></div>
+<div id="marketListings" class="market-listings"></div>
+<details class="card" id="marketModeratorTools" style="margin-top:18px"><summary style="cursor:pointer;font-weight:800;color:#9b197f;font-size:17px">🛡️ Модератору и управление обменами <span id="marketModCounts" class="small"></span></summary><p class="small">Локальный режим: жалобы и предложения видны только в этом браузере. Для общей модерации между участницами понадобится сервер.</p><section style="margin-top:12px"><h3>🚩 Жалобы на объявления</h3><div id="marketReportsList" class="small">Пока жалоб нет.</div></section><section style="margin-top:16px"><h3>🤝 Предложения обмена</h3><div id="marketExchangeOffersList" class="small">Пока предложений нет.</div></section></details>
+<div class="card" style="margin-top:22px"><h3>🧺 Мои вещи</h3><p class="small">Личный список вещей остаётся на месте — это не публичные объявления.</p><label>Название вещи</label><input id="wname" placeholder="Например, белая рубашка"><label>Цена (грн, необязательно)</label><input id="wprice" type="number" min="0" step="1" placeholder="Например, 500"><label>Категория</label><select id="wcat"><option>Верх</option><option>Низ</option><option>Платья</option><option>Обувь</option><option>Аксессуары</option><option>Верхняя одежда</option><option>Другое</option></select><p><button class="btn primary" id="addWardrobe">Добавить вещь</button></p><div id="wardrobeList"></div></div>
+</section>
 <section id="care" class="panel"><div class="card"><h2>🌷 Забота о себе</h2><label>Что запланировать?</label><input id="cname" placeholder="Например, маска для волос"><label>Когда</label><input id="cdate" type="date"><p><button class="btn primary" id="addCare">Добавить напоминание</button></p><div id="careList"></div></div></section>
-<section id="recipes" class="panel"><div class="card"><h2>🥗 Мои рецепты</h2><label>Название блюда</label><input id="rname" placeholder="Название"><label>Ингредиенты и способ приготовления</label><textarea id="rtext" placeholder="Запишите рецепт..."></textarea><p><button class="btn primary" id="addRecipe">Сохранить рецепт</button></p><div id="recipeList"></div></div></section>
-<section id="homework" class="panel"><div class="card"><h2>🏡 Домашние дела</h2><label>Новое дело</label><div class="row"><input id="htask" placeholder="Например, полить цветы"><button class="btn primary" id="addTask">Добавить</button></div><div id="taskList"></div></div></section>
+<section id="recipes" class="panel">
+  <div class="card">
+    <h2>🍲 Кулинарная гостиная</h2>
+    <p class="small">Делимся любимыми блюдами, семейными рецептами и обсуждаем кулинарные идеи по-доброму.</p>
+    <div style="background:#fff4fb;border:1px solid #e8c8f3;border-radius:14px;padding:14px;margin:12px 0;color:#542078">
+      <h3 style="margin:0 0 8px;color:#b51a91">💗 Правила общения</h3>
+      <ul style="margin:6px 0 0;padding-left:22px;line-height:1.65">
+        <li>Общаемся уважительно и без хамства, оскорблений и насмешек.</li>
+        <li>Не критикуем человека — можно вежливо обсуждать рецепт и делиться советами.</li>
+        <li>Не размещаем рекламу, спам и чужие личные данные без разрешения.</li>
+        <li>Если рецепт или комментарий нарушает правила, нажмите «Пожаловаться».</li>
+        <li>Критика должна быть доброжелательной: у каждой хозяйки свой вкус и опыт.</li>
+      </ul>
+    </div>
+    <h3 style="color:#b51a91">✨ Поделиться рецептом</h3>
+    <label for="communityRecipeAuthor">Как к вам обращаться (необязательно)</label>
+    <input id="communityRecipeAuthor" placeholder="Ваше имя или ник">
+    <label for="communityRecipeTitle">Название блюда</label>
+    <input id="communityRecipeTitle" placeholder="Например, домашний яблочный пирог">
+    <label for="communityRecipeCategory">Раздел</label>
+    <select id="communityRecipeCategory">
+      <option>Первые блюда</option><option>Основные блюда</option><option>Салаты и закуски</option><option>Выпечка</option><option>Десерты</option><option>Завтраки</option><option>Заготовки</option><option>Полезное питание</option><option>Кухни мира</option><option>Другое</option>
+    </select>
+    <label for="communityRecipeIngredients">Ингредиенты</label>
+    <textarea id="communityRecipeIngredients" rows="3" placeholder="Перечислите ингредиенты и количество"></textarea>
+    <label for="communityRecipeSteps">Приготовление</label>
+    <textarea id="communityRecipeSteps" rows="5" placeholder="Опишите приготовление по шагам"></textarea>
+    <label for="communityRecipePhotos">Фотографии блюда или процесса (до 3 штук, каждое фото до 2 МБ)</label>
+    <input id="communityRecipePhotos" type="file" accept="image/*" multiple><div id="communityRecipePhotoPreview" class="small"></div>
+    <p class="small">Фотографии будут уменьшены перед сохранением.</p>
+    <p><button type="button" class="btn primary" id="publishCommunityRecipe">Опубликовать рецепт</button></p>
+    <p class="small">Публикации, комментарии и жалобы пока сохраняются только в этом браузере. Для общей гостиной между участницами понадобится сервер.</p>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0">📖 Рецепты участниц</h2>
+      <span class="small" id="communityRecipeCount">0 рецептов</span>
+    </div>
+    <div id="communityRecipeFeed"><p class="empty">Пока рецептов нет. Поделитесь первым! 🌷</p></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <details id="recipeModerationDetails">
+      <summary style="cursor:pointer;color:#a31391;font-weight:700">🛡️ Жалобы и модерация рецептов <span id="recipeReportCount">· жалоб: 0</span></summary>
+      <p class="small">Проверяйте жалобы. Если публикация соответствует правилам — оставьте её. Если нарушает — удалите.</p>
+      <div id="communityRecipeReports"><p class="empty">Пока жалоб нет.</p></div>
+    </details>
+  </div>
+  <div hidden aria-hidden="true">
+    <input id="rname"><textarea id="rtext"></textarea><button id="addRecipe" type="button">Сохранить рецепт</button><div id="recipeList"></div>
+  </div>
+</section>
+<section id="homework" class="panel">
+  <div class="card">
+    <h2>🏡 Домашняя гостиная</h2>
+    <p class="small">Делимся полезными домашними советами, рассказываем о комнатных цветах, показываем фотографии и общаемся по-доброму.</p>
+    <div class="home-community-tabs" role="group" aria-label="Темы домашней гостиной">
+      <button type="button" class="btn primary" data-home-category="Домашние советы">🧺 Домашние советы</button>
+      <button type="button" class="btn" data-home-category="Комнатные цветы">🌿 Комнатные цветы</button>
+    </div>
+    <div class="home-community-rules"><b>💗 Правила общения</b><ul><li>Общаемся уважительно, без оскорблений и насмешек.</li><li>Советы даём доброжелательно, чужой опыт уважаем.</li><li>Не размещаем рекламу, спам и чужие личные данные.</li><li>Если публикация или комментарий нарушает правила, можно пожаловаться.</li></ul></div>
+    <h3 id="homePostFormTitle">✨ Поделиться советом</h3>
+    <label for="homePostAuthor">Как к вам обращаться (необязательно)</label><input id="homePostAuthor" maxlength="50" placeholder="Ваше имя или ник">
+    <label for="homePostTitle">Заголовок</label><input id="homePostTitle" maxlength="120" placeholder="Например, как ухаживать за фиалками">
+    <label for="homePostText">Ваша идея или совет</label><textarea id="homePostText" rows="5" maxlength="3000" placeholder="Поделитесь своим опытом..."></textarea>
+    <label for="homePostPhotos">Фотографии (до 3 штук, каждое фото до 2 МБ)</label><input id="homePostPhotos" type="file" accept="image/*" multiple><div id="homePostPhotoPreview" class="small"></div>
+    <p class="small">Фотографии будут уменьшены перед сохранением, чтобы занимать меньше места.</p>
+    <div class="row"><button type="button" class="btn primary" id="publishHomePost">Опубликовать</button><button type="button" class="btn" id="cancelHomeEdit" hidden>Отмена редактирования</button></div>
+    <p class="small" id="homePostStatus" role="status"></p>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="home-feed-head"><h2 style="margin:0">🌸 Публикации участниц</h2><span class="small" id="homePostCount">0 публикаций</span></div><div id="homeCommunityFeed"><p class="empty">Пока публикаций нет. Будьте первой! 🌷</p></div></div>
+  <div class="card" style="margin-top:16px"><details id="homeModerationDetails"><summary style="cursor:pointer;color:#a31391;font-weight:700">🛡️ Жалобы и модерация <span id="homeReportCount">· жалоб: 0</span></summary><p class="small">Если публикация или комментарий соответствует правилам — оставьте его. Если нарушает — удалите.</p><div id="homeCommunityReports"><p class="empty">Пока жалоб нет.</p></div></details></div>
+  <div hidden aria-hidden="true"><input id="htask"><button id="addTask" type="button">Добавить</button><div id="taskList"></div></div>
+</section>
 
 
 
@@ -1519,10 +1733,10 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
 <p>Отмечайте начало месячных и наблюдайте за своим циклом. Прогнозы овуляции и фертильного окна приблизительные и не подходят для предотвращения беременности.</p>
 <div class="grid">
  <div><label>Дата начала последних месячных</label><input id="cycleStart" type="date"></div>
- <div><label>Средняя длина цикла (дней)</label><input id="cycleLength" type="number" min="21" max="45" step="1" value="28"></div>
- <div><label>Обычная длительность месячных (дней)</label><input id="periodLength" type="number" min="1" max="10" step="1" value="5"></div>
+ <div><label for="cycleLength"><b>Длина цикла</b> (дней)</label><input id="cycleLength" type="number" inputmode="numeric" min="21" max="45" step="1" value="28" placeholder="Например, 28"><div class="small" style="margin-top:4px">От первого дня одних месячных до первого дня следующих. Обычно указывают одно число от 21 до 45.</div></div>
+ <div><label for="periodLength"><b>Сколько дней идут месячные</b></label><input id="periodLength" type="number" inputmode="numeric" min="1" max="10" step="1" value="5" placeholder="Например, 5"><div class="small" style="margin-top:4px">Укажи продолжительность кровотечения в днях, например 3, 5 или 7.</div></div>
 </div>
-<p><button class="btn primary" id="saveCycleSettings">Сохранить настройки цикла</button></p>
+<p><button type="button" class="btn primary" id="saveCycleSettings">Сохранить настройки цикла</button></p>
 <div class="grid">
  <div class="card"><div class="small">Следующие месячные (примерно)</div><div class="stat" id="nextPeriod">—</div></div>
  <div class="card"><div class="small">Овуляция (примерно)</div><div class="stat" id="ovulationDate">—</div></div>
@@ -1531,18 +1745,17 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
 <div class="month-head"><button id="prevMonth" type="button">‹</button><strong id="monthTitle"></strong><button id="nextMonth" type="button">›</button></div>
 <div class="cycle-calendar" id="cycleCalendar"></div>
 <div class="legend"><span><i class="dot period"></i> Месячные</span><span><i class="dot fertile"></i> Фертильные дни</span><span><i class="dot ovulation"></i> Овуляция</span></div>
-<div class="card" style="margin-top:20px"><h3>❤️ Дни интимной близости</h3><p class="small">Личные отметки видны только после разблокировки приложения.</p><label>Дата</label><input id="intimacyDate" type="date"><label>Заметка (необязательно)</label><input id="intimacyNote" placeholder="Личная заметка"><p><button class="btn primary" id="addIntimacy">Добавить отметку</button></p><div id="intimacyList"></div></div>
+<div class="card" style="margin-top:20px"><h3>❤️ Дни интимной близости</h3><p class="small">Личные отметки видны только после разблокировки приложения.</p><label>Дата</label><input id="intimacyDate" type="date"><label>Заметка (необязательно)</label><input id="intimacyNote" placeholder="Личная заметка"><p><button type="button" class="btn primary" id="addIntimacy">Добавить отметку</button> <button type="button" class="btn" id="cancelIntimacyEdit" hidden>Отмена</button></p><p class="small" id="intimacyStatus" role="status" aria-live="polite"></p><div id="intimacyList"></div></div>
 <h3 style="margin-top:22px">История начала месячных</h3>
 <div id="cycleHistory"></div>
 <label>Заметка о самочувствии (необязательно)</label>
 <textarea id="cycleNote" placeholder="Например, настроение, боль или другие наблюдения"></textarea>
-<p><button class="btn" id="saveCycleNote">Сохранить заметку</button></p>
-<div id="cycleNotes"></div>
+<p><button type="button" class="btn" id="saveCycleNote">Сохранить заметку</button> <button type="button" class="btn" id="cancelCycleNoteEdit" hidden>Отмена</button></p><p class="small" id="cycleNoteStatus" role="status" aria-live="polite"></p><div id="cycleNotes"></div>
 <p class="small">Важно: расчёт по календарю не подтверждает овуляцию. Цикл может меняться, а прогноз может ошибаться. Для контрацепции не полагайтесь на эти даты.</p>
 </div>
 </section>
 
-<div class="card"><div class="row"><div><strong>Резервная копия данных</strong><div class="small">Скачайте файл, чтобы сохранить свои записи.</div></div><button class="btn" id="exportData">Скачать копию</button><button class="btn" id="importBtn">Восстановить копию</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></div>
+<div class="card"><div class="row"><div><strong>Резервная копия данных</strong><div class="small">Скачайте файл, чтобы сохранить свои записи.</div></div><button type="button" class="btn" id="exportData">Скачать копию</button><button type="button" class="btn" id="importBtn">Восстановить копию</button><input id="importFile" type="file" accept=".json,application/json" hidden></div><p class="small" id="backupStatus" role="status" aria-live="polite"></p></div>
 </main><footer class="site-footer">
   <div class="footer-brand">⚔️ Дон Кихот — Женская вселенная</div>
   <div class="footer-contact">Связаться: <a href="mailto:donkihotn@gmail.com">donkihotn@gmail.com</a></div>
@@ -1556,20 +1769,26 @@ localStorage.removeItem('don_quixote_encrypted_v1');
 localStorage.removeItem('female_helper_v1');
 
 const keys=['wardrobe','care','recipes','tasks','cycleStarts','cycleNotes','media','books','contacts','intimacy'];
-let db={}; // Запуск с чистыми данными по запросу пользователя.
+let db={}; try{db=JSON.parse(localStorage.getItem('female_universe_v1')||'{}')||{};}catch(e){db={};}
 keys.forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});
 if(!db.cycleSettings)db.cycleSettings={start:'',length:28,period:5};
 const save=()=>{try{localStorage.setItem('female_universe_v1',JSON.stringify(db))}catch(e){console.error('Ошибка сохранения',e)}};
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let shownMonth=new Date(); shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth(),1);
+let editingIntimacyIndex=null, editingCycleNoteIndex=null;
 function show(tab,sourceButton=null){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===tab));const selected=sourceButton||document.querySelector('nav button:not([data-nav-extra])[data-tab="'+tab+'"]');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===selected));render()}
 document.querySelectorAll('nav button:not([data-nav-extra])').forEach(b=>b.onclick=()=>show(b.dataset.tab,b));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
-function list(id,arr,fn){document.getElementById(id).innerHTML=arr.length?arr.map((x,i)=>`<div class="item"><div>${fn(x)} </div><button class="btn danger" data-del="${id}:${i}">${id==='mediaList'?'Убрать из моего списка':'Удалить'}</button></div>`).join(''):'<p class="empty">Пока здесь пусто.</p>';document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{let [section,index]=b.dataset.del.split(':');let map={wardrobe:'wardrobeList',care:'careList',recipes:'recipeList',tasks:'taskList',media:'mediaList',books:'bookList',contacts:'contactList',intimacy:'intimacyList'};db[map[section]].splice(+index,1);save();render()})}
+function list(id,arr,fn){
+ const host=document.getElementById(id); if(!host)return;
+ host.innerHTML=arr.length?arr.map((x,i)=>`<div class="item" style="color:#542078;background:#fffaf5;border:1px solid #ead8f2;border-radius:12px;padding:11px;margin:8px 0"><div style="color:#542078;min-width:0">${fn(x)} </div><div style="display:flex;gap:7px;flex-wrap:wrap">${id==='wardrobeList'?`<button type="button" class="btn" data-edit-wardrobe="${i}">✏️ Редактировать</button>`:''}<button type="button" class="btn danger" data-del="${id}:${i}">${id==='mediaList'?'Убрать из моего списка':'Удалить'}</button></div></div>`).join(''):'<p class="empty">Пока здесь пусто.</p>';
+ document.querySelectorAll('[data-edit-wardrobe]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.editWardrobe),item=db.wardrobe[i];if(!item)return;const name=prompt('Название вещи:',item.name||'');if(name===null)return;if(!name.trim())return alert('Название не может быть пустым.');const price=prompt('Цена в гривнах (оставь пустым, если не нужна):',item.price??'');if(price===null)return;if(price.trim()!==''&&(!Number.isFinite(Number(price))||Number(price)<0))return alert('Проверь цену.');const cats=['Верх','Низ','Платья','Обувь','Аксессуары','Верхняя одежда','Другое'];const current=cats.indexOf(item.cat);const hint=cats.map((c,n)=>(n+1)+'. '+c).join('\n');const choice=prompt('Категория вещи — введи номер из списка:\n'+hint,current>=0?String(current+1):'7');if(choice===null)return;const n=Number(choice);if(!Number.isInteger(n)||n<1||n>cats.length)return alert('Выбери номер категории от 1 до '+cats.length+'.');db.wardrobe[i]={...item,name:name.trim(),price:price.trim(),cat:cats[n-1]};save();render()});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const [listId,indexText]=b.dataset.del.split(':');const section=({wardrobeList:'wardrobe',careList:'care',recipeList:'recipes',taskList:'tasks',mediaList:'media',bookList:'books',contactList:'contacts',intimacyList:'intimacy'})[listId];const index=Number(indexText);if(!section||!Array.isArray(db[section])||!Number.isInteger(index)||index<0||index>=db[section].length)return alert('Не удалось определить запись для удаления. Обнови страницу и попробуй ещё раз.');if(!confirm('Удалить эту запись?'))return;db[section].splice(index,1);save();render()});
+}
 function render(){
 const money=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n);
-list('wardrobeList',db.wardrobe,x=>`<b>${esc(x.name)}</b> <span class="small">· ${esc(x.cat)}</span>`);
+list('wardrobeList',db.wardrobe,x=>`<b style="color:#542078">${esc(x.name)}</b> <span class="small" style="color:#80638b">· ${esc(x.cat)}</span>${x.price!==''&&x.price!=null?` <strong style="color:#8b2fc2">· ${esc(x.price)} грн</strong>`:''}`);
 list('careList',db.care,x=>`<b>${esc(x.name)}</b> <span class="small">· ${esc(x.date||'Дата не указана')}</span>`);
 list('recipeList',db.recipes,x=>`<b>${esc(x.name)}</b><div class="small">${esc(x.text).replace(/\n/g,'<br>')}</div>`);
 list('taskList',db.tasks,x=>`<label style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" ${x.done?'checked':''} data-task="${x.id}" style="width:auto">${x.done?'<s>':''}${esc(x.name)}${x.done?'</s>':''}</label>`);
@@ -1577,7 +1796,11 @@ document.querySelectorAll('[data-task]').forEach(c=>c.onchange=()=>{let t=db.tas
 list('mediaList',db.media,x=>`<b>${esc(x.name)}</b> <span class="small">· ${esc(x.type||'Фильм')} · ${esc(x.status)} · ${esc(x.note||'')}</span>`);
  list('bookList',db.books,x=>`<b>${esc(x.name)}</b> <span class="small">· ${esc(x.author)} · ${esc(x.status)} · ${esc(x.note)}</span>`);
  list('contactList',db.contacts,x=>`<b>${esc(x.name)}</b><div class="small">${esc(x.phone)} · ${esc(x.email)} · Telegram: ${esc(x.telegram)} · TikTok: ${esc(x.tiktok)}<br>${esc(x.note)}</div>`);
- list('intimacyList',db.intimacy.slice().reverse(),x=>`<b>${esc(x.date)}</b> <span class="small">${esc(x.note)}</span>`);
+ const intimacyHost=document.getElementById('intimacyList');
+ intimacyHost.innerHTML=db.intimacy.length?db.intimacy.map((x,i)=>({x,i})).reverse().map(({x,i})=>`<div class="item" style="color:#542078;background:#fffaf5;border:1px solid #ead8f2;border-radius:12px;padding:11px;margin:8px 0"><b>${esc(x.date)}</b> <span class="small">${esc(x.note||'')}</span><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn" data-edit-intimacy="${i}">✏️ Редактировать</button><button type="button" class="btn danger" data-delete-intimacy="${i}">🗑️ Удалить</button></div></div>`).join(''):'<p class="empty">Личных отметок пока нет.</p>';
+ document.querySelectorAll('[data-edit-intimacy]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.editIntimacy),x=db.intimacy[i];if(!x)return;editingIntimacyIndex=i;document.getElementById('intimacyDate').value=x.date||'';document.getElementById('intimacyNote').value=x.note||'';document.getElementById('addIntimacy').textContent='Сохранить изменения';document.getElementById('cancelIntimacyEdit').hidden=false;document.getElementById('intimacyStatus').textContent='Редактирование личной отметки.';});
+ document.querySelectorAll('[data-delete-intimacy]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.deleteIntimacy);if(!db.intimacy[i])return;if(!confirm('Удалить эту личную отметку?'))return;db.intimacy.splice(i,1);if(editingIntimacyIndex===i)resetIntimacyEditor();else if(editingIntimacyIndex!==null&&editingIntimacyIndex>i)editingIntimacyIndex--;save();renderCycle();});
+
  const now=new Date();document.getElementById('todayGreeting').textContent=now.getHours()<12?'Доброе утро!':now.getHours()<18?'Добрый день!':'Добрый вечер!';
  document.getElementById('todayDate').textContent=now.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  document.getElementById('todayTasks').innerHTML=db.tasks.filter(t=>!t.done).slice(0,5).map(t=>`<div>• ${esc(t.name)}</div>`).join('')||'<span class="small">На сегодня пока нет незавершённых дел.</span>';
@@ -1589,17 +1812,21 @@ list('mediaList',db.media,x=>`<b>${esc(x.name)}</b> <span class="small">· ${esc
 }
 const val=id=>document.getElementById(id).value.trim();
 function add(key,obj,ids){db[key].push(obj);save();ids.forEach(id=>document.getElementById(id).value='');render()}
-document.getElementById('addWardrobe').onclick=()=>{if(!val('wname'))return alert('Введите название вещи.');add('wardrobe',{name:val('wname'),cat:val('wcat')},['wname'])};
+document.getElementById('addWardrobe').onclick=()=>{if(!val('wname'))return alert('Введите название вещи.');const price=val('wprice');if(price!==''&&(!Number.isFinite(Number(price))||Number(price)<0))return alert('Проверьте цену.');add('wardrobe',{name:val('wname'),price,cat:val('wcat')},['wname','wprice'])};
 document.getElementById('addCare').onclick=()=>{if(!val('cname'))return alert('Введите напоминание.');add('care',{name:val('cname'),date:val('cdate')},['cname','cdate'])};
 document.getElementById('addRecipe').onclick=()=>{if(!val('rname'))return alert('Введите название блюда.');add('recipes',{name:val('rname'),text:val('rtext')},['rname','rtext'])};
 document.getElementById('addTask').onclick=()=>{if(!val('htask'))return;add('tasks',{id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name:val('htask'),done:false},['htask'])};
 document.getElementById('addMedia').onclick=()=>{if(!val('mediaName'))return alert('Введите название.');add('media',{name:val('mediaName'),status:val('mediaStatus'),note:val('mediaNote')},['mediaName','mediaNote'])};
-document.getElementById('addBook').onclick=()=>{if(!val('bookName'))return alert('Введите название книги.');add('books',{name:val('bookName'),author:val('bookAuthor'),status:val('bookStatus'),note:val('bookNote')},['bookName','bookAuthor','bookNote'])};
-document.getElementById('addContact').onclick=()=>{if(!val('contactName'))return alert('Введите имя контакта.');add('contacts',{name:val('contactName'),phone:val('contactPhone'),email:val('contactEmail'),telegram:val('contactTelegram'),tiktok:val('contactTiktok'),note:val('contactNote')},['contactName','contactPhone','contactEmail','contactTelegram','contactTiktok','contactNote'])};
-document.getElementById('addIntimacy').onclick=()=>{if(!val('intimacyDate'))return alert('Выберите дату.');add('intimacy',{date:val('intimacyDate'),note:val('intimacyNote')},['intimacyDate','intimacyNote'])};
-document.getElementById('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zhenskiy-pomoshchnik-backup.json';a.click();URL.revokeObjectURL(a.href)};
+if(document.getElementById('addBook')) document.getElementById('addBook').onclick=()=>{if(!val('bookName'))return alert('Введите название книги.');add('books',{name:val('bookName'),author:val('bookAuthor'),status:val('bookStatus'),note:val('bookNote')},['bookName','bookAuthor','bookNote'])};
+// Контакты управляются единым обработчиком ниже: сохранение, редактирование и удаление.
+
+function resetIntimacyEditor(){editingIntimacyIndex=null;document.getElementById('intimacyDate').value='';document.getElementById('intimacyNote').value='';document.getElementById('addIntimacy').textContent='Добавить отметку';document.getElementById('cancelIntimacyEdit').hidden=true;document.getElementById('intimacyStatus').textContent='';}
+function resetCycleNoteEditor(){editingCycleNoteIndex=null;document.getElementById('cycleNote').value='';document.getElementById('saveCycleNote').textContent='Сохранить заметку';document.getElementById('cancelCycleNoteEdit').hidden=true;document.getElementById('cycleNoteStatus').textContent='';}
+document.getElementById('addIntimacy').onclick=()=>{const date=val('intimacyDate');if(!date)return alert('Выберите дату.');const note=val('intimacyNote');if(editingIntimacyIndex===null)db.intimacy.push({date,note});else db.intimacy[editingIntimacyIndex]={...db.intimacy[editingIntimacyIndex],date,note};save();resetIntimacyEditor();renderCycle();document.getElementById('intimacyStatus').textContent='Личная отметка сохранена.';};
+document.getElementById('cancelIntimacyEdit').onclick=()=>resetIntimacyEditor();
+document.getElementById('exportData').onclick=()=>{try{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='zhenskiy-pomoshchnik-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);document.getElementById('backupStatus').textContent='Копия подготовлена для скачивания.';}catch(err){document.getElementById('backupStatus').textContent='Не удалось создать копию. Попробуйте ещё раз.';}};
 document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
-document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());keys.forEach(k=>{if(Array.isArray(x[k]))db[k]=x[k]});save();render();alert('Резервная копия восстановлена.')}catch(err){alert('Не удалось прочитать файл копии.')}e.target.value=''};
+document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x||typeof x!=='object'||Array.isArray(x))throw new Error('bad backup');keys.forEach(k=>{if(Array.isArray(x[k]))db[k]=x[k]});if(x.cycleSettings&&typeof x.cycleSettings==='object')db.cycleSettings={...db.cycleSettings,...x.cycleSettings};save();render();document.getElementById('backupStatus').textContent='Резервная копия восстановлена.';alert('Резервная копия восстановлена.');}catch(err){document.getElementById('backupStatus').textContent='Не удалось прочитать файл копии.';alert('Не удалось прочитать файл копии.');}e.target.value=''};
 
 const fmt=d=>d.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric'});
 const dateOnly=s=>{if(!s)return null;let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -1639,55 +1866,222 @@ function renderCycle(){
   out+=`<div class="${cls}" title="${title}">${d}</div>`;
  }
  document.getElementById('cycleCalendar').innerHTML=out;
- list('cycleHistory',db.cycleStarts.slice().sort((a,b)=>b.localeCompare(a)),x=>`Начало месячных: <b>${fmt(dateOnly(x))}</b>`);
- list('cycleNotes',db.cycleNotes.slice().reverse(),x=>`<b>${esc(x.date)}</b><div>${esc(x.text).replace(/\n/g,'<br>')}</div>`);
+ const historyHost=document.getElementById('cycleHistory');
+ historyHost.innerHTML=db.cycleStarts.length?db.cycleStarts.map((x,i)=>({x,i})).sort((a,b)=>b.x.localeCompare(a.x)).map(({x,i})=>`<div class="item" style="color:#542078;background:#fffaf5;border:1px solid #ead8f2;border-radius:12px;padding:11px;margin:8px 0"><div>Начало месячных: <b>${fmt(dateOnly(x))}</b></div><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn" data-edit-cycle-start="${i}">✏️ Изменить дату</button><button type="button" class="btn danger" data-delete-cycle-start="${i}">🗑️ Удалить</button></div></div>`).join(''):'<p class="empty">История пока пуста.</p>';
+ document.querySelectorAll('[data-edit-cycle-start]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.editCycleStart),old=db.cycleStarts[i];if(!old)return;const next=prompt('Измени дату начала месячных (ГГГГ-ММ-ДД):',old);if(next===null)return;if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(next)||!dateOnly(next)||iso(dateOnly(next))!==next)return alert('Введите дату в формате ГГГГ-ММ-ДД.');db.cycleStarts[i]=next;if(db.cycleSettings.start===old)db.cycleSettings.start=next;save();renderCycle();});
+ document.querySelectorAll('[data-delete-cycle-start]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.deleteCycleStart);if(!db.cycleStarts[i])return;if(!confirm('Удалить эту дату из истории месячных?'))return;const removed=db.cycleStarts.splice(i,1)[0];if(db.cycleSettings.start===removed)db.cycleSettings.start='';save();renderCycle();});
+ const notesHost=document.getElementById('cycleNotes');
+ notesHost.innerHTML=db.cycleNotes.length?db.cycleNotes.map((x,i)=>({x,i})).reverse().map(({x,i})=>`<div class="item" style="color:#542078;background:#fffaf5;border:1px solid #ead8f2;border-radius:12px;padding:11px;margin:8px 0"><b>${esc(x.date)}</b><div>${esc(x.text).replace(/\n/g,'<br>')}</div><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn" data-edit-cycle-note="${i}">✏️ Редактировать</button><button type="button" class="btn danger" data-delete-cycle-note="${i}">🗑️ Удалить</button></div></div>`).join(''):'<p class="empty">Заметок пока нет.</p>';
+ document.querySelectorAll('[data-edit-cycle-note]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.editCycleNote),x=db.cycleNotes[i];if(!x)return;editingCycleNoteIndex=i;document.getElementById('cycleNote').value=x.text||'';document.getElementById('saveCycleNote').textContent='Сохранить изменения';document.getElementById('cancelCycleNoteEdit').hidden=false;document.getElementById('cycleNoteStatus').textContent='Редактирование заметки от '+(x.date||'');});
+ document.querySelectorAll('[data-delete-cycle-note]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.deleteCycleNote);if(!db.cycleNotes[i])return;if(!confirm('Удалить эту заметку?'))return;db.cycleNotes.splice(i,1);if(editingCycleNoteIndex===i)resetCycleNoteEditor();else if(editingCycleNoteIndex!==null&&editingCycleNoteIndex>i)editingCycleNoteIndex--;save();renderCycle();});
 }
 document.getElementById('saveCycleSettings').onclick=()=>{
  const start=val('cycleStart'),length=Number(val('cycleLength')),period=Number(val('periodLength'));
  if(!start){alert('Укажите дату начала последних месячных.');return}
- if(length<21||length>45||!Number.isInteger(length)){alert('Укажите длину цикла от 21 до 45 дней.');return}
- if(period<1||period>10||!Number.isInteger(period)){alert('Укажите длительность месячных от 1 до 10 дней.');return}
+ if(length<21||length>45||!Number.isInteger(length)){alert('В поле «Длина цикла» укажите одно целое число от 21 до 45. Это промежуток от начала одних месячных до начала следующих.');return}
+ if(period<1||period>10||!Number.isInteger(period)){alert('В поле «Сколько дней идут месячные» укажите целое число от 1 до 10.');return}
  db.cycleSettings={start,length,period};
  if(!db.cycleStarts.includes(start))db.cycleStarts.push(start);
- save();render();
+ save();renderCycle();try{render();}catch(e){console.error('Ошибка обновления других разделов:',e);}alert('Настройки цикла сохранены.');
 };
 document.getElementById('prevMonth').onclick=()=>{shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()-1,1);renderCycle()};
 document.getElementById('nextMonth').onclick=()=>{shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()+1,1);renderCycle()};
 document.getElementById('saveCycleNote').onclick=()=>{
- if(!val('cycleNote'))return alert('Сначала напишите заметку.');
- db.cycleNotes.push({date:new Date().toLocaleDateString('ru-RU'),text:val('cycleNote')});
- document.getElementById('cycleNote').value='';save();renderCycle();
+ const text=val('cycleNote');if(!text)return alert('Сначала напишите заметку.');
+ if(editingCycleNoteIndex===null)db.cycleNotes.push({date:new Date().toLocaleDateString('ru-RU'),text});
+ else db.cycleNotes[editingCycleNoteIndex]={...db.cycleNotes[editingCycleNoteIndex],text};
+ save();resetCycleNoteEditor();renderCycle();document.getElementById('cycleNoteStatus').textContent='Заметка сохранена.';
 };
+document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor();
+
+
+
 
 
 </script><script>
-
-// Женский клуб: локальный демонстрационный модуль, отдельное хранилище.
+// Женский клуб: форум, комментарии, жалобы и локальная модерация.
 (()=>{
  const KEY='don_quixote_women_club_v1';
- let state={profile:{},posts:[],photo:''};
+ let state={profile:{},posts:[],photo:'',reports:[],moderationNotices:[]};
  try{state={...state,...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch(e){}
+ if(!Array.isArray(state.posts))state.posts=[];
+ if(!Array.isArray(state.reports))state.reports=[];
+ if(!Array.isArray(state.moderationNotices))state.moderationNotices=[];
  const $=id=>document.getElementById(id);
  const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const persist=()=>localStorage.setItem(KEY,JSON.stringify(state));
+ const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){alert('Не удалось сохранить форум. Возможно, в браузере закончилось место.');return false}};
+ const stamp=()=>new Date().toLocaleString('ru-RU');
+ const uid=()=>Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8);
+ const list=(key)=>Array.isArray(state[key])?state[key]:(state[key]=[]);
+ function normalize(){
+  let changed=false;
+  state.posts.forEach(p=>{
+   if(!p.id){p.id=uid();changed=true}
+   if(!Array.isArray(p.comments)){p.comments=[];changed=true}
+   if(!p.authorNick){p.authorNick=p.nick||'Участница';changed=true}
+   p.comments.forEach(c=>{if(!c.id){c.id=uid();changed=true}if(!c.authorNick){c.authorNick=c.nick||'Участница';changed=true}});
+  });
+  if(changed)persist();
+ }
+ normalize();
+ function currentNick(){return String(state.profile?.nick||'').trim()}
+ function requireMember(){
+  if(!currentNick()){
+   alert('Чтобы писать на форуме, сначала сохрани анкету участницы с никнеймом во вкладке «Моя анкета». Читать обсуждения можно без анкеты.');
+   switchTab('profile');return false;
+  }
+  return true;
+ }
  function switchTab(tab){
   document.querySelectorAll('[data-club-tab]').forEach(b=>b.classList.toggle('active',b.dataset.clubTab===tab));
   document.querySelectorAll('.club-view').forEach(v=>v.classList.toggle('club-hidden',v.id!=='club-'+tab));
-  if(tab==='women')renderWomen(); if(tab==='feed')renderPosts();
+  if(tab==='women')renderWomen();
+  if(tab==='feed')renderPosts();
+  if(tab==='moderation')renderForumModeration();
  }
  $('clubTabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-club-tab]');if(b)switchTab(b.dataset.clubTab)});
+ function noticeMarkup(){
+  const nick=currentNick(),items=list('moderationNotices').filter(n=>!n.seen&&(n.nick===nick||n.nick==='*'));
+  const box=$('clubForumNotices');if(!box)return;
+  box.innerHTML=items.length?`<div class="club-warning" style="margin:12px 0"><b>🔔 Уведомления модератора</b>${items.map(n=>`<p>${safe(n.text)}</p>`).join('')}<button type="button" class="btn" id="clubDismissNotices">Понятно</button></div>`:'';
+  $('clubDismissNotices')?.addEventListener('click',()=>{items.forEach(n=>n.seen=true);persist();noticeMarkup()});
+ }
  function renderPosts(){
   const box=$('clubPostList');if(!box)return;
-  const posts=state.posts||[];
-  box.innerHTML=posts.length?posts.slice().reverse().map((p,i)=>`<article class="club-post"><div class="club-meta">${safe(p.category)} · ${safe(p.date)} · ${safe(p.nick||'Гость')}</div><h3>${safe(p.title)}</h3><p>${safe(p.text)}</p><div class="club-actions"><button type="button" data-like="${posts.length-1-i}">♡ Поддержать (${p.likes||0})</button></div></article>`).join(''):'<p class="empty">Пока нет тем. Создайте первое обсуждение!</p>';
-  box.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{let p=state.posts[Number(b.dataset.like)];p.likes=(p.likes||0)+1;persist();renderPosts()});
+  const posts=list('posts');
+  noticeMarkup();
+  box.innerHTML=posts.length?posts.slice().reverse().map(p=>{
+   const i=posts.findIndex(x=>x.id===p.id),comments=Array.isArray(p.comments)?p.comments:[];
+   const own=currentNick()&&p.authorNick===currentNick();
+   return `<article class="club-post" style="margin:14px 0;padding:16px;border:1px solid #e8c8ef;border-radius:16px;background:#fffaf5;color:#4b245f">
+    <div class="club-meta">${safe(p.category)} · ${safe(p.date||'')} · ${safe(p.authorNick||p.nick||'Участница')}</div>
+    <h3 style="color:#74159b">${safe(p.title)}</h3><p style="white-space:pre-wrap">${safe(p.text)}</p>
+    <div class="club-actions" style="display:flex;gap:8px;flex-wrap:wrap">
+     <button type="button" class="btn" data-like="${safe(p.id)}">♡ Поддержать (${Number(p.likes)||0})</button>
+     <button type="button" class="btn" data-report-post="${safe(p.id)}">🚩 Пожаловаться</button>
+     ${own?`<button type="button" class="btn" data-edit-post="${safe(p.id)}">✏️ Редактировать</button><button type="button" class="btn danger" data-delete-post="${safe(p.id)}">🗑️ Удалить тему</button>`:''}
+    </div>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid #ead8f2">
+     <b>💬 Обсуждение (${comments.length})</b>
+     ${comments.map(c=>`<div style="margin:10px 0;padding:10px;border-radius:12px;background:#f8effb">
+       <div class="club-meta">${safe(c.authorNick||'Участница')} · ${safe(c.date||'')}</div>
+       <p style="white-space:pre-wrap;margin:6px 0">${safe(c.text)}</p>
+       <div class="club-actions" style="display:flex;gap:7px;flex-wrap:wrap">
+        <button type="button" class="btn" data-report-comment="${safe(p.id)}|${safe(c.id)}">🚩 Пожаловаться</button>
+        ${currentNick()&&c.authorNick===currentNick()?`<button type="button" class="btn" data-edit-comment="${safe(p.id)}|${safe(c.id)}">✏️ Изменить</button><button type="button" class="btn danger" data-delete-comment="${safe(p.id)}|${safe(c.id)}">🗑️ Удалить</button>`:''}
+       </div>
+      </div>`).join('')}
+     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <input type="text" maxlength="1000" data-comment-input="${safe(p.id)}" placeholder="Напишите комментарий..." style="flex:1;min-width:190px">
+      <button type="button" class="btn primary" data-add-comment="${safe(p.id)}">Ответить</button>
+     </div>
+    </div>
+   </article>`;
+  }).join(''):'<p class="empty">Пока нет тем. Создайте первое обсуждение! 🌷</p>';
  }
+ function renderForumModeration(){
+  const box=$('clubForumReports');if(!box)return;
+  const reports=list('reports').filter(r=>r.status==='pending');
+  const summary=$('clubForumModSummary');
+  if(summary)summary.textContent=`Новых жалоб: ${reports.length}. Решение по каждой жалобе можно принять отдельно.`;
+  box.innerHTML=reports.length?reports.map(r=>{
+   const p=state.posts.find(x=>x.id===r.postId);
+   const c=p&&r.commentId?p.comments.find(x=>x.id===r.commentId):null;
+   const target=p?(r.commentId?`Комментарий участницы «${safe(c?.authorNick||'неизвестно')}» в теме «${safe(p.title)}»`:`Тема «${safe(p.title)}»`):'Публикация уже отсутствует';
+   return `<div class="club-card" style="margin:10px 0;color:#4b245f;background:#fffaf5">
+    <b>🚩 ${r.targetType==='comment'?'Жалоба на комментарий':'Жалоба на тему'}</b>
+    <p>${target}</p><p><b>Причина:</b> ${safe(r.reason)}</p><p class="club-meta">Отправлено: ${safe(r.date||'')}</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+     <button type="button" class="btn primary" data-mod-keep="${safe(r.id)}">${r.targetType==='comment'?'Оставить комментарий':'Оставить публикацию'}</button>
+     <button type="button" class="btn danger" data-mod-delete="${safe(r.id)}">${r.targetType==='comment'?'Удалить комментарий':'Удалить публикацию'}</button>
+    </div>
+   </div>`;
+  }).join(''):'<p class="empty">Новых жалоб нет. 🌷</p>';
+ }
+ function report(targetType,postId,commentId){
+  const reason=prompt('Почему вы хотите пожаловаться? Например: оскорбления, спам, чужие личные данные.');
+  if(reason===null)return;
+  const clean=reason.trim();if(!clean){alert('Кратко укажите причину жалобы.');return}
+  list('reports').push({id:uid(),targetType,postId,commentId:commentId||'',reason:clean,date:stamp(),status:'pending'});
+  if(persist()){alert('Жалоба отправлена модератору. Спасибо, что помогаете поддерживать порядок.');renderForumModeration()}
+ }
+ function addNotice(nick,text){list('moderationNotices').push({id:uid(),nick,text,seen:false,date:stamp()})}
+ function handleModeration(id,remove){
+  const r=list('reports').find(x=>x.id===id&&x.status==='pending');if(!r)return;
+  const p=state.posts.find(x=>x.id===r.postId);
+  if(remove){
+   if(p&&r.commentId){
+    const c=p.comments.find(x=>x.id===r.commentId);
+    if(c){addNotice(c.authorNick||'Участница',`Твой комментарий в теме «${p.title}» удалён модератором. Причина: ${r.reason}`);p.comments=p.comments.filter(x=>x.id!==r.commentId)}
+   }else if(p){
+    addNotice(p.authorNick||p.nick||'Участница',`Твоя тема «${p.title}» удалена модератором. Причина: ${r.reason}`);
+    state.posts=state.posts.filter(x=>x.id!==p.id);
+   }
+  }
+  r.status=remove?'removed':'kept';r.resolvedAt=stamp();
+  if(persist()){renderPosts();renderForumModeration();alert(remove?'Публикация удалена. Автору показано уведомление.':'Публикация оставлена. Жалоба отмечена как рассмотренная.')}
+ }
+ $('clubForumReports')?.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+ });
+ $('clubPostList')?.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.like){const p=state.posts.find(x=>x.id===b.dataset.like);if(p){p.likes=(p.likes||0)+1;persist();renderPosts()}return}
+  if(b.dataset.reportPost){report('post',b.dataset.reportPost);return}
+  if(b.dataset.reportComment){const [pid,cid]=b.dataset.reportComment.split('|');report('comment',pid,cid);return}
+  if(b.dataset.addComment){
+   if(!requireMember())return;
+   const p=state.posts.find(x=>x.id===b.dataset.addComment),input=$(`[data-comment-input="${b.dataset.addComment}"]`),text=input?.value.trim();
+   if(!p||!text)return alert('Напишите комментарий.');
+   p.comments.push({id:uid(),text,authorNick:currentNick(),date:stamp()});
+   if(persist())renderPosts();return;
+  }
+  if(b.dataset.editPost){
+   if(!requireMember())return;
+   const p=state.posts.find(x=>x.id===b.dataset.editPost);if(!p||p.authorNick!==currentNick())return alert('Редактировать можно только свою тему.');
+   $('clubPostTitle').value=p.title;$('clubPostText').value=p.text;$('clubCategory').value=p.category;
+   $('clubAdultConfirm').checked=p.category.includes('18+');
+   $('clubPublish').textContent='Сохранить изменения';$('clubPublish').dataset.editId=p.id;
+   switchTab('newpost');return;
+  }
+  if(b.dataset.deletePost){
+   const p=state.posts.find(x=>x.id===b.dataset.deletePost);if(!p||p.authorNick!==currentNick())return alert('Удалять можно только свою тему.');
+   if(!confirm('Удалить свою тему вместе со всеми комментариями?'))return;
+   state.posts=state.posts.filter(x=>x.id!==p.id);persist();renderPosts();return;
+  }
+  if(b.dataset.editComment){
+   if(!requireMember())return;
+   const [pid,cid]=b.dataset.editComment.split('|'),p=state.posts.find(x=>x.id===pid),c=p?.comments.find(x=>x.id===cid);
+   if(!c||c.authorNick!==currentNick())return alert('Изменять можно только свой комментарий.');
+   const next=prompt('Измените комментарий:',c.text);if(next===null)return;if(!next.trim())return alert('Комментарий не должен быть пустым.');
+   c.text=next.trim();c.editedAt=stamp();persist();renderPosts();return;
+  }
+  if(b.dataset.deleteComment){
+   const [pid,cid]=b.dataset.deleteComment.split('|'),p=state.posts.find(x=>x.id===pid),c=p?.comments.find(x=>x.id===cid);
+   if(!c||c.authorNick!==currentNick())return alert('Удалять можно только свой комментарий.');
+   if(!confirm('Удалить свой комментарий?'))return;
+   p.comments=p.comments.filter(x=>x.id!==cid);persist();renderPosts();return;
+  }
+  if(b.dataset.modKeep){handleModeration(b.dataset.modKeep,false);return}
+  if(b.dataset.modDelete){handleModeration(b.dataset.modDelete,true);return}
+ });
  $('clubPublish')?.addEventListener('click',()=>{
+  if(!requireMember())return;
   const title=$('clubPostTitle').value.trim(),text=$('clubPostText').value.trim(),category=$('clubCategory').value;
   if(!title||!text)return alert('Заполните заголовок и текст обсуждения.');
   if(category.includes('18+')&&!$('clubAdultConfirm').checked)return alert('Подтвердите, что вам исполнилось 18 лет.');
-  state.posts=state.posts||[];state.posts.push({title,text,category,nick:state.profile.nick||'Участница',date:new Date().toLocaleDateString('ru-RU'),likes:0});
-  persist();$('clubPostTitle').value='';$('clubPostText').value='';renderPosts();switchTab('feed');
+  const editId=$('clubPublish').dataset.editId;
+  if(editId){
+   const p=state.posts.find(x=>x.id===editId);if(!p||p.authorNick!==currentNick())return alert('Эту тему нельзя изменить.');
+   p.title=title;p.text=text;p.category=category;p.editedAt=stamp();
+   delete $('clubPublish').dataset.editId;$('clubPublish').textContent='Опубликовать тему';
+  }else{
+   state.posts.push({id:uid(),title,text,category,authorNick:currentNick(),nick:currentNick(),date:stamp(),likes:0,comments:[]});
+  }
+  if(persist()){
+   $('clubPostTitle').value='';$('clubPostText').value='';$('clubAdultConfirm').checked=false;
+   renderPosts();switchTab('feed');
+  }
  });
  $('clubPhoto')?.addEventListener('change',e=>{
   const f=e.target.files?.[0];if(!f)return;
@@ -1699,7 +2093,7 @@ document.getElementById('saveCycleNote').onclick=()=>{
   if(!nick)return alert('Укажите никнейм.');
   if(age&&age<18)return alert('Этот раздел предназначен только для совершеннолетних.');
   state.profile={nick,age:age||'',country:$('clubCountry').value.trim(),city:$('clubCity').value.trim(),height:$('clubHeight').value,weight:$('clubWeight').value,hobbies:$('clubHobbies').value.trim(),habits:$('clubHabits').value.trim(),about:$('clubAbout').value.trim()};
-  persist();alert('Анкета сохранена на этом устройстве.');renderWomen();
+  persist();alert('Анкета сохранена на этом устройстве.');renderWomen();renderPosts();
  });
  function renderWomen(){
   const box=$('clubWomenList');if(!box)return;const p=state.profile||{};
@@ -1709,9 +2103,8 @@ document.getElementById('saveCycleNote').onclick=()=>{
   const p=state.profile||{};[['clubNick','nick'],['clubAge','age'],['clubCountry','country'],['clubCity','city'],['clubHeight','height'],['clubWeight','weight'],['clubHobbies','hobbies'],['clubHabits','habits'],['clubAbout','about']].forEach(([id,k])=>{if($(id))$(id).value=p[k]||''});
   if(state.photo)$('clubPhotoPreview').innerHTML='<img alt="Предпросмотр фото" src="'+state.photo+'" style="max-width:130px;max-height:130px;border-radius:14px;display:block;margin-top:8px">';
  }
- loadProfile();renderPosts();renderWomen();
-})();
-
+ loadProfile();renderPosts();renderWomen();renderForumModeration();
+})(); 
 </script>
 <script>
 
@@ -2113,7 +2506,7 @@ document.getElementById('saveCycleNote').onclick=()=>{
   const nav=document.getElementById('nav');
   if(nav&&!nav.dataset.v13Items){
     nav.dataset.v13Items='1';
-    const extra=[['Форум','universe','💬'],['Клубы','universe','👭'],['Знакомства','universe','♡'],['События','universe','⭐']];
+    const extra=[['Форум','womenclub','💬']];
     extra.forEach(([label,tab,icon])=>{const b=document.createElement('button');b.type='button';b.dataset.tab=tab;b.dataset.navExtra='1';b.textContent=icon+' '+label;b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===tab));document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b));});nav.appendChild(b);});
   }
  };
@@ -2550,6 +2943,10 @@ document.getElementById('saveCycleNote').onclick=()=>{
   const RKEY='dq_global_comment_reports_v1';
   const SKEY='don_quixote_universe_v11';
   const CLUBKEY='don_quixote_women_club_v1';
+  const BOOKKEY='dq_community_book_recommendations_v1';
+  const BOOKREPORTKEY='dq_community_book_reports_v1';
+  const MOVIEKEY='dq_community_movie_recommendations_v1';
+  const MOVIEREPORTKEY='dq_community_movie_reports_v1';
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}};
   const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert('Не удалось сохранить действие модератора.');return false}};
@@ -2589,9 +2986,11 @@ document.getElementById('saveCycleNote').onclick=()=>{
           <h2 style="color:#5b087c;margin:0">🛡️ Центр модерации</h2>
           <button type="button" id="dqGMclose" class="btn primary">Закрыть ✕</button>
         </div>
-        <p style="background:#fff1d8;padding:10px;border-radius:10px;color:#76531c">Здесь собраны жалобы на комментарии и темы, все комментарии и публикации. Данные этой версии хранятся в браузере на этом устройстве. Пароль и блокировка попыток — только локальный барьер: для реальной защиты нужен серверный вход модератора.</p>
+        <p style="background:#fff1d8;padding:10px;border-radius:10px;color:#76531c">Здесь собраны жалобы на комментарии, темы и книжные рекомендации, а также публикации. Данные этой версии хранятся в браузере на этом устройстве. Пароль и блокировка попыток — только локальный барьер: для реальной защиты нужен серверный вход модератора.</p>
         <div class="row" style="margin:12px 0">
           <button type="button" class="btn" data-gmt="reports">🚩 Жалобы <span id="dqGMcount"></span></button>
+          <button type="button" class="btn" data-gmt="books">📚 Жалобы на книги <span id="dqGMBookCount"></span></button>
+          <button type="button" class="btn" data-gmt="movies">🎬 Жалобы на кино <span id="dqGMMovieCount"></span></button>
           <button type="button" class="btn" data-gmt="comments">💬 Все комментарии</button>
           <button type="button" class="btn" data-gmt="posts">🧹 Публикации</button>
         </div>
@@ -2603,7 +3002,7 @@ document.getElementById('saveCycleNote').onclick=()=>{
         const t=e.target.closest('[data-gmt]');
         if(t){tab=t.dataset.gmt;render();return;}
         const a=e.target.closest('[data-gma]');
-        if(a)act(a.dataset.gma,a.dataset.kind,Number(a.dataset.pi),Number(a.dataset.ci),Number(a.dataset.ri),Number(a.dataset.pri));
+        if(a){eventBookId=a.dataset.bookId||'';eventMovieId=a.dataset.movieId||'';eventReportId=a.dataset.reportId||'';act(a.dataset.gma,a.dataset.kind,Number(a.dataset.pi),Number(a.dataset.ci),Number(a.dataset.ri),Number(a.dataset.pri));}
       });
     }
     render();
@@ -2635,9 +3034,20 @@ document.getElementById('saveCycleNote').onclick=()=>{
     const root=document.getElementById('dqGMbody');if(!root)return;
     const all=sets(),rs=combinedReports();
     const count=document.getElementById('dqGMcount');if(count)count.textContent='('+rs.length+')';
+    const initialBookReports=read(BOOKREPORTKEY,[]);const bookCount=document.getElementById('dqGMBookCount');if(bookCount)bookCount.textContent='('+(Array.isArray(initialBookReports)?initialBookReports.filter(x=>x.status!=='closed').length:0)+')';
+    const initialMovieReports=read(MOVIEREPORTKEY,[]);const movieCount=document.getElementById('dqGMMovieCount');if(movieCount)movieCount.textContent='('+(Array.isArray(initialMovieReports)?initialMovieReports.filter(x=>x.status!=='closed').length:0)+')';
     let html='';
     if(tab==='reports'){
       html=rs.map(reportCard).join('')||'<p style="padding:18px;background:#fffaff;border-radius:12px;color:#5f4b6b">Новых жалоб нет.</p>';
+    } else if(tab==='books'){
+      const bookReports=read(BOOKREPORTKEY,[]),openReports=Array.isArray(bookReports)?bookReports.filter(x=>x.status!=='closed'):[];
+      const books=read(BOOKKEY,[]);
+      const bookCount=document.getElementById('dqGMBookCount');if(bookCount)bookCount.textContent='('+openReports.length+')';
+      html=openReports.map(r=>{const book=books.find(x=>x.id===r.bookId);return `<article class="club-card" style="background:#fffaff!important;color:#49205e!important;border:1px solid #e4c5f3;border-radius:16px;padding:16px;margin:12px 0"><h3 style="color:#68118b!important">🚩 Жалоба на книгу: ${esc(r.title||book?.title||'Книга')}</h3><p><b>Автор книги:</b> ${esc(r.author||book?.author||'Не указан')}</p><p><b>Кто пожаловался:</b> ${esc(r.reporter||'Читатель')}</p><p><b>Причина:</b> ${esc(r.reason||'Не указана')}</p><p class="small">Дата: ${esc(r.date||'')}</p>${book?`<div style="background:#f8efff;border-radius:12px;padding:12px;margin:10px 0"><b>Текст рекомендации:</b><p>${esc(book.review||'Без описания')}</p><small>Раздел: ${esc(book.genre||'Не указан')} · Оценка: ${esc(book.rating||'—')}/10</small></div>`:'<p>Книга уже отсутствует в каталоге.</p>'}<div class="row" style="margin-top:10px">${book?`<button type="button" class="btn primary" data-gma="bookKeep" data-book-id="${esc(r.bookId)}" data-report-id="${esc(r.id)}">✓ Оставить книгу</button><button type="button" class="btn" data-gma="bookRequestEdit" data-book-id="${esc(r.bookId)}" data-report-id="${esc(r.id)}">📝 Попросить исправить</button><button type="button" class="btn" data-gma="bookHide" data-book-id="${esc(r.bookId)}" data-report-id="${esc(r.id)}">🙈 Скрыть временно</button><button type="button" class="btn danger" data-gma="bookDelete" data-book-id="${esc(r.bookId)}" data-report-id="${esc(r.id)}">🗑️ Удалить книгу</button>`:''}<button type="button" class="btn" data-gma="bookCloseReport" data-report-id="${esc(r.id)}">Закрыть жалобу</button></div></article>`}).join('')||'<p style="padding:18px;background:#fffaff;border-radius:12px;color:#5f4b6b">Жалоб на книги пока нет. 🌷</p>';
+    } else if(tab==='movies'){
+      const movieReports=read(MOVIEREPORTKEY,[]),openReports=Array.isArray(movieReports)?movieReports.filter(x=>x.status!=='closed'):[];
+      const movies=read(MOVIEKEY,[]);
+      html=openReports.map(r=>{const movie=movies.find(x=>x.id===r.movieId);return `<article class="club-card" style="background:#fffaff!important;color:#49205e!important;border:1px solid #e4c5f3;border-radius:16px;padding:16px;margin:12px 0"><h3 style="color:#68118b!important">🚩 Жалоба на фильм или сериал: ${esc(r.title||movie?.title||'Публикация')}</h3><p><b>Формат:</b> ${esc(movie?.type||r.type||'Фильм или сериал')} · <b>Жанр:</b> ${esc(movie?.genre||'Не указан')}</p><p><b>Автор рекомендации:</b> ${esc(movie?.nick||r.author||'Участница')}</p><p><b>Кто пожаловался:</b> ${esc(r.reporter||'Читатель')}</p><p><b>Причина:</b> ${esc(r.reason||'Не указана')}</p><p class="small">Дата: ${esc(r.date||'')}</p>${movie?`<div style="background:#f8efff;border-radius:12px;padding:12px;margin:10px 0"><b>Текст рекомендации:</b><p>${esc(movie.review||'Без описания')}</p><small>Оценка: ${esc(movie.rating||'—')}/10</small>${movie.moderationNote?`<p><b>Замечание модератора:</b> ${esc(movie.moderationNote)}</p>`:''}</div>`:'<p>Публикация уже отсутствует в каталоге.</p>'}<div class="row" style="margin-top:10px">${movie?`<button type="button" class="btn primary" data-gma="movieKeep" data-movie-id="${esc(r.movieId)}" data-report-id="${esc(r.id)}">✓ Оставить</button><button type="button" class="btn" data-gma="movieRequestEdit" data-movie-id="${esc(r.movieId)}" data-report-id="${esc(r.id)}">📝 Попросить исправить</button><button type="button" class="btn" data-gma="movieHide" data-movie-id="${esc(r.movieId)}" data-report-id="${esc(r.id)}">🙈 Скрыть временно</button><button type="button" class="btn danger" data-gma="movieDelete" data-movie-id="${esc(r.movieId)}" data-report-id="${esc(r.id)}">🗑️ Удалить</button>`:''}<button type="button" class="btn" data-gma="movieCloseReport" data-movie-id="${esc(r.movieId)}" data-report-id="${esc(r.id)}">Закрыть жалобу</button></div></article>`}).join('')||'<p style="padding:18px;background:#fffaff;border-radius:12px;color:#5f4b6b">Жалоб на фильмы и сериалы пока нет. 🌷</p>';
     } else if(tab==='posts'){
       all.forEach(d=>d.posts.forEach((p,i)=>html+=`<article class="club-card" style="background:#fffaff!important;color:#49205e!important;margin:12px 0;padding:15px">
         <h3 style="color:#68118b!important">${esc(d.name)} · ${esc(p.title||p.type||'Публикация')}</h3><p style="white-space:pre-wrap">${esc(p.text||'')}</p>
@@ -2653,7 +3063,33 @@ document.getElementById('saveCycleNote').onclick=()=>{
     }
     root.innerHTML=html||'<p style="padding:18px;color:#5f4b6b">Здесь пока пусто.</p>';
   }
+  let eventBookId='',eventMovieId='',eventReportId='';
   function act(action,kind,pi,ci,ri,pri){
+    if(action.startsWith('movie')){
+      const movieId=eventMovieId,reportId=eventReportId;let movieReports=read(MOVIEREPORTKEY,[]),movies=read(MOVIEKEY,[]);
+      const report=movieReports.find(x=>x.id===reportId);if(!report)return;
+      const movie=movies.find(x=>x.id===movieId);
+      if(action==='movieRequestEdit'&&movie){const note=prompt('Что именно автору нужно исправить?','Пожалуйста, уточни название, жанр или описание фильма/сериала.');if(note===null)return;movie.status='needs_edit';movie.moderationNote=note.trim()||'Пожалуйста, проверь информацию о публикации.';}
+      else if(action==='movieHide'&&movie){if(!confirm('Временно скрыть эту рекомендацию из киноклуба?'))return;movie.status='hidden';}
+      else if(action==='movieDelete'&&movie){if(!confirm('Удалить рекомендацию фильма или сериала?'))return;movies=movies.filter(x=>x.id!==movieId);}
+      else if(action==='movieKeep'&&movie){movie.status='approved';delete movie.moderationNote;}
+      report.status='closed';report.resolvedAt=stamp();report.resolution=action;
+      if(!write(MOVIEKEY,movies)||!write(MOVIEREPORTKEY,movieReports))return;
+      render();window.dispatchEvent(new Event('dq-kinoclub-mod-state'));return;
+    }
+    if(action.startsWith('book')){
+      const bookId=eventBookId,reportId=eventReportId;let bookReports=read(BOOKREPORTKEY,[]),books=read(BOOKKEY,[]);
+      const report=bookReports.find(x=>x.id===reportId);if(!report)return;
+      const book=books.find(x=>x.id===bookId);
+      if(action==='bookRequestEdit'&&book){const note=prompt('Что именно автору нужно исправить?','Пожалуйста, проверь название, автора и описание книги.');if(note===null)return;book.status='needs_edit';book.moderationNote=note.trim()||'Пожалуйста, проверь информацию о книге.';}
+      else if(action==='bookHide'&&book){if(!confirm('Временно скрыть эту книжную рекомендацию из каталога?'))return;book.status='hidden';}
+      else if(action==='bookDelete'&&book){if(!confirm('Удалить книжную рекомендацию и закрыть жалобу?'))return;books=books.filter(x=>x.id!==bookId);}
+      else if(action==='bookKeep'&&book){book.status='approved';delete book.moderationNote;}
+      else if(action==='bookCloseReport'||action==='bookKeep'||action==='bookRequestEdit'||action==='bookHide'||action==='bookDelete'){/* жалоба будет закрыта ниже */}
+      report.status='closed';report.resolvedAt=stamp();report.resolution=action;
+      if(!write(BOOKKEY,books)||!write(BOOKREPORTKEY,bookReports))return;
+      render();window.dispatchEvent(new Event('dq-kinoclub-mod-state'));return;
+    }
     if(action==='dismiss'){
       if(kind==='secret'&&Number.isInteger(pi)&&Number.isInteger(pri)){
         const d=read(SKEY,{}),p=d.secret?.[pi];if(!p)return;
@@ -2847,6 +3283,41 @@ document.getElementById('saveCycleNote').onclick=()=>{
 @media(max-width:650px){.dq-recs-form{grid-template-columns:1fr}.dq-recs-url,.dq-recs-review,.dq-recs-form button{grid-column:auto}.dq-recs-form button{width:100%;min-width:0}}
 
 .dq-recs-search{display:block;margin:12px 0 16px;color:#64118a;font-weight:600}.dq-recs-search input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:11px 13px;border:1px solid #dfb9ed;border-radius:12px;background:#fff;color:#45205a;font:inherit}.dq-recommendation-actions{display:flex;justify-content:flex-end;margin-top:12px}.dq-recommendation-actions .btn{padding:8px 14px}.dq-community-intro{margin-bottom:16px}
+
+/* Книжная гостиная — совместное чтение v60 */
+.dq-reading-block{margin-top:22px;padding:20px;border:2px solid #e6a9f2;border-radius:22px;background:linear-gradient(145deg,#fffafd,#fff7e9);box-shadow:0 10px 26px #54207814}
+.dq-reading-hero{padding:22px;border-radius:18px;background:linear-gradient(115deg,#35104e,#7626a8 58%,#cf3b91);color:#fff;border:2px solid #ffd66e;margin-bottom:16px}
+.dq-reading-hero h2{color:#fff1c5;margin:6px 0;font-family:Georgia,serif;font-size:27px}
+.dq-reading-hero p{margin:0;line-height:1.55;color:#fff5ff;max-width:850px}
+.dq-reading-kicker{font-size:11px;letter-spacing:3px;color:#ffe49a;font-weight:bold}
+.dq-reading-layout{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(320px,1.15fr);gap:14px;align-items:start}
+.dq-reading-card{background:#fff;border:1px solid #e8c2ff;border-radius:17px;padding:17px;margin-bottom:14px;box-shadow:0 5px 16px #5420780d}
+.dq-reading-card h3{margin:0 0 10px;color:#68228f}
+.dq-reading-form{display:grid;gap:9px}
+.dq-reading-form label{margin:0;font-weight:600}
+.dq-reading-form input,.dq-reading-form select,.dq-reading-form textarea{margin-top:5px}
+.dq-reading-status,.dq-reading-hint{font-size:13px;line-height:1.5;color:#786286;margin:10px 0 0}
+.dq-reading-proposal{border:1px solid #ecd8f7;border-radius:13px;padding:13px;margin-top:10px;background:linear-gradient(145deg,#fff,#fff9f1)}
+.dq-reading-proposal h4{margin:0 0 5px;color:#5e1c83;font-size:17px}
+.dq-reading-proposal-meta{font-size:12px;color:#806d8d;margin-bottom:9px}
+.dq-reading-vote-line{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.dq-reading-vote-line .btn{padding:7px 12px;font-size:12px}
+.dq-reading-vote-line .is-voted{background:linear-gradient(120deg,#6f20b5,#d63384);color:#fff;border-color:#ffd66e}
+.dq-reading-votes{font-size:13px;color:#6d278f;font-weight:bold}
+.dq-reading-empty{padding:15px;border:1px dashed #d8b4ed;border-radius:12px;color:#806d8d;font-style:italic;text-align:center}
+.dq-reading-discussion-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.dq-reading-discussion-head p{font-size:13px;color:#806d8d;margin:0 0 12px}
+.dq-reading-count{font-size:12px;color:#7b2cbf;background:#f4e6ff;border-radius:20px;padding:5px 10px}
+.dq-reading-discussions{margin-top:14px}
+.dq-reading-comment{padding:13px 0;border-top:1px solid #f0e5f6}
+.dq-reading-comment h4{margin:0 0 4px;color:#68228f}
+.dq-reading-comment .meta{font-size:12px;color:#806d8d}
+.dq-reading-comment p{white-space:pre-wrap;line-height:1.5;margin:8px 0}
+.dq-reading-comment-actions{display:flex;justify-content:flex-end}
+.dq-reading-comment-actions button,.dq-reading-proposal-actions button{padding:6px 10px;border-radius:9px;border:1px solid #e1c9ed;background:#faf5ff;color:#68228f;cursor:pointer;font-size:12px}
+.dq-reading-proposal-actions{display:flex;justify-content:flex-end;margin-top:9px}
+@media(max-width:760px){.dq-reading-layout{grid-template-columns:1fr}.dq-reading-block{padding:13px}.dq-reading-hero{padding:17px}.dq-reading-hero h2{font-size:23px}}
+
 </style>
 
 
@@ -2931,11 +3402,11 @@ document.getElementById('saveCycleNote').onclick=()=>{
   const items=read();
   const count=$('dqRecCount');if(count)count.textContent=`Всего рекомендаций: ${items.length}`;
   const q=search.trim().toLocaleLowerCase('ru');
-  const filtered=items.map((item,index)=>({...item,_index:index})).filter(item=>!q||[item.title,item.type,item.genre,item.review,item.nick].some(v=>String(v||'').toLocaleLowerCase('ru').includes(q)));
+  const filtered=items.map((item,index)=>({...item,_index:index})).filter(item=>item.status!=='hidden'&&item.status!=='removed').filter(item=>!q||[item.title,item.type,item.genre,item.review,item.nick].some(v=>String(v||'').toLocaleLowerCase('ru').includes(q)));
   const moderator=isModerator();
   box.innerHTML=filtered.length?filtered.slice().reverse().map(item=>{
    const canDelete=moderator||(item.ownerId&&item.ownerId===ownerId);
-   return `<article class="dq-recommendation-card"><h4>${esc(item.title)}</h4><div class="dq-recommendation-meta"><span>${esc(item.type||'Фильм или сериал')}</span>${item.genre?`<span>${esc(item.genre)}</span>`:''}${item.rating?`<span>⭐ ${esc(item.rating)}/10</span>`:''}</div>${item.review?`<p>${esc(item.review)}</p>`:''}${item.url?`<p><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">🔗 Открыть трейлер или страницу</a></p>`:''}<div class="dq-recommendation-by">Совет от: ${esc(item.nick||'Участница')} · ${esc(item.date||'')}</div>${canDelete?`<div class="dq-recommendation-actions"><button type="button" class="btn danger" data-dq-rec-delete="${item._index}">${moderator&&!item.ownerId?'🗑️ Удалить (модератор)':'🗑️ Удалить свою рекомендацию'}</button></div>`:''}</article>`;
+   return `<article class="dq-recommendation-card"><h4>${esc(item.title)}</h4><div class="dq-recommendation-meta"><span>${esc(item.type||'Фильм или сериал')}</span>${item.genre?`<span>${esc(item.genre)}</span>`:''}${item.rating?`<span>⭐ ${esc(item.rating)}/10</span>`:''}</div>${item.review?`<p>${esc(item.review)}</p>`:''}${item.url?`<p><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">🔗 Открыть трейлер или страницу</a></p>`:''}<div class="dq-recommendation-by">Совет от: ${esc(item.nick||'Участница')} · ${esc(item.date||'')}</div>${item.status==='needs_edit'?`<p class="dq-book-moderator-note">📝 Замечание модератора: ${esc(item.moderationNote||'Пожалуйста, проверь информацию о публикации.')}</p>`:''}<div class="dq-recommendation-actions">${!moderator&&item.ownerId!==ownerId?`<button type="button" class="btn" data-dq-rec-report="${esc(item.id)}">🚩 Пожаловаться</button>`:''}${canDelete?`<button type="button" class="btn danger" data-dq-rec-delete="${item._index}">${moderator?'🗑️ Удалить (модератор)':'🗑️ Удалить свою рекомендацию'}</button>`:''}</div></article>`;
   }).join(''):(items.length?'<div class="dq-recs-empty">По этому запросу ничего не найдено. Попробуй другое название или жанр. 🌷</div>':'<div class="dq-recs-empty">Пока нет рекомендаций. Стань первой, кто поделится фильмом или сериалом, который действительно понравился! 🌷</div>');
  }
  function publish(){
@@ -2960,6 +3431,7 @@ document.getElementById('saveCycleNote').onclick=()=>{
  }
  document.addEventListener('click',e=>{
   const publishButton=e.target.closest?.('#dqPublishRecommendation');if(publishButton){e.preventDefault();publish();return}
+  const report=e.target.closest?.('[data-dq-rec-report]');if(report){e.preventDefault();const movieId=report.dataset.dqRecReport,movie=read().find(x=>x.id===movieId);if(!movie)return;const reportKey='dq_community_movie_reports_v1';let reports=[];try{reports=JSON.parse(localStorage.getItem(reportKey)||'[]');if(!Array.isArray(reports))reports=[]}catch(_){reports=[]}if(reports.some(x=>x.movieId===movieId&&x.status!=='closed')){alert('Жалоба на эту рекомендацию уже находится на рассмотрении.');return}const reason=prompt('Почему ты хочешь пожаловаться на эту рекомендацию?\nНапример: неверная информация, спойлеры, оскорбление, спам или реклама.','Некорректная информация');if(reason===null)return;reports.unshift({id:'movie_report_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7),movieId,title:movie.title,type:movie.type,reason:reason.trim()||'Причина не указана',reporter:'Участница',date:new Date().toLocaleString('ru-RU'),status:'open'});try{localStorage.setItem(reportKey,JSON.stringify(reports));report.textContent='✓ Жалоба отправлена';report.disabled=true;alert('Жалоба добавлена в общую очередь модерации этого браузера.')}catch(_){alert('Не удалось сохранить жалобу в этом браузере.')};return}
   const del=e.target.closest?.('[data-dq-rec-delete]');if(del){e.preventDefault();remove(Number(del.dataset.dqRecDelete))}
  });
  $('dqRecSearch')?.addEventListener('input',e=>{search=e.target.value||'';render()});
@@ -2968,5 +3440,652 @@ document.getElementById('saveCycleNote').onclick=()=>{
  render();
 })();
 </script>
+
+
+<script id="dq-book-recommendations-script">
+(()=>{
+ const KEY='dq_community_book_recommendations_v1';
+ const OWNER_KEY='dq_kinoclub_owner_v1';
+ const $=id=>document.getElementById(id);
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const safeUrl=value=>{try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:''}catch(_){return ''}};
+ const read=()=>{try{const data=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(data)?data:[]}catch(_){return []}};
+ const write=items=>{try{localStorage.setItem(KEY,JSON.stringify(items));return true}catch(_){const status=$('dqBookStatus');if(status)status.textContent='Не удалось сохранить рекомендацию. Возможно, в браузере закончилась доступная память.';return false}};
+ let ownerId='';
+ try{ownerId=localStorage.getItem(OWNER_KEY)||'';if(!ownerId){ownerId='member_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10);localStorage.setItem(OWNER_KEY,ownerId)}}catch(_){ownerId='temporary_'+Math.random().toString(36).slice(2,10)}
+ const isModerator=()=>{try{return sessionStorage.getItem('dq_kinoclub_moderator')==='1'}catch(_){return false}};
+ let search='';
+ function render(){
+  const box=$('dqBookRecommendationsList');if(!box)return;
+  const items=read();
+  const count=$('dqBookCount');if(count)count.textContent=`Всего рекомендаций: ${items.length}`;
+  const stats=$('dqBookStats');if(stats)stats.innerHTML=`<span>📚 ${items.length} рекомендаций</span><span>💌 Книги от участниц</span><span>🌷 Читаем вместе</span>`;
+  const q=search.trim().toLocaleLowerCase('ru');
+  const filtered=items.map((item,index)=>({...item,_index:index})).filter(item=>item.status!=='hidden'&&item.status!=='removed').filter(item=>!q||[item.title,item.author,item.genre,item.review,item.nick].some(v=>String(v||'').toLocaleLowerCase('ru').includes(q)));
+  const moderator=isModerator();
+  box.innerHTML=filtered.length?filtered.slice().reverse().map(item=>{
+   const canDelete=moderator||(item.ownerId&&item.ownerId===ownerId);
+   return `<article class="dq-recommendation-card"><h4>📖 ${esc(item.title)}</h4><div class="dq-recommendation-meta"><span>Автор: ${esc(item.author||'Не указан')}</span>${item.genre?`<span>${esc(item.genre)}</span>`:''}${item.rating?`<span>⭐ ${esc(item.rating)}/10</span>`:''}</div>${item.review?`<p>${esc(item.review)}</p>`:''}${item.url?`<p><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">🔗 Открыть страницу книги</a></p>`:''}<div class="dq-recommendation-by">Совет от: ${esc(item.nick||'Участница')} · ${esc(item.date||'')}</div>${item.status==='needs_edit'?`<p class="dq-book-moderator-note">📝 Замечание модератора: ${esc(item.moderationNote||'Пожалуйста, проверь информацию о книге.')}</p>`:''}<div class="dq-recommendation-actions">${!moderator&&item.ownerId!==ownerId?`<button type="button" class="btn" data-dq-book-report="${esc(item.id)}">🚩 Пожаловаться</button>`:''}${canDelete?`<button type="button" class="btn danger" data-dq-book-delete="${item._index}">${moderator?'🗑️ Удалить':'🗑️ Удалить свою рекомендацию'}</button>`:''}</div></article>`;
+  }).join(''):(items.length?'<div class="dq-recs-empty">По этому запросу ничего не найдено. Попробуй другое название или автора. 🌷</div>':'<div class="dq-recs-empty">Пока здесь тихо. Поделись первой книгой, которая тебе понравилась! 🌷</div>');
+ }
+ function publish(){
+  const title=$('dqBookTitle')?.value.trim()||'';
+  const author=$('dqBookAuthor')?.value.trim()||'';
+  const rawUrl=$('dqBookUrl')?.value.trim()||'';
+  const url=rawUrl?safeUrl(rawUrl):'';
+  if(!title){alert('Напиши название книги.');$('dqBookTitle')?.focus();return}
+  if(!author){alert('Укажи автора книги.');$('dqBookAuthor')?.focus();return}
+  if(rawUrl&&!url){alert('Проверь ссылку: она должна начинаться с https:// или http://.');$('dqBookUrl')?.focus();return}
+  const items=read();
+  items.push({id:'book_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),ownerId,title,author,nick:$('dqBookNick')?.value.trim()||'Участница',genre:$('dqBookGenre')?.value||'Другое',rating:$('dqBookRating')?.value||'10',url,review:$('dqBookReview')?.value.trim()||'',date:new Date().toLocaleDateString('ru-RU')});
+  if(!write(items))return;
+  ['dqBookTitle','dqBookAuthor','dqBookUrl','dqBookReview'].forEach(id=>{if($(id))$(id).value=''});
+  const status=$('dqBookStatus');if(status)status.textContent='💜 Твоя рекомендация опубликована в ленте этого браузера.';
+  render();
+ }
+ function remove(index){
+  const items=read(),item=items[index];if(!item)return;
+  const moderator=isModerator();
+  if(!moderator&&(!item.ownerId||item.ownerId!==ownerId)){alert('Можно удалить только собственную рекомендацию.');return}
+  if(!confirm('Удалить эту рекомендацию? Отменить действие будет нельзя.'))return;
+  items.splice(index,1);if(write(items)){const status=$('dqBookStatus');if(status)status.textContent='Рекомендация удалена.';render()}
+ }
+ document.addEventListener('click',e=>{
+  const publishButton=e.target.closest?.('#dqPublishBookRecommendation');if(publishButton){e.preventDefault();publish();return}
+  const report=e.target.closest?.('[data-dq-book-report]');if(report){
+   e.preventDefault();const bookId=report.dataset.dqBookReport,book=read().find(x=>x.id===bookId);if(!book)return;
+   const reportKey='dq_community_book_reports_v1';let reports=[];try{reports=JSON.parse(localStorage.getItem(reportKey)||'[]');if(!Array.isArray(reports))reports=[]}catch(_){reports=[]}
+   if(reports.some(x=>x.bookId===bookId&&x.status!=='closed')){alert('Жалоба на эту книгу уже находится на рассмотрении.');return}
+   const reason=prompt('Почему ты хочешь пожаловаться на эту книжную рекомендацию?\nНапример: неверные сведения, спам, незаконная копия, неподходящее содержание.','Некорректная информация');if(reason===null)return;
+   reports.unshift({id:'book_report_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7),bookId,title:book.title,author:book.author,reason:reason.trim()||'Причина не указана',reporter:'Читатель',date:new Date().toLocaleString('ru-RU'),status:'open'});
+   try{localStorage.setItem(reportKey,JSON.stringify(reports));report.textContent='✓ Жалоба отправлена';report.disabled=true;alert('Жалоба добавлена в очередь модерации этого браузера.')}catch(_){alert('Не удалось сохранить жалобу в этом браузере.')};return;
+  }
+  const del=e.target.closest?.('[data-dq-book-delete]');if(del){e.preventDefault();remove(Number(del.dataset.dqBookDelete))}
+ });
+ $('dqBookSearch')?.addEventListener('input',e=>{search=e.target.value||'';render()});
+ window.addEventListener('storage',e=>{if(e.key===KEY)render()});
+ window.addEventListener('dq-kinoclub-mod-state',render);
+ render();
+})();
+</script>
+
+
+<script id="dq-reading-together-script">
+(()=>{
+ const KEY='dq_community_read_together_v1';
+ const OWNER_KEY='dq_kinoclub_owner_v1';
+ const $=id=>document.getElementById(id);
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const read=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'{"books":[]}');return d&&Array.isArray(d.books)?d:{books:[]}}catch(_){return {books:[]}}};
+ const write=data=>{try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(_){const st=$('dqReadingStatus');if(st)st.textContent='Не удалось сохранить запись. Возможно, в браузере закончилась доступная память.';return false}};
+ let ownerId='';
+ try{ownerId=localStorage.getItem(OWNER_KEY)||'';if(!ownerId){ownerId='member_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10);localStorage.setItem(OWNER_KEY,ownerId)}}catch(_){ownerId='temporary_'+Math.random().toString(36).slice(2,10)}
+ const isModerator=()=>{try{return sessionStorage.getItem('dq_kinoclub_moderator')==='1'}catch(_){return false}};
+ const date=()=>new Date().toLocaleDateString('ru-RU');
+ const canDelete=item=>isModerator()||(item.ownerId&&item.ownerId===ownerId);
+ function render(){
+  const data=read(),books=data.books;
+  const proposals=$('dqReadingProposals'),select=$('dqReadingCommentBook'),discussions=$('dqReadingDiscussions');
+  if(!proposals||!select||!discussions)return;
+  const current=select.value;
+  proposals.innerHTML=books.length?books.slice().sort((a,b)=>(b.voters||[]).length-(a.voters||[]).length).map(book=>{
+   const votes=Array.isArray(book.voters)?book.voters:[],voted=votes.includes(ownerId);
+   return `<article class="dq-reading-proposal"><h4>📖 ${esc(book.title)}</h4><div class="dq-reading-proposal-meta">Автор: ${esc(book.author)} · предложила ${esc(book.nick||'Участница')} · ${esc(book.date||'')}</div><div class="dq-reading-vote-line"><span class="dq-reading-votes">❤️ ${votes.length} ${votes.length===1?'голос':votes.length>1&&votes.length<5?'голоса':'голосов'}</span><button type="button" class="btn ${voted?'is-voted':''}" data-dq-reading-vote="${esc(book.id)}">${voted?'✓ Твой голос':'🗳️ Голосовать'}</button></div>${canDelete(book)?`<div class="dq-reading-proposal-actions"><button type="button" data-dq-reading-delete-book="${esc(book.id)}">🗑️ ${isModerator()?'Удалить предложение':'Удалить своё предложение'}</button></div>`:''}</article>`;
+  }).join(''):'<div class="dq-reading-empty">Пока никто не предложил книгу. Стань первой! 🌷</div>';
+  const options=books.map(b=>`<option value="${esc(b.id)}">${esc(b.title)} — ${esc(b.author)}</option>`).join('');
+  select.innerHTML=books.length?'<option value="">Выбери книгу для обсуждения</option>'+options:'<option value="">Сначала предложите книгу</option>';
+  if(books.some(b=>b.id===current))select.value=current;
+  const comments=books.flatMap(b=>(Array.isArray(b.comments)?b.comments:[]).map(c=>({...c,bookTitle:b.title,bookId:b.id}))).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  const count=$('dqReadingCommentCount');if(count)count.textContent=`${comments.length} ${comments.length===1?'сообщение':comments.length>1&&comments.length<5?'сообщения':'сообщений'}`;
+  discussions.innerHTML=comments.length?comments.map(c=>`<article class="dq-reading-comment"><h4>💬 ${esc(c.bookTitle)}</h4><div class="meta">${esc(c.nick||'Участница')} · ${esc(c.date||'')}</div><p>${esc(c.text)}</p>${canDelete(c)?`<div class="dq-reading-comment-actions"><button type="button" data-dq-reading-delete-comment="${esc(c.bookId)}|${esc(c.id)}">🗑️ ${isModerator()?'Удалить':'Удалить своё сообщение'}</button></div>`:''}</article>`).join(''):'<div class="dq-reading-empty">Обсуждение ещё не началось. Поделись первым впечатлением! 💜</div>';
+ }
+ function suggest(){
+  const title=$('dqReadingBookTitle')?.value.trim()||'',author=$('dqReadingBookAuthor')?.value.trim()||'';
+  if(!title){alert('Напиши название книги.');$('dqReadingBookTitle')?.focus();return}
+  if(!author){alert('Укажи автора книги.');$('dqReadingBookAuthor')?.focus();return}
+  const data=read();data.books.push({id:'read_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),ownerId,title,author,nick:$('dqReadingNick')?.value.trim()||'Участница',date:date(),createdAt:Date.now(),voters:[],comments:[]});
+  if(!write(data))return;
+  ['dqReadingBookTitle','dqReadingBookAuthor'].forEach(id=>{if($(id))$(id).value=''});
+  const st=$('dqReadingStatus');if(st)st.textContent='💜 Книга добавлена в список предложений. Теперь участницы могут голосовать!';render();
+ }
+ function vote(id){
+  const data=read(),book=data.books.find(b=>b.id===id);if(!book)return;
+  data.books.forEach(b=>{b.voters=Array.isArray(b.voters)?b.voters.filter(v=>v!==ownerId):[]});
+  book.voters=Array.isArray(book.voters)?book.voters:[];
+  if(!book.voters.includes(ownerId))book.voters.push(ownerId);
+  if(write(data)){const st=$('dqReadingStatus');if(st)st.textContent='Твой голос учтён! Его можно перенести на другую книгу.';render()}
+ }
+ function publishComment(){
+  const bookId=$('dqReadingCommentBook')?.value||'',value=$('dqReadingCommentText')?.value.trim()||'';
+  if(!bookId){alert('Сначала выбери книгу для обсуждения.');$('dqReadingCommentBook')?.focus();return}
+  if(!value){alert('Напиши сообщение.');$('dqReadingCommentText')?.focus();return}
+  const data=read(),book=data.books.find(b=>b.id===bookId);if(!book)return;
+  book.comments=Array.isArray(book.comments)?book.comments:[];
+  book.comments.push({id:'comment_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),ownerId,nick:$('dqReadingCommentNick')?.value.trim()||'Участница',text:value,date:date(),createdAt:Date.now()});
+  if(write(data)){$('dqReadingCommentText').value='';const st=$('dqReadingStatus');if(st)st.textContent='💬 Сообщение опубликовано в обсуждении.';render()}
+ }
+ function deleteBook(id){
+  const data=read(),book=data.books.find(b=>b.id===id);if(!book)return;
+  if(!canDelete(book)){alert('Можно удалить только своё предложение.');return}
+  if(!confirm('Удалить предложение книги вместе со всеми сообщениями её обсуждения?'))return;
+  data.books=data.books.filter(b=>b.id!==id);if(write(data)){const st=$('dqReadingStatus');if(st)st.textContent='Предложение и его обсуждение удалены.';render()}
+ }
+ function deleteComment(value){
+  const [bookId,commentId]=value.split('|'),data=read(),book=data.books.find(b=>b.id===bookId);if(!book)return;
+  const comment=(book.comments||[]).find(c=>c.id===commentId);if(!comment)return;
+  if(!canDelete(comment)){alert('Можно удалить только своё сообщение.');return}
+  if(!confirm('Удалить это сообщение?'))return;
+  book.comments=book.comments.filter(c=>c.id!==commentId);if(write(data))render();
+ }
+ document.addEventListener('click',e=>{
+  if(e.target.closest?.('#dqReadingSuggest')){e.preventDefault();suggest();return}
+  if(e.target.closest?.('#dqReadingCommentPublish')){e.preventDefault();publishComment();return}
+  const voteButton=e.target.closest?.('[data-dq-reading-vote]');if(voteButton){e.preventDefault();vote(voteButton.dataset.dqReadingVote);return}
+  const delBook=e.target.closest?.('[data-dq-reading-delete-book]');if(delBook){e.preventDefault();deleteBook(delBook.dataset.dqReadingDeleteBook);return}
+  const delComment=e.target.closest?.('[data-dq-reading-delete-comment]');if(delComment){e.preventDefault();deleteComment(delComment.dataset.dqReadingDeleteComment)}
+ });
+ window.addEventListener('storage',e=>{if(e.key===KEY)render()});
+ window.addEventListener('dq-kinoclub-mod-state',render);
+ render();
+})();
+</script>
+
+
+<style>
+#contactsPinGate input{display:block;width:100%;box-sizing:border-box;border:1px solid #d9a7f5;border-radius:12px;padding:12px;background:#fff;color:#32104f}
+#contactsPinGate .btn,#contactsLockNow{border-radius:24px}
+#contactsPinGate p,#contactsPinGate label,#contactsPinGate .small{color:#4b176b!important}
+#contactsPrivateContent{color:#32104f}
+#contactsPrivateContent .small{color:#68427f}
+
+/* v74: компактная витрина интернет-магазина */
+.market-shelf-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 2px 4px}
+.market-shelf-heading h3{margin:0;color:#9b197f;font-size:21px}
+.market-shelf-heading #marketListingCount{padding:5px 11px;border-radius:18px;background:#f5e7fb;color:#64228b;font-weight:700}
+
+#wardrobe #marketListings.market-listings{display:grid!important;width:100%!important;max-width:none!important;box-sizing:border-box;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch;justify-items:stretch;gap:18px;margin:16px 0}
+#wardrobe #marketListings .market-card{width:100%;min-width:0;max-width:none;box-sizing:border-box;display:flex;flex-direction:column;border:1px solid #e5c8f4;border-radius:18px;background:linear-gradient(180deg,#fff 0%,#fffafd 100%);box-shadow:0 7px 20px #48105e16;transition:transform .18s ease,box-shadow .18s ease}
+#wardrobe #marketListings .market-card:hover{transform:translateY(-3px);box-shadow:0 13px 28px #48105e24}
+#wardrobe #marketListings .market-photo{height:132px;min-height:132px;background:radial-gradient(circle at 50% 35%,#fff 0%,#f7eafa 72%,#f1e1f8 100%);font-size:42px;border-bottom:1px solid #f0e1f5;cursor:zoom-in}
+#wardrobe #marketListings .market-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s ease}
+#wardrobe #marketListings .market-photo img:hover{transform:scale(1.035)}
+#wardrobe #marketListings .market-card-body{display:flex;flex:1;flex-direction:column;padding:14px}
+#wardrobe #marketListings .market-card-body h3{font-size:18px;line-height:1.3;margin:9px 0 4px;overflow-wrap:anywhere}
+#wardrobe #marketListings .market-price{font-size:21px;margin:5px 0 8px}
+#wardrobe #marketListings .market-meta{font-size:12px;line-height:1.6}
+#wardrobe #marketListings .market-desc{padding:9px 10px;border-radius:11px;background:#fbf4ff;border:1px solid #f0e1f7;color:#53336b;font-size:12px}
+#wardrobe #marketListings .market-contact{margin-top:7px;padding:7px 9px;background:#f6effb;border-radius:10px;font-size:12px}
+#wardrobe #marketListings .market-card-actions{margin-top:auto;padding-top:12px;display:flex;gap:7px;flex-wrap:wrap}
+#wardrobe #marketListings .market-card-actions .btn{min-height:34px;font-size:11px;padding:7px 9px}
+#wardrobe .wardrobe-actions .small{padding:8px 12px;border-radius:12px;background:#fff7e7;color:#76518a}
+#marketPhotoViewer{position:fixed;inset:0;z-index:99999;background:#1b0828eF;display:flex;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
+#marketPhotoViewer img{max-width:min(94vw,1200px);max-height:88vh;object-fit:contain;border-radius:14px;box-shadow:0 18px 60px #0008;background:#fff}
+#marketPhotoViewer button{position:absolute;top:18px;right:22px;border:1px solid #fff8;background:#6b168d;color:#fff;border-radius:50%;width:42px;height:42px;font-size:24px;cursor:pointer}
+@media(max-width:1000px){#wardrobe #marketListings.market-listings{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){#wardrobe #marketListings.market-listings{grid-template-columns:minmax(0,1fr)!important;gap:13px}#wardrobe #marketListings .market-photo{height:190px;min-height:190px}}
+</style>
+<script>
+// v63: личный раздел контактов с локальным PIN-кодом.
+(()=>{
+ const META='dq_contacts_pin_v63';
+ const $=id=>document.getElementById(id);
+ const gate=$('contactsPinGate'), content=$('contactsPrivateContent');
+ if(!gate||!content)return;
+ let unlocked=false, setup=!localStorage.getItem(META);
+ const hint=$('contactsPinHint'), confirmWrap=$('contactsPinConfirmWrap'), input=$('contactsPinInput'), confirmInput=$('contactsPinConfirm'), submit=$('contactsPinSubmit'), message=$('contactsPinMessage');
+ const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+ const fromB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ async function derive(pin,salt){
+   if(!window.crypto?.subtle)throw new Error('Браузер не поддерживает безопасное создание PIN. Открой файл в актуальном Chrome или Edge.');
+   const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);
+   return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},material,256));
+ }
+ function configure(){
+   setup=!localStorage.getItem(META);
+   hint.textContent=setup?'Придумай PIN-код из 4–6 цифр. Он будет запрашиваться при каждом входе в контакты.':'Введи свой PIN-код, чтобы открыть личные контакты.';
+   confirmWrap.style.display=setup?'block':'none';
+   submit.textContent=setup?'Создать PIN и открыть контакты':'Открыть контакты';
+   input.value='';confirmInput.value='';message.textContent='';
+ }
+ function lock(){unlocked=false;content.style.display='none';gate.style.display='block';configure();}
+ async function unlock(){
+   const pin=input.value.trim();
+   if(!/^\d{4,6}$/.test(pin)){message.textContent='PIN должен содержать от 4 до 6 цифр.';return false;}
+   try{
+     if(setup){
+       if(confirmInput.value!==pin){message.textContent='Коды не совпадают. Повтори PIN.';return false;}
+       const salt=crypto.getRandomValues(new Uint8Array(16));
+       const hash=await derive(pin,salt);
+       localStorage.setItem(META,JSON.stringify({salt:b64(salt),hash:b64(hash)}));
+     }else{
+       const saved=JSON.parse(localStorage.getItem(META)||'null');
+       if(!saved?.salt||!saved?.hash){message.textContent='Настройки PIN повреждены. Очисти данные сайта и настрой доступ заново.';return false;}
+       const hash=await derive(pin,fromB64(saved.salt));
+       const expected=fromB64(saved.hash);
+       if(hash.length!==expected.length||!hash.every((v,i)=>v===expected[i])){message.textContent='Неверный PIN-код.';return false;}
+     }
+     unlocked=true;gate.style.display='none';content.style.display='block';
+     renderContactsOnly();
+     return true;
+   }catch(err){message.textContent=err.message||'Не удалось проверить PIN.';return false;}
+ }
+ submit.addEventListener('click',unlock);
+ input.addEventListener('keydown',e=>{if(e.key==='Enter')setup?confirmInput.focus():unlock()});
+ confirmInput.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+ $('contactsLockNow')?.addEventListener('click',lock);
+ // Replace the global tab switcher with a gate-aware wrapper; existing navigation still works.
+ const originalShow=window.show;
+ if(typeof originalShow==='function'){
+   window.show=function(tab,sourceButton=null){
+     if(tab==='contacts'){
+       originalShow(tab,sourceButton);
+       if(!unlocked){gate.style.display='block';content.style.display='none';configure();setTimeout(()=>input.focus(),60);}
+       else {gate.style.display='none';content.style.display='block';}
+       return;
+     }
+     if(unlocked)lock();
+     return originalShow(tab,sourceButton);
+   };
+ }
+ // In case a link is activated before the global wrapper is available.
+ document.querySelectorAll('[data-go="contacts"]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{if(!unlocked){gate.style.display='block';content.style.display='none';configure();}},0)));
+ lock();
+})();
+</script>
+
+<script id="dq-v65-contact-management">
+// Контакты: единый обработчик в capture-фазе, чтобы не конфликтовать со старыми обработчиками.
+(()=>{
+ const $=id=>document.getElementById(id);
+ let editingId=null;
+ const fields=['contactName','contactPhone','contactEmail','contactTelegram','contactTiktok','contactNote'];
+ const read=id=>($(id)?.value||'').trim();
+ const write=(id,value)=>{const el=$(id);if(el)el.value=value||'';};
+ const status=msg=>{const el=$('contactSaveStatus');if(el)el.textContent=msg;};
+ function persist(){localStorage.setItem('female_universe_v1',JSON.stringify(db));}
+ window.renderContactsOnly=function(){
+   const target=$('contactList'); if(!target)return;
+   const contacts=Array.isArray(db.contacts)?db.contacts:[];
+   if(!contacts.length){target.innerHTML='<p class="empty">Пока контактов нет.</p>';return;}
+   target.innerHTML=contacts.map(x=>`<div class="item" data-contact-row="${esc(x.id)}"><div><b>${esc(x.name)}</b><div class="small">${[x.phone,x.email,x.telegram?'Telegram: '+x.telegram:'',x.tiktok?'TikTok: '+x.tiktok:'',x.note].filter(Boolean).map(esc).join(' · ')}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-contact-edit="${esc(x.id)}">Редактировать</button><button type="button" class="btn danger" data-contact-remove="${esc(x.id)}">Удалить</button></div></div>`).join('');
+ };
+ function resetForm(){fields.forEach(id=>write(id,''));editingId=null;const btn=$('addContact');if(btn)btn.textContent='Сохранить контакт';}
+ document.addEventListener('click',e=>{
+   const target=e.target instanceof Element?e.target:null;if(!target)return;
+   const edit=target.closest('[data-contact-edit]');
+   if(edit){
+     e.preventDefault();e.stopImmediatePropagation();
+     const item=(Array.isArray(db.contacts)?db.contacts:[]).find(x=>String(x.id)===edit.dataset.contactEdit);if(!item)return;
+     editingId=String(item.id);
+     write('contactName',item.name);write('contactPhone',item.phone);write('contactEmail',item.email);write('contactTelegram',item.telegram);write('contactTiktok',item.tiktok);write('contactNote',item.note);
+     const btn=$('addContact');if(btn)btn.textContent='Сохранить изменения';
+     status('Редактирование контакта. Измени данные и сохрани.');$('contactName')?.focus();return;
+   }
+   const remove=target.closest('[data-contact-remove]');
+   if(remove){
+     e.preventDefault();e.stopImmediatePropagation();
+     const id=remove.dataset.contactRemove;
+     if(!confirm('Удалить этот контакт?'))return;
+     db.contacts=(Array.isArray(db.contacts)?db.contacts:[]).filter(x=>String(x.id)!==id);
+     try{persist();renderContactsOnly();status('Контакт удалён.');if(editingId===id)resetForm();}
+     catch(err){console.error(err);status('Не удалось удалить контакт в браузере.');}return;
+   }
+   const button=target.closest('#addContact');if(!button)return;
+   e.preventDefault();e.stopImmediatePropagation();
+   const name=read('contactName');
+   if(!name){status('Укажи имя контакта — без него сохранить запись нельзя.');$('contactName')?.focus();return;}
+   const item={id:editingId||(crypto.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)),name,phone:read('contactPhone'),email:read('contactEmail'),telegram:read('contactTelegram'),tiktok:read('contactTiktok'),note:read('contactNote')};
+   try{
+     if(!Array.isArray(db.contacts))db.contacts=[];
+     const wasEditing=Boolean(editingId);
+     if(editingId){const index=db.contacts.findIndex(x=>String(x.id)===editingId);if(index>=0)db.contacts[index]=item;else db.contacts.push(item);}
+     else db.contacts.push(item);
+     persist();resetForm();renderContactsOnly();status(wasEditing?'Изменения сохранены.':'Контакт сохранён.');
+   }catch(err){console.error(err);status('Не удалось сохранить контакт в браузере. Проверь доступное место в браузере.');}
+ },true);
+ if(Array.isArray(db.contacts)&&db.contacts.length)renderContactsOnly();
+})();
+</script>
+
+
+<script>
+(()=>{
+const STORE='dq_wardrobe_market_v1';let ads=[];try{ads=JSON.parse(localStorage.getItem(STORE)||'[]');if(!Array.isArray(ads))ads=[]}catch(e){ads=[]}
+let kind='all',editId=null,photoData='';let reports=[];try{reports=JSON.parse(localStorage.getItem('dq_wardrobe_market_reports_v1')||'[]');if(!Array.isArray(reports))reports=[]}catch(e){reports=[]}let exchangeOffers=[];try{exchangeOffers=JSON.parse(localStorage.getItem('dq_wardrobe_exchange_offers_v1')||'[]');if(!Array.isArray(exchangeOffers))exchangeOffers=[]}catch(e){exchangeOffers=[]}const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const persist=()=>{try{localStorage.setItem(STORE,JSON.stringify(ads));return true}catch(e){alert('Не удалось сохранить объявление. Возможно, фотография слишком большая.');return false}};
+function syncExchangeFields(){const on=$('marketKind').value==='Обменяю';$('marketExchangeFields').style.display=on?'block':'none'}
+function openForm(ad){editId=ad?.id||null;photoData=ad?.photo||'';$('marketFormTitle').textContent=ad?'Редактировать объявление':'Новое объявление';$('marketKind').value=ad?.kind||'Даром';$('marketCat').value=ad?.cat||'Одежда и обувь';$('marketName').value=ad?.name||'';$('marketPrice').value=ad?.price??'';$('marketDetails').value=ad?.details||'';$('marketWanted').value=ad?.wanted||'';$('marketFlexible').checked=!!ad?.flexible;syncExchangeFields();$('marketDescription').value=ad?.description||'';$('marketCity').value=ad?.city||'';$('marketContact').value=ad?.contact||'';$('marketPhoto').value='';$('marketStatus').textContent=ad?.photo?'У текущего объявления уже есть фото. Выберите новое, чтобы заменить его.':'';$('marketForm').style.display='block';$('marketForm').scrollIntoView({behavior:'smooth',block:'start'})}
+function render(){const q=$('marketSearch').value.trim().toLowerCase(),cat=$('marketCategory').value;const filtered=ads.filter(a=>(kind==='all'||a.kind===kind)&&(cat==='all'||a.cat===cat)&&(!q||[a.name,a.description,a.city,a.cat,a.details].join(' ').toLowerCase().includes(q)));const count=$('marketListingCount');if(count)count.textContent=`${filtered.length} ${filtered.length===1?'объявление':(filtered.length>=2&&filtered.length<=4?'объявления':'объявлений')}`;$('marketListings').innerHTML=filtered.length?filtered.slice().reverse().map(a=>`<article class="market-card"><div class="market-photo">${a.photo?`<img src="${a.photo}" alt="${esc(a.name)}">`:'🛍️'}</div><div class="market-card-body"><span class="market-kind">${esc(a.kind)}</span><h3>${esc(a.name)}</h3><div class="market-price">${a.price!==''&&a.price!=null?esc(a.price)+' грн':(a.kind==='Даром'?'Бесплатно':'Цена не указана')}</div><div class="market-meta">${esc(a.cat)}${a.details?' · '+esc(a.details):''}<br>${a.city?'📍 '+esc(a.city):''}</div>${a.kind==='Обменяю'?`<div class="market-desc"><b>Хочу взамен:</b> ${esc(a.wanted||'Рассмотрю предложения')}${a.flexible?' · Можно предложить другой вариант':''}</div>`:''}${a.description?`<div class="market-desc">${esc(a.description)}</div>`:''}${a.contact?`<div class="market-contact">Связь: ${esc(a.contact)}</div>`:''}<div class="market-card-actions">${a.kind==='Обменяю'?`<button class="btn primary" data-market-offer="${esc(a.id)}">🤝 Предложить обмен</button>`:''}<button class="btn" data-market-edit="${esc(a.id)}">✏️ Редактировать</button><button class="btn danger" data-market-delete="${esc(a.id)}">🗑️ Удалить</button><button class="btn" data-market-report="${esc(a.id)}">🚩 Пожаловаться</button></div></div></article>`).join(''):'<div class="market-empty">Пока объявлений нет. Станьте первой, кто поделится находкой или вещью! 🌷</div>';document.querySelectorAll('[data-market-edit]').forEach(b=>b.onclick=()=>{const a=ads.find(x=>x.id===b.dataset.marketEdit);if(a)openForm(a)});document.querySelectorAll('[data-market-delete]').forEach(b=>b.onclick=()=>{if(!confirm('Удалить это объявление? Это действие нельзя отменить.'))return;ads=ads.filter(x=>x.id!==b.dataset.marketDelete);persist();render()});document.querySelectorAll('[data-market-report]').forEach(b=>b.onclick=()=>{const a=ads.find(x=>x.id===b.dataset.marketReport);if(!a)return;const reason=prompt('Почему вы хотите пожаловаться? Укажите причину: обман, спам, запрещённый товар, неверная информация или другое.');if(!reason||!reason.trim())return;reports.push({id:'r'+Date.now()+Math.random().toString(16).slice(2),adId:a.id,adName:a.name,reason:reason.trim(),created:new Date().toLocaleString()});try{localStorage.setItem('dq_wardrobe_market_reports_v1',JSON.stringify(reports));renderReports();$('marketModeratorTools').open=true;alert('Жалоба сохранена для просмотра модератором в этом браузере.')}catch(e){alert('Не удалось сохранить жалобу в этом браузере.')}});document.querySelectorAll('[data-market-offer]').forEach(b=>b.onclick=()=>{const a=ads.find(x=>x.id===b.dataset.marketOffer);if(!a)return;const item=prompt('Какую вещь вы предлагаете взамен?');if(!item||!item.trim())return;const contact=prompt('Как с вами связаться? (Telegram, телефон или другой способ)');if(!contact||!contact.trim())return;exchangeOffers.push({id:'e'+Date.now()+Math.random().toString(16).slice(2),adId:a.id,adName:a.name,item:item.trim(),contact:contact.trim(),status:'pending',created:new Date().toLocaleString()});if(saveExchangeOffers()){renderExchangeOffers();$('marketModeratorTools').open=true;alert('Предложение сохранено в этом браузере.');}});renderReports();renderExchangeOffers()}
+function renderExchangeOffers(){const el=$('marketExchangeOffersList');if(!el)return;el.innerHTML=exchangeOffers.length?exchangeOffers.slice().reverse().map(o=>`<div style="padding:12px;border:1px solid #ead1ff;border-radius:12px;margin:9px 0;background:#fff"><b>${esc(o.adName)}</b><br>Предлагают: ${esc(o.item)}<br>Связь: ${esc(o.contact)}<div class="market-meta">${esc(o.created||'')} · Статус: ${o.status==='accepted'?'Принято':o.status==='rejected'?'Отклонено':'Ожидает ответа'}</div><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px">${o.status!=='accepted'?`<button class="btn primary" type="button" data-exchange-accept="${esc(o.id)}">✓ Принять</button>`:''}${o.status!=='rejected'?`<button class="btn" type="button" data-exchange-reject="${esc(o.id)}">Отклонить</button>`:''}<button class="btn danger" type="button" data-exchange-remove="${esc(o.id)}">Удалить</button></div></div>`).join(''):'Пока предложений нет.';el.querySelectorAll('[data-exchange-accept]').forEach(b=>b.onclick=()=>{const o=exchangeOffers.find(x=>x.id===b.dataset.exchangeAccept);if(!o)return;o.status='accepted';if(saveExchangeOffers())renderExchangeOffers()});el.querySelectorAll('[data-exchange-reject]').forEach(b=>b.onclick=()=>{const o=exchangeOffers.find(x=>x.id===b.dataset.exchangeReject);if(!o)return;o.status='rejected';if(saveExchangeOffers())renderExchangeOffers()});el.querySelectorAll('[data-exchange-remove]').forEach(b=>b.onclick=()=>{if(!confirm('Удалить это предложение обмена?'))return;exchangeOffers=exchangeOffers.filter(o=>o.id!==b.dataset.exchangeRemove);if(saveExchangeOffers())renderExchangeOffers()});updateModCounts()}
+function saveExchangeOffers(){try{localStorage.setItem('dq_wardrobe_exchange_offers_v1',JSON.stringify(exchangeOffers));return true}catch(e){alert('Не удалось сохранить изменения предложения.');return false}}
+function renderReports(){const el=$('marketReportsList');if(!el)return;el.innerHTML=reports.length?reports.slice().reverse().map(r=>`<div style="padding:12px;border:1px solid #ead1ff;border-radius:12px;margin:9px 0;background:#fff"><b>${esc(r.adName)}</b><br><b>Причина:</b> ${esc(r.reason)}<div class="market-meta">${esc(r.created||'')}</div><button class="btn danger" type="button" data-report-remove="${esc(r.id)}">✓ Рассмотрено — убрать жалобу</button></div>`).join(''):'Пока жалоб нет.';el.querySelectorAll('[data-report-remove]').forEach(b=>b.onclick=()=>{if(!confirm('Убрать рассмотренную жалобу из списка?'))return;reports=reports.filter(r=>r.id!==b.dataset.reportRemove);try{localStorage.setItem('dq_wardrobe_market_reports_v1',JSON.stringify(reports));renderReports()}catch(e){alert('Не удалось сохранить изменения.')}});updateModCounts()}
+function updateModCounts(){const el=$('marketModCounts');if(el)el.textContent=`· жалоб: ${reports.length} · обменов: ${exchangeOffers.length}`}
+document.querySelectorAll('.market-category-filter').forEach(b=>b.onclick=()=>{const selected=b.dataset.cat||'all';$('marketCategory').value=selected;document.querySelectorAll('.market-category-filter').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('marketOpenForm').onclick=()=>openForm();$('marketCloseForm').onclick=$('marketCancel').onclick=()=>{$('marketForm').style.display='none';editId=null};$('marketKind').onchange=syncExchangeFields;$('marketSearch').oninput=render;$('marketCategory').onchange=render;document.querySelectorAll('.market-filter').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;document.querySelectorAll('.market-filter').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('marketPhoto').onchange=()=>{const f=$('marketPhoto').files[0];if(!f){photoData='';return}if(!f.type.startsWith('image/')){alert('Выберите изображение.');$('marketPhoto').value='';return}if(f.size>2*1024*1024){alert('Фото должно быть не больше 2 МБ.');$('marketPhoto').value='';return}const reader=new FileReader();reader.onload=()=>{photoData=reader.result};reader.readAsDataURL(f)};
+$('marketSave').onclick=()=>{const name=$('marketName').value.trim();if(!name){alert('Укажите название объявления.');return}const price=$('marketPrice').value.trim();if(price!==''&&(!Number.isFinite(Number(price))||Number(price)<0)){alert('Проверьте цену.');return}const old=ads.find(x=>x.id===editId);const ad={id:editId||('m'+Date.now()+Math.random().toString(16).slice(2)),kind:$('marketKind').value,cat:$('marketCat').value,name,price,details:$('marketDetails').value.trim(),wanted:$('marketWanted').value.trim(),flexible:$('marketFlexible').checked,description:$('marketDescription').value.trim(),city:$('marketCity').value.trim(),contact:$('marketContact').value.trim(),photo:photoData||old?.photo||'',created:old?.created||new Date().toISOString()};if(editId)ads=ads.map(x=>x.id===editId?ad:x);else ads.push(ad);if(persist()){$('marketForm').style.display='none';editId=null;photoData='';$('marketPhoto').value='';render()}};
+render();updateModCounts();
+// Просмотр фотографии объявления в увеличенном виде.
+$('marketListings').addEventListener('click',ev=>{
+ const img=ev.target.closest('.market-photo img');
+ if(!img)return;
+ let viewer=document.getElementById('marketPhotoViewer');
+ if(!viewer){viewer=document.createElement('div');viewer.id='marketPhotoViewer';viewer.setAttribute('role','dialog');viewer.setAttribute('aria-modal','true');viewer.setAttribute('aria-label','Просмотр фотографии товара');viewer.innerHTML='<button type="button" aria-label="Закрыть">×</button><img alt="">';document.body.appendChild(viewer);viewer.addEventListener('click',()=>viewer.remove());viewer.querySelector('button').addEventListener('click',e=>{e.stopPropagation();viewer.remove()});viewer.querySelector('img').addEventListener('click',e=>e.stopPropagation());}
+ viewer.querySelector('img').src=img.src;viewer.querySelector('img').alt=img.alt||'Фотография товара';
+});
+})();
+</script>
+
+<script id="dq-v79-market-actions-stable">
+(function(){
+  if (window.__dqMarketActionsV79) return;
+  window.__dqMarketActionsV79 = true;
+
+  function readList(key){
+    try { var v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : []; }
+    catch(e){ return []; }
+  }
+  function writeList(key, value){
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+    catch(e){ window.alert('Не удалось сохранить данные в этом браузере.'); return false; }
+  }
+  function escText(v){ return String(v == null ? '' : v); }
+
+  function refreshReports(){
+    var reports = readList('dq_wardrobe_market_reports_v1');
+    var box = document.getElementById('marketReportsList');
+    if (box){
+      box.innerHTML = '';
+      if (!reports.length) box.textContent = 'Пока жалоб нет.';
+      reports.slice().reverse().forEach(function(r){
+        var card = document.createElement('div');
+        card.style.cssText = 'padding:12px;border:1px solid #ead1ff;border-radius:12px;margin:9px 0;background:#fff;color:#4b245f';
+        var title = document.createElement('b'); title.textContent = escText(r.adName || 'Объявление'); card.appendChild(title);
+        var reason = document.createElement('div'); reason.textContent = 'Причина: ' + escText(r.reason); card.appendChild(reason);
+        var date = document.createElement('div'); date.className = 'market-meta'; date.textContent = escText(r.created); card.appendChild(date);
+        var keep = document.createElement('button');
+        keep.type = 'button'; keep.className = 'btn primary'; keep.textContent = '✓ Оставить объявление';
+        keep.style.margin = '8px 8px 0 0';
+        keep.addEventListener('click', function(){
+          if (!window.confirm('Оставить объявление в магазине и закрыть эту жалобу?')) return;
+          var current = readList('dq_wardrobe_market_reports_v1').filter(function(x){ return x.id !== r.id; });
+          if (writeList('dq_wardrobe_market_reports_v1', current)) {
+            refreshReports();
+            window.alert('Объявление оставлено в магазине. Жалоба закрыта.');
+          }
+        });
+        var del = document.createElement('button');
+        del.type = 'button'; del.className = 'btn danger'; del.textContent = '🗑️ Удалить объявление';
+        del.style.margin = '8px 8px 0 0';
+        del.addEventListener('click', function(){
+          if (!window.confirm('Удалить это объявление из магазина и закрыть жалобу?')) return;
+          var ads = readList('dq_wardrobe_market_v1').filter(function(x){ return String(x.id) !== String(r.adId); });
+          if (!writeList('dq_wardrobe_market_v1', ads)) return;
+          var current = readList('dq_wardrobe_market_reports_v1').filter(function(x){ return x.id !== r.id; });
+          if (writeList('dq_wardrobe_market_reports_v1', current)) {
+            refreshReports();
+            if (typeof render === 'function') render();
+            window.dispatchEvent(new CustomEvent('dq-market-ad-removed', {detail:{adId:r.adId}}));
+            window.alert('Объявление удалено из магазина. Жалоба закрыта.');
+          }
+        });
+        card.appendChild(keep);
+        card.appendChild(del);
+        box.appendChild(card);
+      });
+    }
+    updateCounts();
+  }
+  function refreshExchanges(){
+    var offers = readList('dq_wardrobe_exchange_offers_v1');
+    var box = document.getElementById('marketExchangeOffersList');
+    if (box){
+      box.innerHTML = '';
+      if (!offers.length) box.textContent = 'Пока предложений нет.';
+      offers.slice().reverse().forEach(function(o){
+        var card = document.createElement('div');
+        card.style.cssText = 'padding:12px;border:1px solid #ead1ff;border-radius:12px;margin:9px 0;background:#fff;color:#4b245f';
+        var title = document.createElement('b'); title.textContent = escText(o.adName || 'Объявление'); card.appendChild(title);
+        var item = document.createElement('div'); item.textContent = 'Предлагают: ' + escText(o.item); card.appendChild(item);
+        var contact = document.createElement('div'); contact.textContent = 'Связь: ' + escText(o.contact); card.appendChild(contact);
+        var date = document.createElement('div'); date.className = 'market-meta';
+        date.textContent = escText(o.created) + ' · Статус: ' + (o.status === 'accepted' ? 'Принято' : o.status === 'rejected' ? 'Отклонено' : 'Ожидает ответа');
+        card.appendChild(date);
+        function action(label, fn, cls){
+          var b = document.createElement('button'); b.type='button'; b.className=cls || 'btn'; b.textContent=label; b.style.margin='6px 6px 0 0'; b.addEventListener('click', fn); card.appendChild(b);
+        }
+        if (o.status !== 'accepted') action('✓ Принять', function(){ changeOffer(o.id,'accepted'); }, 'btn primary');
+        if (o.status !== 'rejected') action('Отклонить', function(){ changeOffer(o.id,'rejected'); }, 'btn');
+        action('Удалить', function(){
+          if (!window.confirm('Удалить это предложение обмена?')) return;
+          var current=readList('dq_wardrobe_exchange_offers_v1').filter(function(x){return x.id!==o.id;});
+          if(writeList('dq_wardrobe_exchange_offers_v1',current)) refreshExchanges();
+        }, 'btn danger');
+        box.appendChild(card);
+      });
+    }
+    updateCounts();
+  }
+  function changeOffer(id,status){
+    var offers=readList('dq_wardrobe_exchange_offers_v1');
+    var found=offers.find(function(x){return x.id===id;});
+    if(!found) return;
+    found.status=status;
+    if(writeList('dq_wardrobe_exchange_offers_v1',offers)) refreshExchanges();
+  }
+  window.addEventListener('dq-market-ad-removed', function(){
+    var search=document.getElementById('marketSearch');
+    if(search) search.dispatchEvent(new Event('input',{bubbles:true}));
+    var category=document.getElementById('marketCategory');
+    if(category) category.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  function updateCounts(){
+    var reports=readList('dq_wardrobe_market_reports_v1');
+    var offers=readList('dq_wardrobe_exchange_offers_v1');
+    var counts=document.getElementById('marketModCounts');
+    if(counts) counts.textContent='· жалоб: '+reports.length+' · обменов: '+offers.length;
+  }
+
+  document.addEventListener('click', function(event){
+    var target=event.target;
+    if(!target || !target.closest) return;
+    var reportBtn=target.closest('#marketListings [data-market-report]');
+    var offerBtn=target.closest('#marketListings [data-market-offer]');
+    if(!reportBtn && !offerBtn) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    if(event.stopImmediatePropagation) event.stopImmediatePropagation();
+
+    var button=reportBtn || offerBtn;
+    var card=button.closest('.market-card');
+    var titleNode=card && card.querySelector('h3');
+    var adName=titleNode ? titleNode.textContent.trim() : 'Объявление';
+    var adId=button.getAttribute(reportBtn ? 'data-market-report' : 'data-market-offer');
+
+    if(reportBtn){
+      var reason=window.prompt('Почему вы хотите пожаловаться на объявление? Напишите причину: обман, спам, запрещённый товар, неверная информация или другое.');
+      if(reason===null) return;
+      reason=String(reason).trim();
+      if(!reason){ window.alert('Напишите причину жалобы.'); return; }
+      var reports=readList('dq_wardrobe_market_reports_v1');
+      reports.push({id:'r'+Date.now()+Math.random().toString(16).slice(2),adId:adId,adName:adName,reason:reason,created:new Date().toLocaleString()});
+      if(writeList('dq_wardrobe_market_reports_v1',reports)){
+        var tools=document.getElementById('marketModeratorTools'); if(tools) tools.open=true;
+        refreshReports();
+        window.alert('Жалоба сохранена. Она появилась в разделе модератора в этом браузере.');
+      }
+      return;
+    }
+
+    var item=window.prompt('Какую вещь вы предлагаете взамен?');
+    if(item===null) return;
+    item=String(item).trim();
+    if(!item){ window.alert('Напишите, какую вещь предлагаете взамен.'); return; }
+    var contact=window.prompt('Как с вами связаться? (Telegram, телефон или другой способ)');
+    if(contact===null) return;
+    contact=String(contact).trim();
+    if(!contact){ window.alert('Укажите способ связи.'); return; }
+    var offers=readList('dq_wardrobe_exchange_offers_v1');
+    offers.push({id:'e'+Date.now()+Math.random().toString(16).slice(2),adId:adId,adName:adName,item:item,contact:contact,status:'pending',created:new Date().toLocaleString()});
+    if(writeList('dq_wardrobe_exchange_offers_v1',offers)){
+      var mod=document.getElementById('marketModeratorTools'); if(mod) mod.open=true;
+      refreshExchanges();
+      window.alert('Предложение обмена сохранено. Оно появилось в разделе модератора в этом браузере.');
+    }
+  }, true);
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){ refreshReports(); refreshExchanges(); });
+  } else { refreshReports(); refreshExchanges(); }
+})();
+</script>
+
+
+<script id="dq-v80-market-publish-fix">
+(function(){
+  if(window.__dqMarketPublishV80) return;
+  window.__dqMarketPublishV80=true;
+  var STORE='dq_wardrobe_market_v1';
+  function readAds(){
+    try{var a=JSON.parse(localStorage.getItem(STORE)||'[]');return Array.isArray(a)?a:[]}
+    catch(e){return []}
+  }
+  function saveAds(a){
+    try{localStorage.setItem(STORE,JSON.stringify(a));return true}
+    catch(e){alert('Не удалось сохранить объявление. Возможно, переполнено хранилище браузера. Попробуй убрать фото или уменьшить его размер.');return false}
+  }
+  function val(id){var el=document.getElementById(id);return el?String(el.value||'').trim():''}
+  function safe(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function status(msg){var el=document.getElementById('marketStatus');if(el)el.textContent=msg}
+  function render(){
+    var list=document.getElementById('marketListings');if(!list)return;
+    var ads=readAds(), q=val('marketSearch').toLowerCase();
+    var cat=(document.getElementById('marketCategory')||{}).value||'all';
+    var active=document.querySelector('.market-filter.active');
+    var kind=active&&active.dataset.kind||'all';
+    var filtered=ads.filter(function(a){
+      return (kind==='all'||a.kind===kind)&&(cat==='all'||a.cat===cat)&&(!q||[a.name,a.description,a.city,a.cat,a.details].join(' ').toLowerCase().includes(q));
+    });
+    var count=document.getElementById('marketListingCount');
+    if(count)count.textContent=filtered.length+' '+(filtered.length===1?'объявление':(filtered.length>=2&&filtered.length<=4?'объявления':'объявлений'));
+    list.innerHTML=filtered.length?filtered.slice().reverse().map(function(a){
+      return '<article class="market-card"><div class="market-photo">'+(a.photo?'<img src="'+safe(a.photo)+'" alt="'+safe(a.name)+'">':'🛍️')+'</div><div class="market-card-body"><span class="market-kind">'+safe(a.kind)+'</span><h3>'+safe(a.name)+'</h3><div class="market-price">'+(a.price!==''&&a.price!=null?safe(a.price)+' грн':(a.kind==='Даром'?'Бесплатно':'Цена не указана'))+'</div><div class="market-meta">'+safe(a.cat)+(a.details?' · '+safe(a.details):'')+'<br>'+(a.city?'📍 '+safe(a.city):'')+'</div>'+(a.kind==='Обменяю'?'<div class="market-desc"><b>Хочу взамен:</b> '+safe(a.wanted||'Рассмотрю предложения')+(a.flexible?' · Можно предложить другой вариант':'')+'</div>':'')+(a.description?'<div class="market-desc">'+safe(a.description)+'</div>':'')+(a.contact?'<div class="market-contact">Связь: '+safe(a.contact)+'</div>':'')+'<div class="market-card-actions">'+(a.kind==='Обменяю'?'<button type="button" class="btn primary" data-market-offer="'+safe(a.id)+'">🤝 Предложить обмен</button>':'')+'<button type="button" class="btn" data-market-edit="'+safe(a.id)+'">✏️ Редактировать</button><button type="button" class="btn danger" data-market-delete="'+safe(a.id)+'">🗑️ Удалить</button><button type="button" class="btn" data-market-report="'+safe(a.id)+'">🚩 Пожаловаться</button></div></div></article>';
+    }).join(''):'<div class="market-empty">Пока объявлений нет. Станьте первой, кто поделится находкой или вещью! 🌷';
+  }
+  function publish(){
+    var name=val('marketName');
+    if(!name){alert('Укажите название объявления.');document.getElementById('marketName')?.focus();return}
+    var price=val('marketPrice');
+    if(price!==''&&(!Number.isFinite(Number(price))||Number(price)<0)){alert('Проверьте цену.');return}
+    var file=(document.getElementById('marketPhoto')||{}).files;
+    function finish(photo){
+      var ads=readAds();
+      var id=(document.getElementById('marketForm')||{}).dataset.editId||'';
+      var old=ads.find(function(a){return String(a.id)===String(id)});
+      var ad={id:id||( 'm'+Date.now()+Math.random().toString(16).slice(2)),kind:val('marketKind'),cat:val('marketCat'),name:name,price:price,details:val('marketDetails'),wanted:val('marketWanted'),flexible:!!(document.getElementById('marketFlexible')||{}).checked,description:val('marketDescription'),city:val('marketCity'),contact:val('marketContact'),photo:photo||(old&&old.photo)||'',created:(old&&old.created)||new Date().toISOString()};
+      if(old)ads=ads.map(function(a){return String(a.id)===String(id)?ad:a});else ads.push(ad);
+      if(!saveAds(ads))return;
+      var form=document.getElementById('marketForm');if(form){form.style.display='none';delete form.dataset.editId}
+      ['marketName','marketPrice','marketDetails','marketWanted','marketDescription','marketCity','marketContact'].forEach(function(k){var el=document.getElementById(k);if(el)el.value=''});
+      var photoInput=document.getElementById('marketPhoto');if(photoInput)photoInput.value='';
+      var kindSelect=document.getElementById('marketKind');if(kindSelect)kindSelect.value='Даром';
+      var flex=document.getElementById('marketFlexible');if(flex)flex.checked=false;
+      var ex=document.getElementById('marketExchangeFields');if(ex)ex.style.display='none';
+      status('Объявление опубликовано! Оно появилось в разделе «Наши товары».');
+      render();
+      document.getElementById('marketListings')?.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    if(file&&file[0]){
+      if(!file[0].type.startsWith('image/')){alert('Выберите файл изображения.');return}
+      if(file[0].size>2*1024*1024){alert('Фото должно быть не больше 2 МБ.');return}
+      var reader=new FileReader();reader.onload=function(){finish(reader.result)};reader.onerror=function(){alert('Не удалось прочитать фотографию. Попробуй без фото.')};reader.readAsDataURL(file[0]);
+    }else finish('');
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest?e.target.closest('#marketSave'):null;
+    if(!t)return;
+    e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+    publish();
+  },true);
+  document.addEventListener('click',function(e){
+    var edit=e.target&&e.target.closest?e.target.closest('[data-market-edit]'):null;
+    if(!edit)return;
+    var id=edit.getAttribute('data-market-edit'),ad=readAds().find(function(a){return String(a.id)===String(id)});
+    if(!ad)return;
+    e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+    var form=document.getElementById('marketForm');if(!form)return;
+    form.dataset.editId=ad.id;
+    var map={marketKind:ad.kind,marketCat:ad.cat,marketName:ad.name,marketPrice:ad.price,marketDetails:ad.details,marketWanted:ad.wanted,marketDescription:ad.description,marketCity:ad.city,marketContact:ad.contact};
+    Object.keys(map).forEach(function(k){var el=document.getElementById(k);if(el)el.value=map[k]||''});
+    var f=document.getElementById('marketFlexible');if(f)f.checked=!!ad.flexible;
+    var ex=document.getElementById('marketExchangeFields');if(ex)ex.style.display=ad.kind==='Обменяю'?'block':'none';
+    var title=document.getElementById('marketFormTitle');if(title)title.textContent='Редактировать объявление';
+    form.style.display='block';form.scrollIntoView({behavior:'smooth',block:'start'});
+  },true);
+  document.addEventListener('click',function(e){
+    var open=e.target&&e.target.closest?e.target.closest('#marketOpenForm'):null;
+    if(open){var f=document.getElementById('marketForm');if(f){delete f.dataset.editId;f.style.display='block';f.scrollIntoView({behavior:'smooth',block:'start'})}}
+  },true);
+})();
+</script>
+
+<script id="community-recipe-app">
+(function(){
+ 'use strict';
+ var POSTS='dq_community_recipes_v1', REPORTS='dq_community_recipe_reports_v1';
+ var $=function(id){return document.getElementById(id);};
+ var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+ var read=function(k){try{var x=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(x)?x:[]}catch(e){return[]}};
+ var write=function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert('Не удалось сохранить данные: возможно, в браузере закончилось место. Попробуйте удалить часть фотографий.');return false}};
+ var uid=function(){return(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'id-'+Date.now()+'-'+Math.random().toString(16).slice(2)};
+ var author=function(){return $('communityRecipeAuthor').value.trim()||'Участница'};
+ function photosFrom(input,done){var files=Array.from(input.files||[]);if(files.length>3){alert('Можно добавить не более 3 фотографий.');input.value='';return}if(files.some(function(f){return !f.type.startsWith('image/')||f.size>2*1024*1024})){alert('Выберите изображения размером не более 2 МБ каждое.');input.value='';return}if(!files.length){done([]);return}var out=[],left=files.length;files.forEach(function(file){var reader=new FileReader();reader.onload=function(){var im=new Image();im.onload=function(){var scale=Math.min(1,1200/Math.max(im.width,im.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(im.width*scale));canvas.height=Math.max(1,Math.round(im.height*scale));canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);out.push(canvas.toDataURL('image/jpeg',.78));if(!--left)done(out)};im.onerror=function(){if(!--left)done(out)};im.src=reader.result};reader.onerror=function(){if(!--left)done(out)};reader.readAsDataURL(file)})}
+ function photoHtml(arr){return Array.isArray(arr)&&arr.length?'<div class="community-photo-grid">'+arr.map(function(src,i){return '<button type="button" class="community-photo" data-open-photo="'+esc(src)+'" aria-label="Открыть фотографию '+(i+1)+'"><img src="'+esc(src)+'" alt="Фотография рецепта"></button>'}).join('')+'</div>':''}
+ function render(){var posts=read(POSTS),reports=read(REPORTS),feed=$('communityRecipeFeed');$('communityRecipeCount').textContent=posts.length+' рецептов';$('recipeReportCount').textContent='· жалоб: '+reports.length;
+ feed.innerHTML=posts.length?posts.slice().reverse().map(function(p){var comments=Array.isArray(p.comments)?p.comments:[];return '<article class="recipe-post" data-recipe="'+esc(p.id)+'"><span class="recipe-tag">'+esc(p.category)+'</span><h3>'+esc(p.title)+'</h3><div class="small">Автор: '+esc(p.author||'Участница клуба')+' · '+esc(p.date||'')+'</div>'+photoHtml(p.photos)+'<h4>🧺 Ингредиенты</h4><div class="recipe-content">'+esc(p.ingredients)+'</div><h4>👩‍🍳 Приготовление</h4><div class="recipe-content">'+esc(p.steps)+'</div><div class="recipe-comments"><b>💬 Обсуждение ('+comments.length+')</b>'+(comments.length?comments.map(function(c){var mine=c.authorKey===author();return '<div class="recipe-comment"><b>'+esc(c.author||'Участница')+'</b><div>'+esc(c.text)+'</div><div class="small">'+esc(c.date||'')+'</div>'+(mine?'<div class="recipe-actions"><button type="button" class="btn" data-edit-recipe-comment="'+esc(p.id)+'" data-comment="'+esc(c.id)+'">✏️ Редактировать</button><button type="button" class="btn danger" data-delete-recipe-comment="'+esc(p.id)+'" data-comment="'+esc(c.id)+'">🗑️ Удалить</button></div>':'<button type="button" class="btn" data-report-comment="'+esc(p.id)+'" data-comment="'+esc(c.id)+'">🚩 Пожаловаться на комментарий</button>')+'</div>'}).join(''):'<p class="small">Пока нет комментариев. Начните обсуждение!</p>')+'<div class="recipe-comment-form"><input type="text" maxlength="500" placeholder="Напишите доброжелательный комментарий..." data-comment-input="'+esc(p.id)+'"><button type="button" class="btn primary" data-add-comment="'+esc(p.id)+'">Отправить</button></div></div><div class="recipe-actions"><button type="button" class="btn danger" data-report-recipe="'+esc(p.id)+'">🚩 Пожаловаться на рецепт</button></div></article>'}).join(''):'<p class="empty">Пока рецептов нет. Поделитесь первым! 🌷</p>';
+ $('communityRecipeReports').innerHTML=reports.length?reports.slice().reverse().map(function(r){return '<div class="recipe-post"><b>'+(r.targetType==='comment'?'Комментарий к рецепту':'Рецепт')+': '+esc(r.targetTitle||'')+'</b><div>Причина: '+esc(r.reason)+'</div><div class="small">'+esc(r.date||'')+'</div><div class="recipe-actions"><button type="button" class="btn primary" data-close-recipe-report="'+esc(r.id)+'">✓ Оставить публикацию</button><button type="button" class="btn danger" data-delete-reported="'+esc(r.id)+'">🗑️ Удалить публикацию</button></div></div>'}).join(''):'<p class="empty">Пока жалоб нет.</p>';
+ }
+ $('publishCommunityRecipe').addEventListener('click',function(){var title=$('communityRecipeTitle').value.trim(),ingredients=$('communityRecipeIngredients').value.trim(),steps=$('communityRecipeSteps').value.trim();if(!title)return alert('Введите название блюда.');if(!ingredients)return alert('Добавьте ингредиенты.');if(!steps)return alert('Опишите приготовление.');var btn=this;btn.disabled=true;photosFrom($('communityRecipePhotos'),function(photos){var posts=read(POSTS);posts.push({id:uid(),title:title,category:$('communityRecipeCategory').value,ingredients:ingredients,steps:steps,photos:photos,author:$('communityRecipeAuthor').value.trim(),comments:[],date:new Date().toLocaleString('ru-RU')});if(write(POSTS,posts)){['communityRecipeTitle','communityRecipeIngredients','communityRecipeSteps'].forEach(function(x){$(x).value=''});$('communityRecipePhotos').value='';$('communityRecipePhotoPreview').textContent='';render();alert('Рецепт опубликован в Кулинарной гостиной!')}btn.disabled=false})});
+ document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-add-comment')){var pid=b.dataset.addComment,input=document.querySelector('[data-comment-input="'+CSS.escape(pid)+'"]'),txt=input&&input.value.trim();if(!txt)return alert('Напишите комментарий.');var posts=read(POSTS),p=posts.find(function(x){return x.id===pid});if(!p)return;p.comments=Array.isArray(p.comments)?p.comments:[];p.comments.push({id:uid(),author:author(),authorKey:author(),text:txt,date:new Date().toLocaleString('ru-RU')});if(write(POSTS,posts))render()}
+ if(b.hasAttribute('data-edit-recipe-comment')){var p=read(POSTS).find(function(x){return x.id===b.dataset.editRecipeComment}),c=p&&(p.comments||[]).find(function(x){return x.id===b.dataset.comment});if(!c||c.authorKey!==author())return alert('Редактировать можно только свой комментарий.');var val=prompt('Измените комментарий:',c.text);if(val===null)return;if(!val.trim())return alert('Комментарий не может быть пустым.');var a=read(POSTS),pp=a.find(function(x){return x.id===p.id}),cc=pp.comments.find(function(x){return x.id===c.id});cc.text=val.trim();cc.edited=true;if(write(POSTS,a))render()}
+ if(b.hasAttribute('data-delete-recipe-comment')){var pid=b.dataset.deleteRecipeComment,cid=b.dataset.comment,a=read(POSTS),p=a.find(function(x){return x.id===pid}),c=p&&(p.comments||[]).find(function(x){return x.id===cid});if(!c||c.authorKey!==author())return alert('Удалить можно только свой комментарий.');if(confirm('Удалить свой комментарий?')){p.comments=p.comments.filter(function(x){return x.id!==cid});if(write(POSTS,a))render()}}
+ if(b.hasAttribute('data-report-recipe')||b.hasAttribute('data-report-comment')){var isC=b.hasAttribute('data-report-comment'),pid=b.getAttribute(isC?'data-report-comment':'data-report-recipe'),p=read(POSTS).find(function(x){return x.id===pid});if(!p)return;var reason=prompt('Почему вы хотите пожаловаться? Укажите причину:');if(reason===null)return;if(!reason.trim())return alert('Напишите причину жалобы.');var rs=read(REPORTS);rs.push({id:uid(),recipeId:pid,commentId:b.getAttribute('data-comment')||'',targetType:isC?'comment':'recipe',targetTitle:p.title,reason:reason.trim(),date:new Date().toLocaleString('ru-RU')});if(write(REPORTS,rs)){render();alert('Жалоба отправлена в раздел модерации этого браузера.')}}
+ if(b.hasAttribute('data-close-recipe-report')){var rid=b.dataset.closeRecipeReport;if(confirm('Оставить публикацию и закрыть жалобу?')){write(REPORTS,read(REPORTS).filter(function(x){return x.id!==rid}));render()}}
+ if(b.hasAttribute('data-delete-reported')){var rid=b.dataset.deleteReported,r=read(REPORTS).find(function(x){return x.id===rid});if(!r)return;if(!confirm('Удалить публикацию или комментарий, на который пожаловались?'))return;var a=read(POSTS),p=a.find(function(x){return x.id===r.recipeId});if(p){if(r.targetType==='comment')p.comments=(p.comments||[]).filter(function(c){return c.id!==r.commentId});else a=a.filter(function(x){return x.id!==r.recipeId});write(POSTS,a)}write(REPORTS,read(REPORTS).filter(function(x){return x.id!==rid}));render()}
+ if(b.hasAttribute('data-open-photo'))openCommunityPhoto(b.dataset.openPhoto);
+ });
+ function openCommunityPhoto(src){var m=document.getElementById('communityPhotoModal');if(!m){m=document.createElement('div');m.id='communityPhotoModal';m.className='community-photo-modal';m.innerHTML='<button type="button" aria-label="Закрыть">×</button><img alt="Увеличенная фотография">';document.body.appendChild(m);m.addEventListener('click',function(ev){if(ev.target===m||ev.target.tagName==='BUTTON')m.classList.remove('open')})}m.querySelector('img').src=src;m.classList.add('open')}
+ $('communityRecipePhotos').addEventListener('change',function(){var f=this.files;if(f.length>3||Array.from(f).some(function(x){return x.size>2*1024*1024})){alert('Можно выбрать до 3 изображений, каждое до 2 МБ.');this.value='';$('communityRecipePhotoPreview').textContent='';return}$('communityRecipePhotoPreview').textContent=f.length?'Выбрано фотографий: '+f.length:''});
+ render();
+})();
+</script>
+<script id="home-community-app">
+(function(){'use strict';var KEY='dq_home_community_posts_v1',RKEY='dq_home_community_reports_v1',active='Домашние советы',editId=null;var $=function(id){return document.getElementById(id)};var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};var read=function(k){try{var a=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};var write=function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert('Не удалось сохранить данные: возможно, закончилось место в браузере.');return false}};var uid=function(){return(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'home-'+Date.now()+'-'+Math.random().toString(16).slice(2)};var who=function(){return $('homePostAuthor').value.trim()||'Участница'};
+ function photos(input,done){var fs=Array.from(input.files||[]);if(fs.length>3||fs.some(function(f){return !f.type.startsWith('image/')||f.size>2*1024*1024})){alert('Можно добавить до 3 изображений размером не более 2 МБ каждое.');input.value='';return}if(!fs.length){done([]);return}var result=[],left=fs.length;fs.forEach(function(f){var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var z=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*z));c.height=Math.max(1,Math.round(im.height*z));c.getContext('2d').drawImage(im,0,0,c.width,c.height);result.push(c.toDataURL('image/jpeg',.78));if(!--left)done(result)};im.onerror=function(){if(!--left)done(result)};im.src=rd.result};rd.onerror=function(){if(!--left)done(result)};rd.readAsDataURL(f)})}
+ function imageBlock(arr){return Array.isArray(arr)&&arr.length?'<div class="community-photo-grid">'+arr.map(function(x,i){return '<button type="button" class="community-photo" data-home-photo="'+esc(x)+'" aria-label="Открыть фотографию '+(i+1)+'"><img src="'+esc(x)+'" alt="Фотография публикации"></button>'}).join('')+'</div>':''}
+ function render(){var all=read(KEY),shown=all.filter(function(p){return p.category===active}),reports=read(RKEY);$('homePostCount').textContent=shown.length+' публикаций';$('homeReportCount').textContent='· жалоб: '+reports.length;$('homeCommunityFeed').innerHTML=shown.length?shown.slice().reverse().map(function(p){var cs=p.comments||[];return '<article class="home-community-post"><span class="recipe-tag">'+esc(p.category)+'</span><h3>'+esc(p.title)+'</h3><div class="small">Автор: '+esc(p.author||'Участница')+' · '+esc(p.date||'')+'</div><div class="home-post-text">'+esc(p.text)+'</div>'+imageBlock(p.photos)+'<div class="recipe-comments"><b>💬 Обсуждение ('+cs.length+')</b>'+(cs.length?cs.map(function(c){var mine=c.authorKey===who();return '<div class="recipe-comment"><b>'+esc(c.author)+'</b><div>'+esc(c.text)+'</div><div class="small">'+esc(c.date||'')+'</div>'+(mine?'<div class="recipe-actions"><button type="button" class="btn" data-home-edit-comment="'+esc(p.id)+'" data-comment="'+esc(c.id)+'">✏️ Редактировать</button><button type="button" class="btn danger" data-home-delete-comment="'+esc(p.id)+'" data-comment="'+esc(c.id)+'">🗑️ Удалить</button></div>':'<button type="button" class="btn" data-home-report-comment="'+esc(p.id)+'" data-comment="'+esc(c.id)+'">🚩 Пожаловаться на комментарий</button>')+'</div>'}).join(''):'<p class="small">Пока нет комментариев. Начните обсуждение!</p>')+'<div class="recipe-comment-form"><input maxlength="500" placeholder="Напишите комментарий..." data-home-comment-input="'+esc(p.id)+'"><button type="button" class="btn primary" data-home-add-comment="'+esc(p.id)+'">Отправить</button></div></div><div class="recipe-actions">'+(p.authorKey===who()?'<button type="button" class="btn" data-home-edit-post="'+esc(p.id)+'">✏️ Редактировать публикацию</button><button type="button" class="btn danger" data-home-delete-post="'+esc(p.id)+'">🗑️ Удалить публикацию</button>':'')+'<button type="button" class="btn danger" data-home-report-post="'+esc(p.id)+'">🚩 Пожаловаться</button></div></article>'}).join(''):'<p class="empty">В этой теме пока нет публикаций. Поделитесь первой! 🌷</p>';
+ $('homeCommunityReports').innerHTML=reports.length?reports.slice().reverse().map(function(r){return '<div class="recipe-post"><b>'+(r.type==='comment'?'Комментарий':'Публикация')+': '+esc(r.title)+'</b><div>Причина: '+esc(r.reason)+'</div><div class="small">'+esc(r.date)+'</div><div class="recipe-actions"><button type="button" class="btn primary" data-home-keep-report="'+esc(r.id)+'">✓ Оставить публикацию</button><button type="button" class="btn danger" data-home-remove-report="'+esc(r.id)+'">🗑️ Удалить публикацию</button></div></div>'}).join(''):'<p class="empty">Пока жалоб нет.</p>'}
+ document.querySelectorAll('[data-home-category]').forEach(function(b){b.addEventListener('click',function(){active=b.dataset.homeCategory;document.querySelectorAll('[data-home-category]').forEach(function(x){x.classList.toggle('primary',x===b)});$('homePostFormTitle').textContent=active==='Комнатные цветы'?'🌿 Поделиться советом о цветах':'✨ Поделиться домашним советом';$('homePostTitle').placeholder=active==='Комнатные цветы'?'Например, как ухаживать за фиалками':'Например, как быстро навести порядок';cancelEdit();render()})});
+ function cancelEdit(){editId=null;$('homePostTitle').value='';$('homePostText').value='';$('homePostPhotos').value='';$('homePostPhotoPreview').textContent='';$('publishHomePost').textContent='Опубликовать';$('cancelHomeEdit').hidden=true}
+ $('cancelHomeEdit').addEventListener('click',cancelEdit);
+ $('homePostPhotos').addEventListener('change',function(){var f=this.files;if(f.length>3||Array.from(f).some(function(x){return x.size>2*1024*1024})){alert('Можно выбрать до 3 изображений, каждое до 2 МБ.');this.value='';return}$('homePostPhotoPreview').textContent=f.length?'Выбрано фотографий: '+f.length:''});
+ $('publishHomePost').addEventListener('click',function(){var title=$('homePostTitle').value.trim(),txt=$('homePostText').value.trim();if(!title)return alert('Введите заголовок.');if(!txt)return alert('Напишите совет или рассказ.');var btn=this,old=editId?read(KEY).find(function(p){return p.id===editId}):null;btn.disabled=true;photos($('homePostPhotos'),function(newPhotos){var all=read(KEY);if(editId){var p=all.find(function(x){return x.id===editId});if(!p){btn.disabled=false;return}p.title=title;p.text=txt;p.photos=$('homePostPhotos').files.length?newPhotos:(p.photos||[]);p.edited=true}else{all.push({id:uid(),category:active,title:title,text:txt,photos:newPhotos,author:who(),authorKey:who(),comments:[],date:new Date().toLocaleString('ru-RU')})}if(write(KEY,all)){cancelEdit();render();$('homePostStatus').textContent=editId?'Изменения сохранены.':'Публикация добавлена.'}btn.disabled=false})});
+ document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-home-add-comment')){var pid=b.dataset.homeAddComment,input=document.querySelector('[data-home-comment-input="'+CSS.escape(pid)+'"]'),t=input&&input.value.trim();if(!t)return alert('Напишите комментарий.');var a=read(KEY),p=a.find(function(x){return x.id===pid});if(!p)return;p.comments=p.comments||[];p.comments.push({id:uid(),author:who(),authorKey:who(),text:t,date:new Date().toLocaleString('ru-RU')});if(write(KEY,a))render()}
+ if(b.hasAttribute('data-home-edit-comment')){var a=read(KEY),p=a.find(function(x){return x.id===b.dataset.homeEditComment}),c=p&&(p.comments||[]).find(function(x){return x.id===b.dataset.comment});if(!c||c.authorKey!==who())return alert('Редактировать можно только свой комментарий.');var v=prompt('Измените комментарий:',c.text);if(v===null)return;if(!v.trim())return alert('Комментарий не может быть пустым.');c.text=v.trim();c.edited=true;if(write(KEY,a))render()}
+ if(b.hasAttribute('data-home-delete-comment')){var a=read(KEY),p=a.find(function(x){return x.id===b.dataset.homeDeleteComment}),cid=b.dataset.comment,c=p&&(p.comments||[]).find(function(x){return x.id===cid});if(!c||c.authorKey!==who())return alert('Удалить можно только свой комментарий.');if(confirm('Удалить свой комментарий?')){p.comments=p.comments.filter(function(x){return x.id!==cid});if(write(KEY,a))render()}}
+ if(b.hasAttribute('data-home-edit-post')){var p=read(KEY).find(function(x){return x.id===b.dataset.homeEditPost});if(!p||p.authorKey!==who())return alert('Редактировать можно только свою публикацию.');editId=p.id;$('homePostTitle').value=p.title;$('homePostText').value=p.text;$('homePostPhotoPreview').textContent='Текущих фото: '+((p.photos||[]).length)+'. Выберите новые фото, чтобы заменить их, или оставьте поле пустым.';$('publishHomePost').textContent='Сохранить изменения';$('cancelHomeEdit').hidden=false;$('homePostFormTitle').textContent='✏️ Редактировать публикацию';$('homePostTitle').scrollIntoView({behavior:'smooth',block:'center'})}
+ if(b.hasAttribute('data-home-delete-post')){var a=read(KEY),p=a.find(function(x){return x.id===b.dataset.homeDeletePost});if(!p||p.authorKey!==who())return alert('Удалить можно только свою публикацию.');if(confirm('Удалить публикацию вместе со всеми комментариями?')){write(KEY,a.filter(function(x){return x.id!==p.id}));render()}}
+ if(b.hasAttribute('data-home-report-post')||b.hasAttribute('data-home-report-comment')){var isC=b.hasAttribute('data-home-report-comment'),pid=b.getAttribute(isC?'data-home-report-comment':'data-home-report-post'),p=read(KEY).find(function(x){return x.id===pid});if(!p)return;var reason=prompt('Почему вы хотите пожаловаться?');if(reason===null)return;if(!reason.trim())return alert('Укажите причину жалобы.');var rr=read(RKEY);rr.push({id:uid(),postId:pid,commentId:b.getAttribute('data-comment')||'',type:isC?'comment':'post',title:p.title,reason:reason.trim(),date:new Date().toLocaleString('ru-RU')});if(write(RKEY,rr)){render();alert('Жалоба отправлена в модерацию этого браузера.')}}
+ if(b.hasAttribute('data-home-keep-report')){var rid=b.dataset.homeKeepReport;if(confirm('Оставить публикацию или комментарий и закрыть жалобу?')){write(RKEY,read(RKEY).filter(function(x){return x.id!==rid}));render()}}
+ if(b.hasAttribute('data-home-remove-report')){var rid=b.dataset.homeRemoveReport,r=read(RKEY).find(function(x){return x.id===rid});if(!r)return;if(!confirm('Удалить публикацию или комментарий, на который пожаловались?'))return;var a=read(KEY),p=a.find(function(x){return x.id===r.postId});if(p){if(r.type==='comment')p.comments=(p.comments||[]).filter(function(c){return c.id!==r.commentId});else a=a.filter(function(x){return x.id!==r.postId});write(KEY,a)}write(RKEY,read(RKEY).filter(function(x){return x.id!==rid}));render()}
+ if(b.hasAttribute('data-home-photo')){var src=b.dataset.homePhoto,m=document.getElementById('communityPhotoModal');if(!m){m=document.createElement('div');m.id='communityPhotoModal';m.className='community-photo-modal';m.innerHTML='<button type="button" aria-label="Закрыть">×</button><img alt="Увеличенная фотография">';document.body.appendChild(m);m.addEventListener('click',function(ev){if(ev.target===m||ev.target.tagName==='BUTTON')m.classList.remove('open')})}m.querySelector('img').src=src;m.classList.add('open')}
+ });
+ render();
+})();
+</script>
+
 
 </body></html>
