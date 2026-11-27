@@ -781,7 +781,58 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
     </form>
     <p id="dqRegisterStatus" role="status" aria-live="polite" role="status" aria-live="polite"></p>
   </div>
+
 </div>
+
+<div class="dq-modal" id="dqProfileModal" aria-hidden="true">
+  <div class="dq-modal-card" role="dialog" aria-modal="true" aria-labelledby="dqProfileTitle">
+    <button class="dq-close" type="button" id="dqProfileClose" aria-label="Закрыть">×</button>
+    <h2 id="dqProfileTitle">Мой аккаунт</h2>
+    <p class="dq-modal-subtitle">Твой личный кабинет в Женской вселенной.</p>
+    <div class="dq-profile-avatar" id="dqProfileAvatar" aria-hidden="true">👑</div>
+    <div class="dq-profile-row"><span>Никнейм</span><strong id="dqProfileName">Загрузка…</strong></div>
+    <div class="dq-profile-row"><span>Электронная почта</span><strong id="dqProfileEmail">—</strong></div>
+    <div class="dq-profile-row"><span>Город</span><strong id="dqProfileCity">—</strong></div>
+    <div class="dq-profile-row"><span>О себе</span><strong id="dqProfileBio">—</strong></div>
+    <div class="dq-profile-row"><span>Интересы</span><strong id="dqProfileInterests">—</strong></div>
+    <div class="dq-profile-row"><span>Аккаунт создан</span><strong id="dqProfileCreated">—</strong></div>
+    <p class="dq-note" id="dqProfileStatus" role="status" aria-live="polite">Загружаем данные аккаунта…</p>
+    <form id="dqProfileEditForm">
+      <h3 style="margin:14px 0 6px;color:#650b83">Редактировать анкету</h3>
+      <label for="dqProfileDisplayName">Как к тебе обращаться</label>
+      <input id="dqProfileDisplayName" maxlength="40" placeholder="Имя или никнейм">
+      <label for="dqProfileCityInput">Город</label>
+      <input id="dqProfileCityInput" maxlength="80" placeholder="Например, Киев">
+      <label for="dqProfileBioInput">О себе</label>
+      <textarea id="dqProfileBioInput" maxlength="500" rows="3" placeholder="Расскажи немного о себе"></textarea>
+      <label for="dqProfileInterestsInput">Интересы</label>
+      <input id="dqProfileInterestsInput" maxlength="200" placeholder="Книги, кино, путешествия…">
+      <label for="dqProfileAvatarInput">Фотография профиля</label>
+      <input id="dqProfileAvatarInput" type="file" accept="image/png,image/jpeg,image/webp">
+      <p class="dq-note">Фото до 3 МБ. Его смогут видеть посетители публичного профиля, если мы включим общий каталог участниц.</p>
+      <div class="dq-modal-actions">
+        <button class="dq-action" type="submit" id="dqProfileSave">Сохранить анкету</button>
+        <button class="dq-action" type="button" id="dqProfileSignOut">Выйти из аккаунта</button>
+        <button class="dq-action" type="button" id="dqProfileCloseBottom">Закрыть</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style id="dq-profile-modal-style">
+#dqProfileModal .dq-profile-avatar{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;overflow:hidden;margin:14px auto;background:linear-gradient(135deg,#ffe2f2,#e7d6ff);border:3px solid #ffd65a;font-size:38px}
+#dqProfileModal .dq-profile-avatar img{width:100%;height:100%;object-fit:cover}
+#dqProfileModal .dq-profile-row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:10px 2px;border-bottom:1px solid #ead8f2;color:#4b205f}
+#dqProfileModal .dq-profile-row span{color:#80658c}
+#dqProfileModal .dq-profile-row strong{overflow-wrap:anywhere;text-align:right;max-width:65%}
+#dqProfileModal .dq-modal-card{color:#35104f}
+#dqProfileEditForm{margin-top:16px;padding-top:12px;border-top:2px solid #ead8f2}
+#dqProfileEditForm label{display:block;margin:10px 0 5px;color:#5b1680;font-weight:700}
+#dqProfileEditForm input:not([type=file]),#dqProfileEditForm textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #d9b5e8;border-radius:10px;font:inherit;background:#fff}
+#dqProfileEditForm input[type=file]{width:100%;font-size:13px;color:#51206f}
+#dqProfileEditForm textarea{resize:vertical;min-height:80px}
+#dqProfileEditForm .dq-modal-actions{position:sticky;bottom:-24px;background:#fff8ef;padding:10px 0}
+</style>
 <nav id="nav">
 <button data-tab="universe">🌌 Женская вселенная</button>
 <button class="active" data-tab="home">Главная</button><button data-tab="media">Киноклуб участниц</button><button data-tab="books">Книжная гостиная</button><button data-tab="wardrobe">Женский магазин</button><button data-tab="recipes">Рецепты</button><button data-tab="homework">Дом</button>
@@ -3233,7 +3284,108 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
  };
  const open=()=>{modal.classList.add('open');setMode('signup');};
  const close=()=>modal.classList.remove('open');
- $('dqRegisterBtn')?.addEventListener('click',open);
+ const profileModal=$('dqProfileModal');
+ const profileStatus=msg=>{const el=$('dqProfileStatus');if(el)el.textContent=msg;};
+ const closeProfile=()=>{if(profileModal){profileModal.classList.remove('open');profileModal.setAttribute('aria-hidden','true');}};
+ const showProfile=async()=>{
+   if(!profileModal)return;
+   profileModal.classList.add('open');profileModal.setAttribute('aria-hidden','false');
+   $('dqProfileName').textContent='Загрузка…';
+   $('dqProfileEmail').textContent='—';
+   $('dqProfileCreated').textContent='—';
+   profileStatus('Загружаем данные аккаунта…');
+   try{
+     const {data:{user},error:userError}=await client.auth.getUser();
+     if(userError)throw userError;
+     if(!user){closeProfile();open();return;}
+     const {data:profile,error:profileError}=await client.from('profiles')
+       .select('username,display_name,avatar_url,bio,city,interests,created_at').eq('id',user.id).maybeSingle();
+     if(profileError)console.warn('Не удалось прочитать профиль:',profileError.message);
+     const metadata=user.user_metadata||{};
+     const displayName=profile?.display_name||profile?.username||metadata.display_name||metadata.username||'Участница';
+     $('dqProfileName').textContent=displayName;
+     $('dqProfileEmail').textContent=user.email||'—';
+     $('dqProfileCity').textContent=profile?.city||'—';
+     $('dqProfileBio').textContent=profile?.bio||'—';
+     $('dqProfileInterests').textContent=profile?.interests||'—';
+     $('dqProfileDisplayName').value=profile?.display_name||profile?.username||metadata.display_name||metadata.username||'';
+     $('dqProfileCityInput').value=profile?.city||'';
+     $('dqProfileBioInput').value=profile?.bio||'';
+     $('dqProfileInterestsInput').value=profile?.interests||'';
+     const avatar=$('dqProfileAvatar');
+     avatar.innerHTML=profile?.avatar_url?'<img alt="Фотография профиля" src="'+String(profile.avatar_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">':'👑';
+     const created=profile?.created_at||user.created_at;
+     $('dqProfileCreated').textContent=created?new Date(created).toLocaleDateString('ru-RU'):'—';
+     profileStatus(profile
+       ?'Профиль загружен из Supabase.'
+       :'Аккаунт подтверждён. Данные профиля пока не найдены в таблице profiles; никнейм показан из данных регистрации.');
+   }catch(err){
+     profileStatus('Не удалось загрузить профиль: '+(err?.message||'неизвестная ошибка'));
+   }
+ };
+ $('dqProfileClose')?.addEventListener('click',closeProfile);
+ $('dqProfileCloseBottom')?.addEventListener('click',closeProfile);
+ profileModal?.addEventListener('click',e=>{if(e.target===profileModal)closeProfile();});
+ $('dqProfileEditForm')?.addEventListener('submit',async e=>{
+   e.preventDefault();
+   const save=$('dqProfileSave');save.disabled=true;
+   profileStatus('Сохраняем анкету…');
+   try{
+     const {data:{user},error:userError}=await client.auth.getUser();
+     if(userError)throw userError;
+     if(!user)throw new Error('Сначала войди в аккаунт.');
+     const displayName=$('dqProfileDisplayName').value.trim();
+     if(!displayName)throw new Error('Укажи имя или никнейм.');
+     const file=$('dqProfileAvatarInput').files?.[0];
+     let avatarUrl=null;
+     if(file){
+       if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Выбери изображение JPG, PNG или WEBP.');
+       if(file.size>3*1024*1024)throw new Error('Фотография должна быть не больше 3 МБ.');
+       const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+       const path=user.id+'/'+Date.now()+'.'+ext;
+       const {error:uploadError}=await client.storage.from('avatars').upload(path,file,{upsert:true,contentType:file.type});
+       if(uploadError)throw uploadError;
+       const {data:publicData}=client.storage.from('avatars').getPublicUrl(path);
+       avatarUrl=publicData.publicUrl;
+     }
+     const payload={
+       display_name:displayName,
+       city:$('dqProfileCityInput').value.trim()||null,
+       bio:$('dqProfileBioInput').value.trim()||null,
+       interests:$('dqProfileInterestsInput').value.trim()||null
+     };
+     if(avatarUrl)payload.avatar_url=avatarUrl;
+     const {error:saveError}=await client.from('profiles').update(payload).eq('id',user.id);
+     if(saveError)throw saveError;
+     $('dqProfileName').textContent=displayName;
+     $('dqProfileCity').textContent=payload.city||'—';
+     $('dqProfileBio').textContent=payload.bio||'—';
+     $('dqProfileInterests').textContent=payload.interests||'—';
+     if(avatarUrl)$('dqProfileAvatar').innerHTML='<img alt="Фотография профиля" src="'+avatarUrl+'">';
+     $('dqProfileAvatarInput').value='';
+     profileStatus('Анкета сохранена в Supabase.');
+   }catch(err){
+     profileStatus('Не удалось сохранить анкету: '+(err?.message||'неизвестная ошибка'));
+   }finally{save.disabled=false;}
+ });
+ $('dqProfileSignOut')?.addEventListener('click',async()=>{
+   const button=$('dqProfileSignOut');button.disabled=true;
+   try{
+     const {error}=await client.auth.signOut();
+     if(error)throw error;
+     closeProfile();
+     status('Ты вышла из аккаунта.');
+     setMode('signin');
+     $('dqPassword').value='';
+     const accountButton=$('dqRegisterBtn');
+     if(accountButton)accountButton.textContent='👑 Вход / Регистрация';
+   }catch(err){profileStatus('Не удалось выйти: '+(err?.message||'неизвестная ошибка'));}
+   finally{button.disabled=false;}
+ });
+ $('dqRegisterBtn')?.addEventListener('click',async()=>{
+   const {data:{session}}=await client.auth.getSession();
+   if(session){await showProfile();}else{open();}
+ });
  $('dqCloseModal')?.addEventListener('click',close);
  $('dqCancelModal')?.addEventListener('click',close);
  modal.addEventListener('click',e=>{if(e.target===modal)close();});
