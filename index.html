@@ -3425,6 +3425,7 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
  if(!modal||!form||!window.supabase)return;
  const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
  let mode='signup';
+ let openMailAfterAuth=false;
  const status=msg=>{const el=$('dqRegisterStatus');if(el)el.textContent=msg;};
  const setMode=next=>{
    mode=next;
@@ -3445,7 +3446,7 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
    status('');
  };
  const open=()=>{modal.classList.add('open');setMode('signup');};
- const close=()=>modal.classList.remove('open');
+ const close=()=>{openMailAfterAuth=false;modal.classList.remove('open');};
 
  const mailModal=$('dqMailModal');
  const mailStatus=msg=>{const el=$('dqMailStatus');if(el)el.textContent=msg;};
@@ -3479,7 +3480,8 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
  const openMail=async()=>{
    const {data:{session},error}=await client.auth.getSession();
    if(error){alert('Не удалось проверить вход: '+error.message);return;}
-   if(!session){open();setMode('signin');return;}
+   if(!session){openMailAfterAuth=true;open();setMode('signin');return;}
+   openMailAfterAuth=false;
    mailUser=session.user;mailModal.classList.add('open');mailModal.setAttribute('aria-hidden','false');
    mailSetTab('inbox');await loadMailCount();
  };
@@ -3775,12 +3777,14 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
        if(error)throw error;
        const {data:profile}=await client.from('profiles').select('username,display_name').eq('id',data.user.id).maybeSingle();
        const name=profile?.display_name||profile?.username||data.user.email;
-       status('✓ Ты вошла в аккаунт как '+name+'. Открываем личный кабинет…');
-       // После подтверждённого входа закрываем форму авторизации и открываем профиль.
-       // Выход из аккаунта выполняется только из отдельной кнопки в личном кабинете.
+       const returnToMessages=openMailAfterAuth;
+       openMailAfterAuth=false;
+       status('✓ Ты вошла в аккаунт как '+name+'. '+(returnToMessages?'Открываем сообщения…':'Открываем личный кабинет…'));
+       // После входа возвращаем участницу к разделу, ради которого она открыла авторизацию.
+       // Если вход был обычным, открываем личный кабинет. Выход — отдельной кнопкой в профиле.
        close();
        form.reset();
-       await showProfile();
+       if(returnToMessages){await openMail();}else{await showProfile();}
      }
    }catch(err){
      const message=err?.message||'Неизвестная ошибка';
