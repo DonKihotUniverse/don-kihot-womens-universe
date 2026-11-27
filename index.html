@@ -581,7 +581,9 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
 #dqSupabaseMapPins .dq-live-pin{cursor:pointer;outline:none}
 #dqSupabaseMapPins .dq-live-pin circle{fill:#ff5fa8;stroke:#fff3d2;stroke-width:3;filter:drop-shadow(0 2px 4px #24083f)}
 #dqSupabaseMapPins .dq-live-pin text{font-size:15px;text-anchor:middle;dominant-baseline:central;fill:white;pointer-events:none}
+#dqSupabaseMapPins .dq-live-pin image{filter:drop-shadow(0 2px 4px #24083f)}
 #dqSupabaseMapPins .dq-live-pin:focus circle{stroke:#fff;stroke-width:5}
+#dqSupabaseMapPins .dq-live-avatar-pin{cursor:pointer}
 </style>
 </head>
 <body>
@@ -4395,7 +4397,12 @@ $('marketListings').addEventListener('click',ev=>{
   pins.innerHTML=groupList.map(([key,arr],i)=>{
    const [x0,y0]=coordsFor(arr[0]);
    const x=x0+((i%3)-1)*8,y=y0+(Math.floor(i/3)%3)*9;
-   return `<g class="dq-live-pin" data-live-map-index="${i}" role="button" tabindex="0" aria-label="${esc(arr[0].city)}, ${esc(arr[0].country)}: ${arr.length} участниц" transform="translate(${x} ${y})"><circle r="13"/><text y="1">♥</text></g>`;
+   const avatar=arr[0].avatar_url;
+   const clipId=`dq-live-avatar-clip-${i}`;
+   const face=avatar
+    ? `<defs><clipPath id="${clipId}"><circle cx="0" cy="0" r="17"/></clipPath></defs><image href="${esc(avatar)}" x="-17" y="-17" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clipId})"/><circle r="17" fill="none" stroke="#ffd65a" stroke-width="3"/>`
+    : `<circle r="15"/><text y="1">♥</text>`;
+   return `<g class="dq-live-pin dq-live-avatar-pin" data-live-map-index="${i}" role="button" tabindex="0" aria-label="${esc(arr[0].city)}, ${esc(arr[0].country)}: ${arr.length} участниц" transform="translate(${x} ${y})">${face}</g>`;
   }).join('');
   list.innerHTML=members.length?groupList.map(([key,arr])=>{
    const first=arr[0],city=esc(first.city||'Город не указан'),country=esc(first.country||'Страна не указана');
