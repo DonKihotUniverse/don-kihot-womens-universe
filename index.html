@@ -902,7 +902,7 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
 <div class="dq13-dashboard" id="dq13Dashboard">
   <aside class="dq13-side">
     <h3>👑 Моё пространство</h3>
-    <button data-go="universe">👩 Моя анкета</button>
+    <button type="button" id="dqOpenMyProfile">👩 Моя анкета</button>
     <button data-go="universe">✉ Сообщения</button>
     <button data-go="universe">🔔 Уведомления</button>
     <button data-go="universe">👭 Мои подруги</button>
@@ -3456,6 +3456,18 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
  $('dqRegisterBtn')?.addEventListener('click',async()=>{
    const {data:{session}}=await client.auth.getSession();
    if(session){await showProfile();}else{open();}
+ });
+ $('dqOpenMyProfile')?.addEventListener('click',async()=>{
+   const button=$('dqOpenMyProfile');
+   button.disabled=true;
+   try{
+     const {data:{session},error}=await client.auth.getSession();
+     if(error)throw error;
+     if(session){await showProfile();}else{open();}
+   }catch(err){
+     status('Не удалось проверить вход: '+(err?.message||'неизвестная ошибка'));
+     open();
+   }finally{button.disabled=false;}
  });
  $('dqCloseModal')?.addEventListener('click',close);
  $('dqCancelModal')?.addEventListener('click',close);
