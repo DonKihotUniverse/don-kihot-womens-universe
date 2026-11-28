@@ -703,43 +703,34 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
 
 
 <script>
-/* v30: изолированный модуль публикаций с отдельным хранилищем */
+/* Анонимное пространство «Между нами, девочками» — Supabase */
 (function(){
-  const KEY='dq_women_confessions_v30';
   const $=id=>document.getElementById(id);
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let mode='story';
-  function read(){
-    try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[];}
-    catch(e){return [];}
+  let loading=false;
+  const stamp=v=>v?new Date(v).toLocaleString('ru-RU'):'только что';
+  const client=()=>window.dqSupabase||null;
+  function notice(message,isError=false){
+    const el=$('clubConfessNotice');
+    if(!el)return;
+    el.style.display='block';
+    el.textContent=message;
+    el.style.background=isError?'#fff1f2':'#f7fee7';
+    el.style.color=isError?'#9f1239':'#365314';
   }
-  function write(posts){
-    try{
-      const serialized=JSON.stringify(posts);
-      localStorage.setItem(KEY,serialized);
-      const check=JSON.parse(localStorage.getItem(KEY)||'[]');
-      return Array.isArray(check)&&check.length===posts.length&&
-        String(check[check.length-1]?.text||'')===String(posts[posts.length-1]?.text||'');
-    }catch(e){alert('Браузер не смог сохранить запись. Проверь, разрешено ли хранение данных для локальных файлов.');return false;}
-  }
-  const stamp=()=>new Date().toLocaleString('ru-RU');
-  function render(){
-    const box=$('clubConfessionList');if(!box)return;
-    const posts=read();
-    box.innerHTML=posts.length?posts.slice().reverse().map((p,reverseIndex)=>{
-      const index=posts.length-1-reverseIndex;
-      const comments=Array.isArray(p.comments)?p.comments:[];
-      return `<article class="club-card" style="margin:12px 0;padding:16px">
-        <div class="club-meta">${p.type==='advice'?'🤍 Просьба о совете':'🌷 История'} · Анонимно · ${esc(p.date)}</div>
-        <div class="dq-v30-post-text" style="display:block!important;visibility:visible!important;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.6;color:#32104f;background:#fff;padding:12px;border-radius:10px;margin:12px 0;min-height:28px">${esc(p.text)}</div>
-        <div style="border-top:1px solid #ead1ff;padding-top:10px;margin-top:10px"><b>💬 Ответы (${comments.length})</b>
-        ${comments.map((c,ci)=>`<div class="club-post"><div class="club-meta">Анонимный комментарий · ${esc(c.date)}</div><p style="white-space:pre-wrap;color:#32104f">${esc(c.text)}</p><button type="button" class="u-secondary" data-dq-report-comment="secret:${i}:${ci}">🚩 Пожаловаться</button></div>`).join('')}
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-          <input type="text" maxlength="1000" placeholder="Ответить анонимно..." data-v30-comment="${index}" style="flex:1;min-width:180px">
-          <button type="button" class="btn" data-v30-send="${index}">Отправить</button>
-        </div></div>
-      </article>`;
-    }).join(''):'<div class="club-card"><h3>🌸 Пока публикаций нет</h3><p>После публикации твой текст появится здесь.</p></div>';
+  async function currentUser(){
+    const db=client();
+    if(!db){notice('Сервис клуба ещё загружается. Обнови страницу и попробуй снова.',true);return null;}
+    const {data,error}=await db.auth.getSession();
+    if(error){notice('Не удалось проверить вход: '+error.message,true);return null;}
+    if(!data?.session?.user){
+      notice('Чтобы публиковать истории и комментарии, сначала войди в аккаунт. Тексты в ленте остаются анонимными.',true);
+      const authButton=$('dqRegisterBtn');
+      if(authButton)authButton.click();
+      return null;
+    }
+    return data.session.user;
   }
   function showClub(){
     const club=$('womenclub');
@@ -749,14 +740,48 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
     render();setTimeout(()=>$('club-confess')?.scrollIntoView({behavior:'smooth',block:'start'}),50);
   }
   function composer(which){
-    mode=which;const box=$('clubConfessComposer'),field=$('clubConfessionText');
-    if(!box||!field){alert('Не найдена форма публикации.');return;}
+    mode=which;
+    const box=$('clubConfessComposer'),field=$('clubConfessionText');
+    if(!box||!field){notice('Не найдена форма публикации.',true);return;}
     box.style.display='block';
     if($('clubConfessComposerTitle'))$('clubConfessComposerTitle').textContent=which==='advice'?'🤍 Попросить совета':'🌷 Рассказать свою историю';
     field.placeholder=which==='advice'?'Опиши ситуацию и попроси совета...':'Поделись своей историей...';
     field.value='';setTimeout(()=>{field.focus();box.scrollIntoView({behavior:'smooth',block:'center'});},40);
   }
-  window.addEventListener('click',function(e){
+  async function render(){
+    const box=$('clubConfessionList');
+    if(!box||loading)return;
+    const db=client();
+    if(!db){box.innerHTML='<div class="club-card">Подключаем Женский клуб…</div>';return;}
+    loading=true;
+    box.innerHTML='<div class="club-card">Загружаем истории и вопросы…</div>';
+    try{
+      const {data:posts,error}=await db.from('club_posts').select('id,post_type,body,created_at').in('post_type',['story','advice']).order('created_at',{ascending:false}).limit(100);
+      if(error)throw error;
+      if(!posts?.length){box.innerHTML='<div class="club-card"><h3>🌸 Пока публикаций нет</h3><p>Стань первой, кто поделится историей или попросит совета.</p></div>';return;}
+      const ids=posts.map(p=>p.id);
+      const {data:comments,error:commentsError}=await db.from('club_comments').select('id,post_id,parent_comment_id,body,created_at').in('post_id',ids).order('created_at',{ascending:true});
+      if(commentsError)throw commentsError;
+      const byPost={};
+      (comments||[]).forEach(c=>(byPost[c.post_id]??=[]).push(c));
+      box.innerHTML=posts.map(p=>{
+        const cs=byPost[p.id]||[];
+        return `<article class="club-card" style="margin:12px 0;padding:16px">
+          <div class="club-meta">${p.post_type==='advice'?'🤍 Просьба о совете':'🌷 История'} · Анонимно · ${esc(stamp(p.created_at))}</div>
+          <div class="dq-v30-post-text" style="display:block!important;visibility:visible!important;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.6;color:#32104f;background:#fff;padding:12px;border-radius:10px;margin:12px 0;min-height:28px">${esc(p.body)}</div>
+          <div style="border-top:1px solid #ead1ff;padding-top:10px;margin-top:10px"><b>💬 Ответы (${cs.length})</b>
+          ${cs.map(c=>`<div class="club-post"><div class="club-meta">Анонимный комментарий · ${esc(stamp(c.created_at))}</div><p style="white-space:pre-wrap;color:#32104f">${esc(c.body)}</p></div>`).join('')}
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <input type="text" maxlength="1000" placeholder="Ответить анонимно..." data-v30-comment="${p.id}" style="flex:1;min-width:180px">
+            <button type="button" class="btn" data-v30-send="${p.id}">Отправить</button>
+          </div></div>
+        </article>`;
+      }).join('');
+    }catch(error){
+      box.innerHTML='<div class="club-card">Не удалось загрузить публикации: '+esc(error?.message||'неизвестная ошибка')+'</div>';
+    }finally{loading=false;}
+  }
+  window.addEventListener('click',async function(e){
     const t=e.target instanceof Element?e.target:null;if(!t)return;
     const hit=s=>t.closest(s);
     if(hit('#dqOpenConfessions')||hit('[data-club-tab="confess"]')){
@@ -770,27 +795,36 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
     }
     if(hit('#clubConfessPublish')){
       e.preventDefault();e.stopImmediatePropagation();
-      const field=$('clubConfessionText'),text=field?.value.trim();
-      if(!text){alert('Напиши текст публикации.');return;}
-      const posts=read();posts.push({type:mode,text,date:stamp(),comments:[]});
-      if(!write(posts)){alert('Не удалось проверить сохранение текста. Попробуй ещё раз.');return;}
+      const field=$('clubConfessionText'),body=field?.value.trim();
+      if(!body){notice('Напиши текст публикации.',true);return;}
+      const user=await currentUser();if(!user)return;
+      const btn=hit('#clubConfessPublish');btn.disabled=true;
+      const {error}=await client().from('club_posts').insert({author_id:user.id,post_type:mode,body});
+      btn.disabled=false;
+      if(error){notice('Не удалось опубликовать: '+error.message,true);return;}
       field.value='';if($('clubConfessComposer'))$('clubConfessComposer').style.display='none';
-      render();
-      const notice=$('clubConfessNotice');if(notice){notice.style.display='block';notice.textContent='✅ Твоя публикация сохранена и показана ниже.';}
-      $('clubConfessionList')?.scrollIntoView({behavior:'smooth',block:'start'});return;
+      notice('✅ Публикация добавлена. Для остальных участниц она отображается анонимно.');
+      await render();$('clubConfessionList')?.scrollIntoView({behavior:'smooth',block:'start'});return;
     }
     const send=hit('[data-v30-send]');
     if(send){
       e.preventDefault();e.stopImmediatePropagation();
-      const i=Number(send.dataset.v30Send),field=document.querySelector(`[data-v30-comment="${i}"]`),text=field?.value.trim();
-      if(!text){alert('Напиши комментарий.');return;}
-      const posts=read();if(!posts[i])return;
-      posts[i].comments=Array.isArray(posts[i].comments)?posts[i].comments:[];
-      posts[i].comments.push({text,date:stamp()});if(write(posts))render();return;
+      const postId=send.dataset.v30Send,field=document.querySelector(`[data-v30-comment="${postId}"]`),body=field?.value.trim();
+      if(!body){notice('Напиши комментарий.',true);return;}
+      const user=await currentUser();if(!user)return;
+      send.disabled=true;
+      const {error}=await client().from('club_comments').insert({post_id:postId,author_id:user.id,body});
+      send.disabled=false;
+      if(error){notice('Не удалось отправить комментарий: '+error.message,true);return;}
+      notice('💜 Комментарий опубликован анонимно. Автор публикации получит уведомление.');
+      await render();return;
     }
   },true);
   document.addEventListener('DOMContentLoaded',()=>setTimeout(render,0));
   if(document.readyState!=='loading')setTimeout(render,0);
+  // После входа обновляем ленту, если раздел уже открыт.
+  const waitForAuth=()=>{if(window.dqSupabase?.auth){window.dqSupabase.auth.onAuthStateChange(()=>{if($('club-confess')&&!$('club-confess').classList.contains('club-hidden'))render();});}else setTimeout(waitForAuth,250);};
+  waitForAuth();
 })();
 </script>
 
@@ -1534,7 +1568,7 @@ body{background:radial-gradient(ellipse at 15% 15%,#9d3ac7 0,transparent 36%),li
     <h2>💜 Женский клуб</h2>
     <p>Место, где женщины знакомятся, находят подруг, делятся историями, обсуждают отношения и поддерживают друг друга.</p>
   </div>
-  <div class="club-warning">Это первая локальная версия раздела: записи сохраняются только в этом браузере на этом устройстве. Другие участницы пока не увидят их. Для настоящих общих форумов, регистрации и личных сообщений позже подключим сервер и базу данных. Не публикуйте здесь реальные адреса, телефоны и другие личные данные.</div>
+  <div class="club-warning">Анонимные истории и комментарии в разделе «Между нами, девочками» сохраняются в общей базе и доступны участницам. Остальные инструменты клуба подключаются постепенно. Не публикуйте реальные адреса, телефоны и другие личные данные.</div>
   <div class="club-tabs" id="clubTabs">
     <button class="club-tab active" data-club-tab="feed">💬 Форум</button>
     <button class="club-tab" data-club-tab="profile">👩 Моя анкета</button>
