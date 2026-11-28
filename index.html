@@ -4916,4 +4916,43 @@ $('marketListings').addEventListener('click',ev=>{
  load();
 })();
 </script>
+
+<script id="dqV85RestorePage">
+/* v85: сохраняем открытый раздел при обновлении вкладки */
+(function(){
+  const TAB_KEY='dq_v85_current_tab';
+  const CATEGORY_KEY='dq_v85_home_category';
+  function validTab(tab){
+    const el=tab&&document.getElementById(tab);
+    return el&&el.classList.contains('panel');
+  }
+  document.addEventListener('click',function(event){
+    const button=event.target.closest?.('[data-tab], [data-go], [data-home-category]');
+    if(!button)return;
+    if(button.hasAttribute('data-home-category')){
+      try{sessionStorage.setItem(CATEGORY_KEY,button.dataset.homeCategory)}catch(e){}
+      return;
+    }
+    const tab=button.dataset.tab||button.dataset.go;
+    if(validTab(tab)){
+      try{sessionStorage.setItem(TAB_KEY,tab)}catch(e){}
+    }
+  },true);
+  function restore(){
+    let tab,category;
+    try{tab=sessionStorage.getItem(TAB_KEY);category=sessionStorage.getItem(CATEGORY_KEY)}catch(e){}
+    if(validTab(tab)){
+      const target=document.getElementById(tab);
+      document.querySelectorAll('main .panel').forEach(p=>p.classList.toggle('active',p===target));
+      document.querySelectorAll('#nav [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+    }
+    if(tab==='homework'&&category){
+      const button=Array.from(document.querySelectorAll('[data-home-category]')).find(b=>b.dataset.homeCategory===category);
+      if(button)button.click();
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore);
+  else restore();
+})();
+</script>
 </body></html>
