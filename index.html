@@ -2162,224 +2162,215 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
 
 
 
-</script>
-<script>
-/* Женский клуб: общий форум на Supabase. Анкета и фото остаются локальными. */
+</script><script>
+// Женский клуб: форум, комментарии, жалобы и локальная модерация.
 (()=>{
  const KEY='don_quixote_women_club_v1';
- let localState={profile:{},photo:''};
- try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');localState.profile=saved.profile||{};localState.photo=saved.photo||'';}catch(_){}
+ let state={profile:{},posts:[],photo:'',reports:[],moderationNotices:[]};
+ try{state={...state,...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch(e){}
+ if(!Array.isArray(state.posts))state.posts=[];
+ if(!Array.isArray(state.reports))state.reports=[];
+ if(!Array.isArray(state.moderationNotices))state.moderationNotices=[];
  const $=id=>document.getElementById(id);
  const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const db=()=>window.dqSupabase||null;
- const stamp=v=>v?new Date(v).toLocaleString('ru-RU'):'только что';
+ const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){alert('Не удалось сохранить форум. Возможно, в браузере закончилось место.');return false}};
+ const stamp=()=>new Date().toLocaleString('ru-RU');
  const uid=()=>Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8);
- let user=null, posts=[], comments=[], likes=[], reports=[], isModerator=false, busy=false;
- const profile=()=>localState.profile||{};
- const nick=()=>String(profile().nick||'').trim()||'Участница';
- function persistLocal(){try{localStorage.setItem(KEY,JSON.stringify(localState));return true}catch(_){alert('Не удалось сохранить анкету на этом устройстве.');return false}}
- function noticeMarkup(){const box=$('clubForumNotices');if(box)box.innerHTML='';}
- function showError(message){alert(message||'Произошла ошибка. Попробуйте ещё раз.');}
- async function getUser(){
-  const client=db();if(!client)return null;
-  const {data,error}=await client.auth.getSession();
-  if(error){console.error(error);return null;}
-  user=data?.session?.user||null;return user;
+ const list=(key)=>Array.isArray(state[key])?state[key]:(state[key]=[]);
+ function normalize(){
+  let changed=false;
+  state.posts.forEach(p=>{
+   if(!p.id){p.id=uid();changed=true}
+   if(!Array.isArray(p.comments)){p.comments=[];changed=true}
+   if(!p.authorNick){p.authorNick=p.nick||'Участница';changed=true}
+   p.comments.forEach(c=>{if(!c.id){c.id=uid();changed=true}if(!c.authorNick){c.authorNick=c.nick||'Участница';changed=true}});
+  });
+  if(changed)persist();
+ }
+ normalize();
+ function currentNick(){return String(state.profile?.nick||'').trim()}
+ function requireMember(){
+  if(!currentNick()){
+   alert('Чтобы писать на форуме, сначала сохрани анкету участницы с никнеймом во вкладке «Моя анкета». Читать обсуждения можно без анкеты.');
+   switchTab('profile');return false;
+  }
+  return true;
  }
  function switchTab(tab){
   document.querySelectorAll('[data-club-tab]').forEach(b=>b.classList.toggle('active',b.dataset.clubTab===tab));
   document.querySelectorAll('.club-view').forEach(v=>v.classList.toggle('club-hidden',v.id!=='club-'+tab));
   if(tab==='women')renderWomen();
-  if(tab==='feed')loadForum();
-  if(tab==='moderation')loadModeration();
+  if(tab==='feed')renderPosts();
+  if(tab==='moderation')renderForumModeration();
  }
  $('clubTabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-club-tab]');if(b)switchTab(b.dataset.clubTab)});
- async function loadForum(){
-  const box=$('clubPostList');if(!box||busy)return;
-  const client=db();if(!client){box.innerHTML='<p class="empty">Подключаем Женский клуб…</p>';return;}
-  busy=true;box.innerHTML='<p class="empty">Загружаем обсуждения…</p>';
-  try{
-   await getUser();
-   const {data:ps,error:pe}=await client.from('club_posts').select('id,author_id,body,title,category,created_at,updated_at').eq('post_type','forum').order('created_at',{ascending:false}).limit(100);
-   if(pe)throw pe;
-   posts=ps||[];
-   const ids=posts.map(p=>p.id);
-   comments=[];likes=[];
-   if(ids.length){
-    const [{data:cs,error:ce},{data:ls,error:le}]=await Promise.all([
-     client.from('club_comments').select('id,post_id,author_id,parent_comment_id,body,created_at,updated_at').in('post_id',ids).order('created_at',{ascending:true}),
-     client.from('forum_likes').select('post_id,user_id').in('post_id',ids)
-    ]);
-    if(ce)throw ce;if(le)throw le;comments=cs||[];likes=ls||[];
-   }
-   const authorIds=[...new Set([...posts.map(p=>p.author_id),...comments.map(c=>c.author_id)].filter(Boolean))];
-   const names={};
-   if(authorIds.length){
-    const {data:profiles,error:profileError}=await client.from('profiles').select('id,username,display_name').in('id',authorIds);
-    if(profileError)console.warn('Имена профилей не загрузились:',profileError.message);
-    (profiles||[]).forEach(p=>names[p.id]=p.display_name||p.username||'Участница');
-   }
-   const ownId=user?.id;
-   box.innerHTML=posts.length?posts.map(p=>{
-    const cs=comments.filter(c=>c.post_id===p.id),own=!!ownId&&p.author_id===ownId;
-    const likeCount=likes.filter(l=>l.post_id===p.id).length,liked=!!ownId&&likes.some(l=>l.post_id===p.id&&l.user_id===ownId);
-    return `<article class="club-post" style="margin:14px 0;padding:16px;border:1px solid #e8c8ef;border-radius:16px;background:#fffaf5;color:#4b245f">
-     <div class="club-meta">${safe(p.category||'Обсуждение')} · ${safe(stamp(p.created_at))} · ${safe(names[p.author_id]||'Участница')}</div>
-     <h3 style="color:#74159b">${safe(p.title||'Без заголовка')}</h3><p style="white-space:pre-wrap">${safe(p.body)}</p>
-     <div class="club-actions" style="display:flex;gap:8px;flex-wrap:wrap">
-      <button type="button" class="btn" data-like="${safe(p.id)}">${liked?'♥':'♡'} Поддержать (${likeCount})</button>
-      <button type="button" class="btn" data-report-post="${safe(p.id)}">🚩 Пожаловаться</button>
-      ${own?`<button type="button" class="btn" data-edit-post="${safe(p.id)}">✏️ Редактировать</button><button type="button" class="btn danger" data-delete-post="${safe(p.id)}">🗑️ Удалить тему</button>`:''}
-     </div>
-     <div style="margin-top:14px;padding-top:12px;border-top:1px solid #ead8f2"><b>💬 Обсуждение (${cs.length})</b>
-      ${cs.map(c=>`<div style="margin:10px 0;padding:10px;border-radius:12px;background:#f8effb">
-       <div class="club-meta">${safe(names[c.author_id]||'Участница')} · ${safe(stamp(c.created_at))}</div><p style="white-space:pre-wrap;margin:6px 0">${safe(c.body)}</p>
+ function noticeMarkup(){
+  const nick=currentNick(),items=list('moderationNotices').filter(n=>!n.seen&&(n.nick===nick||n.nick==='*'));
+  const box=$('clubForumNotices');if(!box)return;
+  box.innerHTML=items.length?`<div class="club-warning" style="margin:12px 0"><b>🔔 Уведомления модератора</b>${items.map(n=>`<p>${safe(n.text)}</p>`).join('')}<button type="button" class="btn" id="clubDismissNotices">Понятно</button></div>`:'';
+  $('clubDismissNotices')?.addEventListener('click',()=>{items.forEach(n=>n.seen=true);persist();noticeMarkup()});
+ }
+ function renderPosts(){
+  const box=$('clubPostList');if(!box)return;
+  const posts=list('posts');
+  noticeMarkup();
+  box.innerHTML=posts.length?posts.slice().reverse().map(p=>{
+   const i=posts.findIndex(x=>x.id===p.id),comments=Array.isArray(p.comments)?p.comments:[];
+   const own=currentNick()&&p.authorNick===currentNick();
+   return `<article class="club-post" style="margin:14px 0;padding:16px;border:1px solid #e8c8ef;border-radius:16px;background:#fffaf5;color:#4b245f">
+    <div class="club-meta">${safe(p.category)} · ${safe(p.date||'')} · ${safe(p.authorNick||p.nick||'Участница')}</div>
+    <h3 style="color:#74159b">${safe(p.title)}</h3><p style="white-space:pre-wrap">${safe(p.text)}</p>
+    <div class="club-actions" style="display:flex;gap:8px;flex-wrap:wrap">
+     <button type="button" class="btn" data-like="${safe(p.id)}">♡ Поддержать (${Number(p.likes)||0})</button>
+     <button type="button" class="btn" data-report-post="${safe(p.id)}">🚩 Пожаловаться</button>
+     ${own?`<button type="button" class="btn" data-edit-post="${safe(p.id)}">✏️ Редактировать</button><button type="button" class="btn danger" data-delete-post="${safe(p.id)}">🗑️ Удалить тему</button>`:''}
+    </div>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid #ead8f2">
+     <b>💬 Обсуждение (${comments.length})</b>
+     ${comments.map(c=>`<div style="margin:10px 0;padding:10px;border-radius:12px;background:#f8effb">
+       <div class="club-meta">${safe(c.authorNick||'Участница')} · ${safe(c.date||'')}</div>
+       <p style="white-space:pre-wrap;margin:6px 0">${safe(c.text)}</p>
        <div class="club-actions" style="display:flex;gap:7px;flex-wrap:wrap">
         <button type="button" class="btn" data-report-comment="${safe(p.id)}|${safe(c.id)}">🚩 Пожаловаться</button>
-        ${ownId&&c.author_id===ownId?`<button type="button" class="btn" data-edit-comment="${safe(p.id)}|${safe(c.id)}">✏️ Изменить</button><button type="button" class="btn danger" data-delete-comment="${safe(p.id)}|${safe(c.id)}">🗑️ Удалить</button>`:''}
-       </div></div>`).join('')}
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-       <input type="text" maxlength="1000" data-comment-input="${safe(p.id)}" placeholder="Напишите комментарий..." style="flex:1;min-width:190px">
-       <button type="button" class="btn primary" data-add-comment="${safe(p.id)}">Ответить</button>
-      </div></div></article>`;
-   }).join(''):'<p class="empty">Пока нет тем. Создайте первое обсуждение! 🌷</p>';
-   noticeMarkup();
-  }catch(error){box.innerHTML='<p class="empty">Не удалось загрузить форум: '+safe(error.message)+'</p>';}
-  finally{busy=false;}
+        ${currentNick()&&c.authorNick===currentNick()?`<button type="button" class="btn" data-edit-comment="${safe(p.id)}|${safe(c.id)}">✏️ Изменить</button><button type="button" class="btn danger" data-delete-comment="${safe(p.id)}|${safe(c.id)}">🗑️ Удалить</button>`:''}
+       </div>
+      </div>`).join('')}
+     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <input type="text" maxlength="1000" data-comment-input="${safe(p.id)}" placeholder="Напишите комментарий..." style="flex:1;min-width:190px">
+      <button type="button" class="btn primary" data-add-comment="${safe(p.id)}">Ответить</button>
+     </div>
+    </div>
+   </article>`;
+  }).join(''):'<p class="empty">Пока нет тем. Создайте первое обсуждение! 🌷</p>';
  }
- async function requireLogin(){
-  const u=await getUser();
-  if(!u){alert('Чтобы участвовать в обсуждениях, войдите в аккаунт Женской вселенной.');window.dqOpenSignIn?.();return null;}
-  return u;
+ function renderForumModeration(){
+  const box=$('clubForumReports');if(!box)return;
+  const reports=list('reports').filter(r=>r.status==='pending');
+  const summary=$('clubForumModSummary');
+  if(summary)summary.textContent=`Новых жалоб: ${reports.length}. Решение по каждой жалобе можно принять отдельно.`;
+  box.innerHTML=reports.length?reports.map(r=>{
+   const p=state.posts.find(x=>x.id===r.postId);
+   const c=p&&r.commentId?p.comments.find(x=>x.id===r.commentId):null;
+   const target=p?(r.commentId?`Комментарий участницы «${safe(c?.authorNick||'неизвестно')}» в теме «${safe(p.title)}»`:`Тема «${safe(p.title)}»`):'Публикация уже отсутствует';
+   return `<div class="club-card" style="margin:10px 0;color:#4b245f;background:#fffaf5">
+    <b>🚩 ${r.targetType==='comment'?'Жалоба на комментарий':'Жалоба на тему'}</b>
+    <p>${target}</p><p><b>Причина:</b> ${safe(r.reason)}</p><p class="club-meta">Отправлено: ${safe(r.date||'')}</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+     <button type="button" class="btn primary" data-mod-keep="${safe(r.id)}">${r.targetType==='comment'?'Оставить комментарий':'Оставить публикацию'}</button>
+     <button type="button" class="btn danger" data-mod-delete="${safe(r.id)}">${r.targetType==='comment'?'Удалить комментарий':'Удалить публикацию'}</button>
+    </div>
+   </div>`;
+  }).join(''):'<p class="empty">Новых жалоб нет. 🌷</p>';
  }
- async function sendReport(targetType,postId,commentId){
-  const u=await requireLogin();if(!u)return;
+ function report(targetType,postId,commentId){
   const reason=prompt('Почему вы хотите пожаловаться? Например: оскорбления, спам, чужие личные данные.');
-  if(reason===null)return;if(!reason.trim())return alert('Кратко укажите причину жалобы.');
-  const {error}=await db().from('forum_reports').insert({reporter_id:u.id,target_type:targetType,post_id:postId,comment_id:commentId||null,reason:reason.trim()});
-  if(error)return showError('Не удалось отправить жалобу: '+error.message);
-  alert('Жалоба отправлена модератору. Спасибо, что помогаете поддерживать порядок.');
+  if(reason===null)return;
+  const clean=reason.trim();if(!clean){alert('Кратко укажите причину жалобы.');return}
+  list('reports').push({id:uid(),targetType,postId,commentId:commentId||'',reason:clean,date:stamp(),status:'pending'});
+  if(persist()){alert('Жалоба отправлена модератору. Спасибо, что помогаете поддерживать порядок.');renderForumModeration()}
  }
- $('clubPostList')?.addEventListener('click',async e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.like){
-   const u=await requireLogin();if(!u)return;
-   const exists=likes.some(l=>l.post_id===b.dataset.like&&l.user_id===u.id);
-   const result=exists?await db().from('forum_likes').delete().eq('post_id',b.dataset.like).eq('user_id',u.id):await db().from('forum_likes').insert({post_id:b.dataset.like,user_id:u.id});
-   if(result.error)return showError(result.error.message);await loadForum();return;
+ function addNotice(nick,text){list('moderationNotices').push({id:uid(),nick,text,seen:false,date:stamp()})}
+ function handleModeration(id,remove){
+  const r=list('reports').find(x=>x.id===id&&x.status==='pending');if(!r)return;
+  const p=state.posts.find(x=>x.id===r.postId);
+  if(remove){
+   if(p&&r.commentId){
+    const c=p.comments.find(x=>x.id===r.commentId);
+    if(c){addNotice(c.authorNick||'Участница',`Твой комментарий в теме «${p.title}» удалён модератором. Причина: ${r.reason}`);p.comments=p.comments.filter(x=>x.id!==r.commentId)}
+   }else if(p){
+    addNotice(p.authorNick||p.nick||'Участница',`Твоя тема «${p.title}» удалена модератором. Причина: ${r.reason}`);
+    state.posts=state.posts.filter(x=>x.id!==p.id);
+   }
   }
-  if(b.dataset.reportPost){await sendReport('post',b.dataset.reportPost,null);return;}
-  if(b.dataset.reportComment){const [pid,cid]=b.dataset.reportComment.split('|');await sendReport('comment',pid,cid);return;}
+  r.status=remove?'removed':'kept';r.resolvedAt=stamp();
+  if(persist()){renderPosts();renderForumModeration();alert(remove?'Публикация удалена. Автору показано уведомление.':'Публикация оставлена. Жалоба отмечена как рассмотренная.')}
+ }
+ $('clubForumReports')?.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+ });
+ $('clubPostList')?.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.like){const p=state.posts.find(x=>x.id===b.dataset.like);if(p){p.likes=(p.likes||0)+1;persist();renderPosts()}return}
+  if(b.dataset.reportPost){report('post',b.dataset.reportPost);return}
+  if(b.dataset.reportComment){const [pid,cid]=b.dataset.reportComment.split('|');report('comment',pid,cid);return}
   if(b.dataset.addComment){
-   const u=await requireLogin();if(!u)return;
-   const postId=b.dataset.addComment,input=document.querySelector(`[data-comment-input="${postId}"]`),body=input?.value.trim();
-   if(!body)return alert('Напишите комментарий.');
-   const {error}=await db().from('club_comments').insert({post_id:postId,author_id:u.id,body});
-   if(error)return showError('Не удалось добавить комментарий: '+error.message);await loadForum();return;
+   if(!requireMember())return;
+   const p=state.posts.find(x=>x.id===b.dataset.addComment),input=$(`[data-comment-input="${b.dataset.addComment}"]`),text=input?.value.trim();
+   if(!p||!text)return alert('Напишите комментарий.');
+   p.comments.push({id:uid(),text,authorNick:currentNick(),date:stamp()});
+   if(persist())renderPosts();return;
   }
   if(b.dataset.editPost){
-   const p=posts.find(x=>x.id===b.dataset.editPost);if(!p||p.author_id!==user?.id)return;
-   $('clubPostTitle').value=p.title||'';$('clubPostText').value=p.body||'';$('clubCategory').value=p.category||'Общее';
-   $('clubAdultConfirm').checked=String(p.category||'').includes('18+');
-   $('clubPublish').textContent='Сохранить изменения';$('clubPublish').dataset.editId=p.id;switchTab('newpost');return;
+   if(!requireMember())return;
+   const p=state.posts.find(x=>x.id===b.dataset.editPost);if(!p||p.authorNick!==currentNick())return alert('Редактировать можно только свою тему.');
+   $('clubPostTitle').value=p.title;$('clubPostText').value=p.text;$('clubCategory').value=p.category;
+   $('clubAdultConfirm').checked=p.category.includes('18+');
+   $('clubPublish').textContent='Сохранить изменения';$('clubPublish').dataset.editId=p.id;
+   switchTab('newpost');return;
   }
   if(b.dataset.deletePost){
-   const p=posts.find(x=>x.id===b.dataset.deletePost);if(!p||p.author_id!==user?.id)return alert('Удалять можно только свою тему.');
+   const p=state.posts.find(x=>x.id===b.dataset.deletePost);if(!p||p.authorNick!==currentNick())return alert('Удалять можно только свою тему.');
    if(!confirm('Удалить свою тему вместе со всеми комментариями?'))return;
-   const {error:commentDeleteError}=await db().from('club_comments').delete().eq('post_id',p.id);if(commentDeleteError)return showError(commentDeleteError.message);
-   const {error}=await db().from('club_posts').delete().eq('id',p.id);if(error)return showError(error.message);await loadForum();return;
+   state.posts=state.posts.filter(x=>x.id!==p.id);persist();renderPosts();return;
   }
   if(b.dataset.editComment){
-   const [pid,cid]=b.dataset.editComment.split('|'),c=comments.find(x=>x.id===cid&&x.post_id===pid);if(!c||c.author_id!==user?.id)return;
-   const body=prompt('Измените комментарий:',c.body);if(body===null)return;if(!body.trim())return alert('Комментарий не должен быть пустым.');
-   const {error}=await db().from('club_comments').update({body:body.trim(),updated_at:new Date().toISOString()}).eq('id',cid);
-   if(error)return showError(error.message);await loadForum();return;
+   if(!requireMember())return;
+   const [pid,cid]=b.dataset.editComment.split('|'),p=state.posts.find(x=>x.id===pid),c=p?.comments.find(x=>x.id===cid);
+   if(!c||c.authorNick!==currentNick())return alert('Изменять можно только свой комментарий.');
+   const next=prompt('Измените комментарий:',c.text);if(next===null)return;if(!next.trim())return alert('Комментарий не должен быть пустым.');
+   c.text=next.trim();c.editedAt=stamp();persist();renderPosts();return;
   }
   if(b.dataset.deleteComment){
-   const [pid,cid]=b.dataset.deleteComment.split('|'),c=comments.find(x=>x.id===cid&&x.post_id===pid);if(!c||c.author_id!==user?.id)return;
+   const [pid,cid]=b.dataset.deleteComment.split('|'),p=state.posts.find(x=>x.id===pid),c=p?.comments.find(x=>x.id===cid);
+   if(!c||c.authorNick!==currentNick())return alert('Удалять можно только свой комментарий.');
    if(!confirm('Удалить свой комментарий?'))return;
-   const {error}=await db().from('club_comments').delete().eq('id',cid);if(error)return showError(error.message);await loadForum();return;
+   p.comments=p.comments.filter(x=>x.id!==cid);persist();renderPosts();return;
+  }
+  if(b.dataset.modKeep){handleModeration(b.dataset.modKeep,false);return}
+  if(b.dataset.modDelete){handleModeration(b.dataset.modDelete,true);return}
+ });
+ $('clubPublish')?.addEventListener('click',()=>{
+  if(!requireMember())return;
+  const title=$('clubPostTitle').value.trim(),text=$('clubPostText').value.trim(),category=$('clubCategory').value;
+  if(!title||!text)return alert('Заполните заголовок и текст обсуждения.');
+  if(category.includes('18+')&&!$('clubAdultConfirm').checked)return alert('Подтвердите, что вам исполнилось 18 лет.');
+  const editId=$('clubPublish').dataset.editId;
+  if(editId){
+   const p=state.posts.find(x=>x.id===editId);if(!p||p.authorNick!==currentNick())return alert('Эту тему нельзя изменить.');
+   p.title=title;p.text=text;p.category=category;p.editedAt=stamp();
+   delete $('clubPublish').dataset.editId;$('clubPublish').textContent='Опубликовать тему';
+  }else{
+   state.posts.push({id:uid(),title,text,category,authorNick:currentNick(),nick:currentNick(),date:stamp(),likes:0,comments:[]});
+  }
+  if(persist()){
+   $('clubPostTitle').value='';$('clubPostText').value='';$('clubAdultConfirm').checked=false;
+   renderPosts();switchTab('feed');
   }
  });
- $('clubPublish')?.addEventListener('click',async()=>{
-  const u=await requireLogin();if(!u)return;
-  const title=$('clubPostTitle').value.trim(),body=$('clubPostText').value.trim(),category=$('clubCategory').value;
-  if(!title||!body)return alert('Заполните заголовок и текст обсуждения.');
-  if(category.includes('18+')&&!$('clubAdultConfirm').checked)return alert('Подтвердите, что вам исполнилось 18 лет.');
-  const btn=$('clubPublish');btn.disabled=true;
-  try{
-   const editId=btn.dataset.editId;
-   const result=editId
-    ?await db().from('club_posts').update({title,body,category,updated_at:new Date().toISOString()}).eq('id',editId).eq('author_id',u.id)
-    :await db().from('club_posts').insert({author_id:u.id,post_type:'forum',title,body,category});
-   if(result.error)throw result.error;
-   delete btn.dataset.editId;btn.textContent='Опубликовать тему';
-   $('clubPostTitle').value='';$('clubPostText').value='';$('clubAdultConfirm').checked=false;
-   await loadForum();switchTab('feed');
-  }catch(error){showError('Не удалось сохранить тему: '+error.message);}
-  finally{btn.disabled=false;}
- });
- async function loadModeration(){
-  const box=$('clubForumReports');if(!box)return;
-  const u=await getUser();if(!u){box.innerHTML='<p class="empty">Войдите в аккаунт, чтобы проверить права модератора.</p>';return;}
-  const {data:role,error:roleError}=await db().from('forum_moderators').select('user_id').eq('user_id',u.id).maybeSingle();
-  if(roleError){box.innerHTML='<p class="empty">Не удалось проверить права модератора: '+safe(roleError.message)+'</p>';return;}
-  isModerator=!!role;
-  if(!isModerator){box.innerHTML='<p class="empty">Этот раздел доступен только модераторам.</p>';const s=$('clubForumModSummary');if(s)s.textContent='';return;}
-  const {data,error}=await db().from('forum_reports').select('id,target_type,post_id,comment_id,reason,created_at,status').eq('status','pending').order('created_at',{ascending:false});
-  if(error){box.innerHTML='<p class="empty">Не удалось загрузить жалобы: '+safe(error.message)+'</p>';return;}
-  reports=data||[];const ids=[...new Set(reports.map(r=>r.post_id).filter(Boolean))];
-  const {data:targets}=ids.length?await db().from('club_posts').select('id,title').in('id',ids):{data:[]};
-  const titleMap={};(targets||[]).forEach(p=>titleMap[p.id]=p.title);
-  const summary=$('clubForumModSummary');if(summary)summary.textContent=`Новых жалоб: ${reports.length}.`;
-  box.innerHTML=reports.length?reports.map(r=>`<div class="club-card" style="margin:10px 0;color:#4b245f;background:#fffaf5">
-   <b>🚩 ${r.target_type==='comment'?'Жалоба на комментарий':'Жалоба на тему'}</b>
-   <p>Тема: ${safe(titleMap[r.post_id]||'Публикация')}</p><p><b>Причина:</b> ${safe(r.reason)}</p><p class="club-meta">Отправлено: ${safe(stamp(r.created_at))}</p>
-   <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" data-mod-keep="${safe(r.id)}">Оставить публикацию</button><button type="button" class="btn danger" data-mod-delete="${safe(r.id)}">Удалить публикацию</button></div></div>`).join(''):'<p class="empty">Новых жалоб нет. 🌷</p>';
- }
- $('clubForumReports')?.addEventListener('click',async e=>{
-  const b=e.target.closest('button');if(!b||(!b.dataset.modKeep&&!b.dataset.modDelete))return;
-  const u=await getUser();if(!u)return;
-  const reportId=b.dataset.modKeep||b.dataset.modDelete,r=reports.find(x=>x.id===reportId);if(!r||!isModerator)return;
-  if(b.dataset.modDelete&&!confirm('Удалить публикацию, на которую поступила жалоба?'))return;
-  b.disabled=true;
-  try{
-   if(b.dataset.modDelete){
-    if(r.target_type==='comment'){
-     const {error}=await db().from('club_comments').delete().eq('id',r.comment_id);if(error)throw error;
-    }else{
-     const {error:commentError}=await db().from('club_comments').delete().eq('post_id',r.post_id);if(commentError)throw commentError;
-     const {error:postError}=await db().from('club_posts').delete().eq('id',r.post_id);if(postError)throw postError;
-    }
-   }
-   const {error}=await db().from('forum_reports').update({status:b.dataset.modDelete?'removed':'kept',resolved_at:new Date().toISOString(),resolved_by:u.id}).eq('id',reportId);
-   if(error)throw error;
-   await loadModeration();await loadForum();
-  }catch(error){showError('Не удалось обработать жалобу: '+error.message);b.disabled=false;}
- });
  $('clubPhoto')?.addEventListener('change',e=>{
-  const f=e.target.files?.[0];if(!f)return;if(f.size>1200000){alert('Для этой локальной версии выберите изображение до 1,2 МБ.');e.target.value='';return}
-  const reader=new FileReader();reader.onload=()=>{localState.photo=reader.result;$('clubPhotoPreview').innerHTML='<img alt="Предпросмотр фото" src="'+reader.result+'" style="max-width:130px;max-height:130px;border-radius:14px;display:block;margin-top:8px">';persistLocal()};reader.readAsDataURL(f);
+  const f=e.target.files?.[0];if(!f)return;
+  if(f.size>1200000){alert('Для этой локальной версии выберите изображение до 1,2 МБ.');e.target.value='';return}
+  const reader=new FileReader();reader.onload=()=>{state.photo=reader.result;$('clubPhotoPreview').innerHTML='<img alt="Предпросмотр фото" src="'+reader.result+'" style="max-width:130px;max-height:130px;border-radius:14px;display:block;margin-top:8px">';persist()};reader.readAsDataURL(f);
  });
  $('clubSaveProfile')?.addEventListener('click',()=>{
-  const n=$('clubNick').value.trim(),age=Number($('clubAge').value||0);if(!n)return alert('Укажите никнейм.');
+  const nick=$('clubNick').value.trim(),age=Number($('clubAge').value||0);
+  if(!nick)return alert('Укажите никнейм.');
   if(age&&age<18)return alert('Этот раздел предназначен только для совершеннолетних.');
-  localState.profile={nick:n,age:age||'',country:$('clubCountry').value.trim(),city:$('clubCity').value.trim(),height:$('clubHeight').value,weight:$('clubWeight').value,hobbies:$('clubHobbies').value.trim(),habits:$('clubHabits').value.trim(),about:$('clubAbout').value.trim()};
-  persistLocal();alert('Анкета сохранена на этом устройстве.');renderWomen();loadForum();
+  state.profile={nick,age:age||'',country:$('clubCountry').value.trim(),city:$('clubCity').value.trim(),height:$('clubHeight').value,weight:$('clubWeight').value,hobbies:$('clubHobbies').value.trim(),habits:$('clubHabits').value.trim(),about:$('clubAbout').value.trim()};
+  persist();alert('Анкета сохранена на этом устройстве.');renderWomen();renderPosts();
  });
  function renderWomen(){
-  const box=$('clubWomenList');if(!box)return;const p=profile();
-  box.innerHTML=p.nick?`<div class="club-card"><div class="club-person">${localState.photo?'<img src="'+localState.photo+'" style="width:58px;height:58px;object-fit:cover;border-radius:50%">':'<div class="club-avatar">🌷</div>'}<div><h3>${safe(p.nick)}</h3><div class="club-meta">${safe(p.age||'Возраст не указан')} · ${safe([p.city,p.country].filter(Boolean).join(', ')||'Место не указано')}</div></div></div><p>${safe(p.about)}</p><div>${safe(p.height?('Рост: '+p.height+' см · '):'')}${safe(p.weight?('Вес: '+p.weight+' кг'):'')}</div><p><b>Увлечения:</b> ${safe(p.hobbies||'Не указаны')}</p><p><b>Привычки:</b> ${safe(p.habits||'Не указаны')}</p><span class="club-pill">Моя анкета</span></div>`:'<p class="empty">Анкета ещё не заполнена. Перейдите во вкладку «Моя анкета».</p>';
+  const box=$('clubWomenList');if(!box)return;const p=state.profile||{};
+  box.innerHTML=p.nick?`<div class="club-card"><div class="club-person">${state.photo?'<img src="'+state.photo+'" style="width:58px;height:58px;object-fit:cover;border-radius:50%">':'<div class="club-avatar">🌷</div>'}<div><h3>${safe(p.nick)}</h3><div class="club-meta">${safe(p.age||'Возраст не указан')} · ${safe([p.city,p.country].filter(Boolean).join(', ')||'Место не указано')}</div></div></div><p>${safe(p.about)}</p><div>${safe(p.height?('Рост: '+p.height+' см · '):'')}${safe(p.weight?('Вес: '+p.weight+' кг'):'')}</div><p><b>Увлечения:</b> ${safe(p.hobbies||'Не указаны')}</p><p><b>Привычки:</b> ${safe(p.habits||'Не указаны')}</p><span class="club-pill">Моя анкета</span></div>`:'<p class="empty">Анкета ещё не заполнена. Перейдите во вкладку «Моя анкета».</p>';
  }
  function loadProfile(){
-  const p=profile();[['clubNick','nick'],['clubAge','age'],['clubCountry','country'],['clubCity','city'],['clubHeight','height'],['clubWeight','weight'],['clubHobbies','hobbies'],['clubHabits','habits'],['clubAbout','about']].forEach(([id,k])=>{if($(id))$(id).value=p[k]||''});
-  if(localState.photo)$('clubPhotoPreview').innerHTML='<img alt="Предпросмотр фото" src="'+localState.photo+'" style="max-width:130px;max-height:130px;border-radius:14px;display:block;margin-top:8px">';
+  const p=state.profile||{};[['clubNick','nick'],['clubAge','age'],['clubCountry','country'],['clubCity','city'],['clubHeight','height'],['clubWeight','weight'],['clubHobbies','hobbies'],['clubHabits','habits'],['clubAbout','about']].forEach(([id,k])=>{if($(id))$(id).value=p[k]||''});
+  if(state.photo)$('clubPhotoPreview').innerHTML='<img alt="Предпросмотр фото" src="'+state.photo+'" style="max-width:130px;max-height:130px;border-radius:14px;display:block;margin-top:8px">';
  }
- loadProfile();renderWomen();loadForum();
- const waitForAuth=()=>{if(db()?.auth){db().auth.onAuthStateChange(()=>{loadForum();if($('clubForumReports'))loadModeration();});}else setTimeout(waitForAuth,250);};waitForAuth();
- document.addEventListener('click',e=>{const t=e.target instanceof Element?e.target:null;if(t?.closest('[data-club-tab="moderation"]'))setTimeout(loadModeration,50);},true);
-})();
-</script><script>
+ loadProfile();renderPosts();renderWomen();renderForumModeration();
+})(); 
+</script>
+<script>
 
 // Дополнительные инструменты женского клуба — локальный прототип.
 (()=>{
@@ -2926,7 +2917,7 @@ document.getElementById('cancelCycleNoteEdit').onclick=()=>resetCycleNoteEditor(
   const nav=document.getElementById('nav');
   if(nav&&!nav.dataset.v13Items){
     nav.dataset.v13Items='1';
-    const extra=[['Форум','womenclub','💬']];
+    const extra=[]; // Кнопка «Форум» временно скрыта; сам раздел и его данные сохранены.
     extra.forEach(([label,tab,icon])=>{const b=document.createElement('button');b.type='button';b.dataset.tab=tab;b.dataset.navExtra='1';b.textContent=icon+' '+label;b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===tab));document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b));});nav.appendChild(b);});
   }
  };
